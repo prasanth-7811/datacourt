@@ -1,0 +1,8 @@
+{
+ "scenario": "rate_limit",
+ "component": "vendor_orders_source",
+ "classes": [
+  "api_dependency"
+ ],
+ "change": null
+}

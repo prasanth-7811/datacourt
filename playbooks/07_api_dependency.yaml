@@ -1,0 +1,11 @@
+id: api_dependency
+name: API failure, rate limit or dependency issue
+signals:
+  logs:
+    - {pattern: "\\b429\\b|too many requests|rate.?limit|quota|\\b50[024]\\b|upstream (api|service)|retr(y|ies) (exhausted|limit)|giving up after", weight: 2, meaning: "an outside service throttled or failed calls"}
+  metrics:
+    - {name: "429|throttl|http_5|api_error|quota", weight: 3, meaning: "throttling or API errors rose at the dependency"}
+steps:
+  - Check whether throttling began before records went missing.
+  - Compare records requested with records received.
+missing_hint: provider quota and response codes

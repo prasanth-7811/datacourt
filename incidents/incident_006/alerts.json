@@ -1,0 +1,10 @@
+[
+ {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-13T16:30:00",
+  "title": "Transform job keeps failing",
+  "component": "stg_payments",
+  "business_critical": true,
+  "sla_minutes": 30
+ }
+]

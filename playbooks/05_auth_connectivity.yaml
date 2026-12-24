@@ -1,0 +1,13 @@
+id: auth_connectivity
+name: Authentication, permissions or connectivity
+signals:
+  changes:
+    - {type: [iam, network], weight: 3, meaning: "access or network rules were changed"}
+    - {pattern: "roles/|firewall|service.?account|credential|rotate", weight: 1, meaning: "the change touches identity or network access"}
+  logs:
+    - {pattern: "permission|access denied|forbidden|\\b40[13]\\b|unauthori[sz]ed|authenticat|certificate|tls|connection refused", weight: 3, meaning: "the platform refused access"}
+steps:
+  - Name the identity that was refused and the permission it lacked.
+  - Look for the policy change that removed it.
+  - Separate a steady background of timeouts from a new refusal.
+missing_hint: IAM audit log for the refused identity

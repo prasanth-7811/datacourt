@@ -1,0 +1,1218 @@
+{
+ "schema": "datacourt/level1",
+ "version": "0.1.0",
+ "incident": "incident_008",
+ "alert": {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-04T13:30:00",
+  "title": "Revenue is far from normal",
+  "component": "finance_dashboard",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ "triage": {
+  "real_incident": true,
+  "reason": "Abnormal signals that no planned event explains.",
+  "severity": "SEV-1",
+  "severity_basis": {
+   "business_critical": true,
+   "sla_breached": true,
+   "minutes_from_onset_to_alert": 70,
+   "downstream_components": 5
+  },
+  "grouped_alerts": [
+   "A-1"
+  ],
+  "separate_alerts": [],
+  "first_affected_component": "partner_orders_source",
+  "blast_radius": [
+   "agg_orders_daily",
+   "finance_dashboard",
+   "hr_report",
+   "pull_orders",
+   "stg_orders"
+  ],
+  "lineage_evidence": "E1"
+ },
+ "diagnosis": {
+  "verdict": "ROOT_CAUSE_FOUND",
+  "inconclusive_reason": null,
+  "what": "Fault inside partner_orders_source: avg_amount[gateway_b] moved 535.9 -> 54,416.63",
+  "where": "partner_orders_source",
+  "when": "2026-12-04T12:20:00",
+  "why": "Values moved by an exact power of ten, which points to a unit change at partner_orders_source [E2]; The distribution of source values changed at partner_orders_source [E2]; 2 of 2 abnormal components sit at or below partner_orders_source [E1]; partner_orders_source shows the earliest anomaly in the case [E2]",
+  "symptom": "Revenue is far from normal at finance_dashboard",
+  "failure_class": "data_quality",
+  "failure_class_name": "Data quality or unexpected source data",
+  "suspect": "S2",
+  "confidence": 0.84,
+  "confidence_basis": {
+   "for": 8.0,
+   "against": 0,
+   "missing": 0,
+   "formula": "for / (for + k + 2*against), capped at 0.95 - 0.12*missing",
+   "settings": {
+    "k": 1.5,
+    "against": 2.0,
+    "cap": 0.95,
+    "per_missing": 0.12,
+    "convict": 0.6,
+    "margin": 0.1,
+    "clear": 3.0
+   }
+  },
+  "missing_evidence": [],
+  "evidence": [
+   "E1",
+   "E2"
+  ]
+ },
+ "suspects": [
+  {
+   "id": "S2",
+   "component": "partner_orders_source",
+   "class": "data_quality",
+   "change": null,
+   "trigger_ts": "2026-12-04T12:20:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 4,
+     "text": "Values moved by an exact power of ten, which points to a unit change at partner_orders_source",
+     "evidence": "E2",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "avg_amount[gateway_b]: 535.8981 -> 54416.6276"
+    },
+    {
+     "stance": "for",
+     "weight": 2,
+     "text": "The distribution of source values changed at partner_orders_source",
+     "evidence": "E2",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "avg_amount[gateway_b]: 535.8981 -> 54416.6276"
+    },
+    {
+     "stance": "for",
+     "weight": 1.0,
+     "text": "2 of 2 abnormal components sit at or below partner_orders_source",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "partner_orders_source shows the earliest anomaly in the case",
+     "evidence": "E2",
+     "actor": "detective",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "convicted",
+   "statement": "Fault inside partner_orders_source: avg_amount[gateway_b] moved 535.9 -> 54,416.63",
+   "confidence": 0.84,
+   "score": {
+    "for": 8.0,
+    "against": 0,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S1",
+   "component": "agg_orders_daily",
+   "class": "unknown",
+   "change": "cc92eaf",
+   "trigger_ts": "2026-12-04T12:13:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 0.5,
+     "text": "1 of 2 abnormal components sit at or below agg_orders_daily",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 7 min before the first anomaly",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 3,
+     "text": "The diff only touches styling, comments or docs",
+     "evidence": "E22",
+     "actor": "defender",
+     "kind": "check",
+     "quote": "web/theme.css"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Code change cc92eaf on agg_orders_daily: \"Update button colour\"",
+   "confidence": 0.17,
+   "score": {
+    "for": 1.5,
+    "against": 3,
+    "missing": 1
+   }
+  },
+  {
+   "id": "S3",
+   "component": "agg_orders_daily",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-04T12:20:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 0.5,
+     "text": "1 of 2 abnormal components sit at or below agg_orders_daily",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "agg_orders_daily shows the earliest anomaly in the case",
+     "evidence": "E11",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "partner_orders_source, upstream of agg_orders_daily, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E2",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "S2 (partner_orders_source) is upstream, came first and explains this",
+     "evidence": "E2",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside agg_orders_daily: revenue moved 486,495.12 -> 20,002,908.18",
+   "confidence": 0.14,
+   "score": {
+    "for": 1.5,
+    "against": 4,
+    "missing": 1
+   }
+  }
+ ],
+ "causal_chain": [
+  {
+   "component": "partner_orders_source",
+   "first_anomaly": "2026-12-04T12:20:00",
+   "signal": "avg_amount[gateway_b] moved 535.9 -> 54,416.63",
+   "evidence": "E2"
+  },
+  {
+   "component": "pull_orders",
+   "first_anomaly": null,
+   "signal": "no abnormal signal recorded",
+   "evidence": "E1"
+  },
+  {
+   "component": "stg_orders",
+   "first_anomaly": null,
+   "signal": "no abnormal signal recorded",
+   "evidence": "E1"
+  },
+  {
+   "component": "agg_orders_daily",
+   "first_anomaly": "2026-12-04T12:20:00",
+   "signal": "revenue moved 486,495.12 -> 20,002,908.18",
+   "evidence": "E11"
+  },
+  {
+   "component": "finance_dashboard",
+   "first_anomaly": null,
+   "signal": "no abnormal signal recorded",
+   "evidence": "E1"
+  }
+ ],
+ "timeline": [
+  {
+   "ts": "2026-12-04T12:13:00",
+   "component": "agg_orders_daily",
+   "event": "code change cc92eaf: Update button colour"
+  },
+  {
+   "ts": "2026-12-04T12:20:00",
+   "component": "partner_orders_source",
+   "event": "avg_amount[gateway_b] moved 535.9 -> 54,416.63",
+   "evidence": "E2"
+  },
+  {
+   "ts": "2026-12-04T12:20:00",
+   "component": "agg_orders_daily",
+   "event": "revenue moved 486,495.12 -> 20,002,908.18",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-04T13:30:00",
+   "component": "finance_dashboard",
+   "event": "ALERT Revenue is far from normal"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 3
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 1
+  }
+ ],
+ "llm_log": [],
+ "security": {
+  "injection_attempts": [],
+  "masked_values": {},
+  "blocked_tool_calls": []
+ },
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "note": "Diagnosis only. Nothing was changed on any system."
+ },
+ "evidence": {
+  "E1": {
+   "id": "E1",
+   "tool": "get_lineage",
+   "args": {},
+   "result": {
+    "nodes": [
+     {
+      "id": "partner_orders_source",
+      "type": "source"
+     },
+     {
+      "id": "pull_orders",
+      "type": "ingestion"
+     },
+     {
+      "id": "stg_orders",
+      "type": "table"
+     },
+     {
+      "id": "agg_orders_daily",
+      "type": "table"
+     },
+     {
+      "id": "finance_dashboard",
+      "type": "dashboard"
+     },
+     {
+      "id": "hr_report",
+      "type": "dashboard"
+     }
+    ],
+    "edges": [
+     [
+      "partner_orders_source",
+      "pull_orders"
+     ],
+     [
+      "pull_orders",
+      "stg_orders"
+     ],
+     [
+      "stg_orders",
+      "agg_orders_daily"
+     ],
+     [
+      "agg_orders_daily",
+      "finance_dashboard"
+     ],
+     [
+      "stg_orders",
+      "hr_report"
+     ]
+    ]
+   }
+  },
+  "E2": {
+   "id": "E2",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_orders_source"
+   },
+   "result": [
+    {
+     "metric": "avg_amount[gateway_b]",
+     "onset": "2026-12-04T12:20:00",
+     "before": 535.8981,
+     "after": 54416.6276,
+     "ratio": 101.5429,
+     "direction": "up"
+    },
+    {
+     "metric": "avg_amount[others]",
+     "stable": true,
+     "median": 515.0938
+    },
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 909.2559
+    }
+   ]
+  },
+  "E3": {
+   "id": "E3",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_orders_source"
+   },
+   "result": []
+  },
+  "E4": {
+   "id": "E4",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_orders_source"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E5": {
+   "id": "E5",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "pull_orders"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 897.8355
+    }
+   ]
+  },
+  "E6": {
+   "id": "E6",
+   "tool": "new_log_events",
+   "args": {
+    "component": "pull_orders"
+   },
+   "result": []
+  },
+  "E7": {
+   "id": "E7",
+   "tool": "get_runs",
+   "args": {
+    "component": "pull_orders"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "pull_ord-003",
+      "component": "pull_orders",
+      "start": "2026-12-04T08:30:00",
+      "end": "2026-12-04T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-004",
+      "component": "pull_orders",
+      "start": "2026-12-04T09:00:00",
+      "end": "2026-12-04T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-005",
+      "component": "pull_orders",
+      "start": "2026-12-04T09:30:00",
+      "end": "2026-12-04T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-006",
+      "component": "pull_orders",
+      "start": "2026-12-04T10:00:00",
+      "end": "2026-12-04T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-007",
+      "component": "pull_orders",
+      "start": "2026-12-04T10:30:00",
+      "end": "2026-12-04T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-008",
+      "component": "pull_orders",
+      "start": "2026-12-04T11:00:00",
+      "end": "2026-12-04T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-009",
+      "component": "pull_orders",
+      "start": "2026-12-04T11:30:00",
+      "end": "2026-12-04T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-010",
+      "component": "pull_orders",
+      "start": "2026-12-04T12:00:00",
+      "end": "2026-12-04T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-011",
+      "component": "pull_orders",
+      "start": "2026-12-04T12:30:00",
+      "end": "2026-12-04T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-012",
+      "component": "pull_orders",
+      "start": "2026-12-04T13:00:00",
+      "end": "2026-12-04T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E8": {
+   "id": "E8",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_orders"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 902.3121
+    }
+   ]
+  },
+  "E9": {
+   "id": "E9",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_orders"
+   },
+   "result": []
+  },
+  "E10": {
+   "id": "E10",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_orders"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "stg_orde-003",
+      "component": "stg_orders",
+      "start": "2026-12-04T08:30:00",
+      "end": "2026-12-04T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-004",
+      "component": "stg_orders",
+      "start": "2026-12-04T09:00:00",
+      "end": "2026-12-04T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-005",
+      "component": "stg_orders",
+      "start": "2026-12-04T09:30:00",
+      "end": "2026-12-04T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-006",
+      "component": "stg_orders",
+      "start": "2026-12-04T10:00:00",
+      "end": "2026-12-04T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-007",
+      "component": "stg_orders",
+      "start": "2026-12-04T10:30:00",
+      "end": "2026-12-04T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-008",
+      "component": "stg_orders",
+      "start": "2026-12-04T11:00:00",
+      "end": "2026-12-04T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-009",
+      "component": "stg_orders",
+      "start": "2026-12-04T11:30:00",
+      "end": "2026-12-04T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-010",
+      "component": "stg_orders",
+      "start": "2026-12-04T12:00:00",
+      "end": "2026-12-04T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-011",
+      "component": "stg_orders",
+      "start": "2026-12-04T12:30:00",
+      "end": "2026-12-04T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-012",
+      "component": "stg_orders",
+      "start": "2026-12-04T13:00:00",
+      "end": "2026-12-04T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E11": {
+   "id": "E11",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "agg_orders_daily"
+   },
+   "result": [
+    {
+     "metric": "revenue",
+     "onset": "2026-12-04T12:20:00",
+     "before": 486495.1155,
+     "after": 20002908.1823,
+     "ratio": 41.1164,
+     "direction": "up"
+    },
+    {
+     "metric": "rows_out",
+     "stable": true,
+     "median": 897.4429
+    }
+   ]
+  },
+  "E12": {
+   "id": "E12",
+   "tool": "new_log_events",
+   "args": {
+    "component": "agg_orders_daily"
+   },
+   "result": []
+  },
+  "E13": {
+   "id": "E13",
+   "tool": "get_runs",
+   "args": {
+    "component": "agg_orders_daily"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "agg_orde-003",
+      "component": "agg_orders_daily",
+      "start": "2026-12-04T08:30:00",
+      "end": "2026-12-04T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_orde-004",
+      "component": "agg_orders_daily",
+      "start": "2026-12-04T09:00:00",
+      "end": "2026-12-04T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_orde-005",
+      "component": "agg_orders_daily",
+      "start": "2026-12-04T09:30:00",
+      "end": "2026-12-04T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_orde-006",
+      "component": "agg_orders_daily",
+      "start": "2026-12-04T10:00:00",
+      "end": "2026-12-04T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_orde-007",
+      "component": "agg_orders_daily",
+      "start": "2026-12-04T10:30:00",
+      "end": "2026-12-04T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_orde-008",
+      "component": "agg_orders_daily",
+      "start": "2026-12-04T11:00:00",
+      "end": "2026-12-04T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_orde-009",
+      "component": "agg_orders_daily",
+      "start": "2026-12-04T11:30:00",
+      "end": "2026-12-04T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_orde-010",
+      "component": "agg_orders_daily",
+      "start": "2026-12-04T12:00:00",
+      "end": "2026-12-04T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_orde-011",
+      "component": "agg_orders_daily",
+      "start": "2026-12-04T12:30:00",
+      "end": "2026-12-04T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_orde-012",
+      "component": "agg_orders_daily",
+      "start": "2026-12-04T13:00:00",
+      "end": "2026-12-04T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E14": {
+   "id": "E14",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": [
+    {
+     "metric": "freshness_minutes",
+     "stable": true,
+     "median": 11.9936
+    }
+   ]
+  },
+  "E15": {
+   "id": "E15",
+   "tool": "new_log_events",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": []
+  },
+  "E16": {
+   "id": "E16",
+   "tool": "get_runs",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E17": {
+   "id": "E17",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "hr_report"
+   },
+   "result": []
+  },
+  "E18": {
+   "id": "E18",
+   "tool": "new_log_events",
+   "args": {
+    "component": "hr_report"
+   },
+   "result": []
+  },
+  "E19": {
+   "id": "E19",
+   "tool": "get_runs",
+   "args": {
+    "component": "hr_report"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E20": {
+   "id": "E20",
+   "tool": "get_calendar",
+   "args": {},
+   "result": []
+  },
+  "E21": {
+   "id": "E21",
+   "tool": "get_changes",
+   "args": {},
+   "result": [
+    {
+     "id": "cc92eaf",
+     "ts": "2026-12-04T12:13:00",
+     "component": "agg_orders_daily",
+     "type": "code",
+     "author": "asha",
+     "message": "Update button colour",
+     "files": [
+      "web/theme.css"
+     ],
+     "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+    }
+   ]
+  },
+  "E22": {
+   "id": "E22",
+   "tool": "get_changes",
+   "args": {
+    "component": "agg_orders_daily"
+   },
+   "result": [
+    {
+     "id": "cc92eaf",
+     "ts": "2026-12-04T12:13:00",
+     "component": "agg_orders_daily",
+     "type": "code",
+     "author": "asha",
+     "message": "Update button colour",
+     "files": [
+      "web/theme.css"
+     ],
+     "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+    }
+   ]
+  },
+  "E23": {
+   "id": "E23",
+   "tool": "get_changes",
+   "args": {
+    "component": "partner_orders_source"
+   },
+   "result": []
+  },
+  "E24": {
+   "id": "E24",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "data quality Fault inside partner_orders_source: avg_amount[gateway_b] moved 535.9 -> 54,416.63"
+   },
+   "result": []
+  },
+  "E25": {
+   "id": "E25",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Code change cc92eaf on agg_orders_daily: \"Update button colour\""
+   },
+   "result": []
+  },
+  "E26": {
+   "id": "E26",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside agg_orders_daily: revenue moved 486,495.12 -> 20,002,908.18"
+   },
+   "result": []
+  },
+  "E27": {
+   "id": "E27",
+   "tool": "coverage",
+   "args": {
+    "component": "partner_orders_source"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  },
+  "E28": {
+   "id": "E28",
+   "tool": "coverage",
+   "args": {
+    "component": "agg_orders_daily"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E29": {
+   "id": "E29",
+   "tool": "coverage",
+   "args": {
+    "component": "pull_orders"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E30": {
+   "id": "E30",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_orders"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_orders_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_orders_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_orders_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "agg_orders_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "agg_orders_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "agg_orders_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "hr_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "hr_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "hr_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "agg_orders_daily"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "partner_orders_source"
+   },
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "data quality Fault inside partner_orders_source: avg_amount[gateway_b] moved 535.9 -> 54,416.63"
+   },
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Code change cc92eaf on agg_orders_daily: \"Update button colour\""
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside agg_orders_daily: revenue moved 486,495.12 -> 20,002,908.18"
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "partner_orders_source"
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "agg_orders_daily"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E30"
+  }
+ ],
+ "warnings": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 30,
+  "seconds": 0.04
+ }
+}

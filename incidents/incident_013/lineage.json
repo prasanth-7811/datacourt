@@ -1,0 +1,50 @@
+{
+ "nodes": [
+  {
+   "id": "vendor_payments_source",
+   "type": "source"
+  },
+  {
+   "id": "load_payments",
+   "type": "ingestion"
+  },
+  {
+   "id": "stg_payments",
+   "type": "table"
+  },
+  {
+   "id": "agg_payments_daily",
+   "type": "table"
+  },
+  {
+   "id": "ops_dashboard",
+   "type": "dashboard"
+  },
+  {
+   "id": "marketing_report",
+   "type": "dashboard"
+  }
+ ],
+ "edges": [
+  [
+   "vendor_payments_source",
+   "load_payments"
+  ],
+  [
+   "load_payments",
+   "stg_payments"
+  ],
+  [
+   "stg_payments",
+   "agg_payments_daily"
+  ],
+  [
+   "agg_payments_daily",
+   "ops_dashboard"
+  ],
+  [
+   "stg_payments",
+   "marketing_report"
+  ]
+ ]
+}

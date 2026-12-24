@@ -1,0 +1,50 @@
+{
+ "nodes": [
+  {
+   "id": "partner_trips_source",
+   "type": "source"
+  },
+  {
+   "id": "load_trips",
+   "type": "ingestion"
+  },
+  {
+   "id": "stg_trips",
+   "type": "table"
+  },
+  {
+   "id": "mart_trips_daily",
+   "type": "table"
+  },
+  {
+   "id": "exec_dashboard",
+   "type": "dashboard"
+  },
+  {
+   "id": "hr_report",
+   "type": "dashboard"
+  }
+ ],
+ "edges": [
+  [
+   "partner_trips_source",
+   "load_trips"
+  ],
+  [
+   "load_trips",
+   "stg_trips"
+  ],
+  [
+   "stg_trips",
+   "mart_trips_daily"
+  ],
+  [
+   "mart_trips_daily",
+   "exec_dashboard"
+  ],
+  [
+   "stg_trips",
+   "hr_report"
+  ]
+ ]
+}

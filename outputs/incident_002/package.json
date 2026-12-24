@@ -1,0 +1,1274 @@
+{
+ "schema": "datacourt/level1",
+ "version": "0.1.0",
+ "incident": "incident_002",
+ "alert": {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-07T16:20:00",
+  "title": "Load job failed",
+  "component": "load_claims",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ "triage": {
+  "real_incident": true,
+  "reason": "Abnormal signals that no planned event explains.",
+  "severity": "SEV-1",
+  "severity_basis": {
+   "business_critical": true,
+   "sla_breached": true,
+   "minutes_from_onset_to_alert": 50,
+   "downstream_components": 4
+  },
+  "grouped_alerts": [
+   "A-1"
+  ],
+  "separate_alerts": [],
+  "first_affected_component": "load_claims",
+  "blast_radius": [
+   "fct_claims_daily",
+   "marketing_report",
+   "ops_dashboard",
+   "stg_claims"
+  ],
+  "lineage_evidence": "E1"
+ },
+ "diagnosis": {
+  "verdict": "ROOT_CAUSE_FOUND",
+  "inconclusive_reason": null,
+  "what": "Schema change c7ee6f2 on core_claims_source: \"Rename field branch_code to site_code\"",
+  "where": "core_claims_source",
+  "when": "2026-12-07T15:25:00",
+  "why": "The data contract was changed at core_claims_source [E23]; A column was renamed, removed or altered at core_claims_source [E23]; 2 of 2 abnormal components sit at or below core_claims_source [E1]; The change landed 5 min before the first anomaly [E23]; 'branch_code' appears both in the diff and in new errors at load_claims [E6]; A past incident had the same failure class [E25]",
+  "symptom": "Load job failed at load_claims",
+  "failure_class": "schema_change",
+  "failure_class_name": "Schema or data-contract change",
+  "suspect": "S2",
+  "confidence": 0.85,
+  "confidence_basis": {
+   "for": 8.5,
+   "against": 0,
+   "missing": 0,
+   "formula": "for / (for + k + 2*against), capped at 0.95 - 0.12*missing",
+   "settings": {
+    "k": 1.5,
+    "against": 2.0,
+    "cap": 0.95,
+    "per_missing": 0.12,
+    "convict": 0.6,
+    "margin": 0.1,
+    "clear": 3.0
+   }
+  },
+  "missing_evidence": [],
+  "evidence": [
+   "E1",
+   "E6",
+   "E23",
+   "E25"
+  ]
+ },
+ "suspects": [
+  {
+   "id": "S2",
+   "component": "core_claims_source",
+   "class": "schema_change",
+   "change": "c7ee6f2",
+   "trigger_ts": "2026-12-07T15:25:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 3,
+     "text": "The data contract was changed at core_claims_source",
+     "evidence": "E23",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "c7ee6f2: Rename field branch_code to site_code"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "A column was renamed, removed or altered at core_claims_source",
+     "evidence": "E23",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "c7ee6f2: Rename field branch_code to site_code"
+    },
+    {
+     "stance": "for",
+     "weight": 1.0,
+     "text": "2 of 2 abnormal components sit at or below core_claims_source",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 5 min before the first anomaly",
+     "evidence": "E23",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 2,
+     "text": "'branch_code' appears both in the diff and in new errors at load_claims",
+     "evidence": "E6",
+     "actor": "detective",
+     "kind": "fingerprint",
+     "quote": "branch_code"
+    },
+    {
+     "stance": "for",
+     "weight": 0.5,
+     "text": "A past incident had the same failure class",
+     "evidence": "E25",
+     "actor": "detective",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "convicted",
+   "statement": "Schema change c7ee6f2 on core_claims_source: \"Rename field branch_code to site_code\"",
+   "confidence": 0.85,
+   "score": {
+    "for": 8.5,
+    "against": 0,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S1",
+   "component": "load_claims",
+   "class": "schema_change",
+   "change": "cf29e63",
+   "trigger_ts": "2026-12-07T14:20:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 2,
+     "text": "A consumer cannot find or read a field at load_claims",
+     "evidence": "E6",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "column branch_code not found in incoming file"
+    },
+    {
+     "stance": "for",
+     "weight": 1.0,
+     "text": "2 of 2 abnormal components sit at or below load_claims",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 70 min before the first anomaly",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 0.5,
+     "text": "A past incident had the same failure class",
+     "evidence": "E26",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "2 runs succeeded after this change and before the first anomaly",
+     "evidence": "E7",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Code change cf29e63 on load_claims: \"Shorten batch log line\"",
+   "confidence": 0.45,
+   "score": {
+    "for": 4.5,
+    "against": 2,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S3",
+   "component": "stg_claims",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-07T15:40:00",
+   "claims": [
+    {
+     "stance": "against",
+     "weight": 3,
+     "text": "stg_claims is not upstream of the alerting component, so it cannot cause this",
+     "evidence": "E1",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "load_claims, upstream of stg_claims, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E5",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside stg_claims: row_count moved 899.23 -> 0",
+   "confidence": 0.0,
+   "score": {
+    "for": 0,
+    "against": 5,
+    "missing": 1
+   }
+  }
+ ],
+ "causal_chain": [
+  {
+   "component": "core_claims_source",
+   "first_anomaly": null,
+   "signal": "trigger, no abnormal signal of its own",
+   "evidence": "E1"
+  },
+  {
+   "component": "load_claims",
+   "first_anomaly": "2026-12-07T15:30:00",
+   "signal": "row_count moved 903.97 -> 0",
+   "evidence": "E5"
+  }
+ ],
+ "timeline": [
+  {
+   "ts": "2026-12-07T14:20:00",
+   "component": "load_claims",
+   "event": "code change cf29e63: Shorten batch log line"
+  },
+  {
+   "ts": "2026-12-07T15:25:00",
+   "component": "core_claims_source",
+   "event": "schema change c7ee6f2: Rename field branch_code to site_code"
+  },
+  {
+   "ts": "2026-12-07T15:30:00",
+   "component": "load_claims",
+   "event": "row_count moved 903.97 -> 0",
+   "evidence": "E5"
+  },
+  {
+   "ts": "2026-12-07T15:32:00",
+   "component": "load_claims",
+   "event": "ERROR: column branch_code not found in incoming file",
+   "evidence": "E6"
+  },
+  {
+   "ts": "2026-12-07T15:34:00",
+   "component": "load_claims",
+   "event": "run load_cla-011 failed",
+   "evidence": "E7"
+  },
+  {
+   "ts": "2026-12-07T15:40:00",
+   "component": "stg_claims",
+   "event": "row_count moved 899.23 -> 0",
+   "evidence": "E8"
+  },
+  {
+   "ts": "2026-12-07T16:20:00",
+   "component": "load_claims",
+   "event": "ALERT Load job failed"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 3
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 0
+  }
+ ],
+ "llm_log": [],
+ "security": {
+  "injection_attempts": [],
+  "masked_values": {},
+  "blocked_tool_calls": []
+ },
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "note": "Diagnosis only. Nothing was changed on any system."
+ },
+ "evidence": {
+  "E1": {
+   "id": "E1",
+   "tool": "get_lineage",
+   "args": {},
+   "result": {
+    "nodes": [
+     {
+      "id": "core_claims_source",
+      "type": "source"
+     },
+     {
+      "id": "load_claims",
+      "type": "ingestion"
+     },
+     {
+      "id": "stg_claims",
+      "type": "table"
+     },
+     {
+      "id": "fct_claims_daily",
+      "type": "table"
+     },
+     {
+      "id": "ops_dashboard",
+      "type": "dashboard"
+     },
+     {
+      "id": "marketing_report",
+      "type": "dashboard"
+     }
+    ],
+    "edges": [
+     [
+      "core_claims_source",
+      "load_claims"
+     ],
+     [
+      "load_claims",
+      "stg_claims"
+     ],
+     [
+      "stg_claims",
+      "fct_claims_daily"
+     ],
+     [
+      "fct_claims_daily",
+      "ops_dashboard"
+     ],
+     [
+      "stg_claims",
+      "marketing_report"
+     ]
+    ]
+   }
+  },
+  "E2": {
+   "id": "E2",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "core_claims_source"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 894.3698
+    }
+   ]
+  },
+  "E3": {
+   "id": "E3",
+   "tool": "new_log_events",
+   "args": {
+    "component": "core_claims_source"
+   },
+   "result": []
+  },
+  "E4": {
+   "id": "E4",
+   "tool": "get_runs",
+   "args": {
+    "component": "core_claims_source"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E5": {
+   "id": "E5",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_claims"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-07T15:30:00",
+     "before": 903.9739,
+     "after": 0.0,
+     "ratio": 0.0,
+     "direction": "down"
+    }
+   ]
+  },
+  "E6": {
+   "id": "E6",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_claims"
+   },
+   "result": [
+    {
+     "first_seen": "2026-12-07T15:32:00",
+     "level": "ERROR",
+     "message": "column branch_code not found in incoming file",
+     "count": 1
+    }
+   ]
+  },
+  "E7": {
+   "id": "E7",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_claims"
+   },
+   "result": {
+    "anomalies": [
+     {
+      "kind": "failed",
+      "ts": "2026-12-07T15:34:00",
+      "run_id": "load_cla-011"
+     },
+     {
+      "kind": "failed",
+      "ts": "2026-12-07T16:04:00",
+      "run_id": "load_cla-012"
+     }
+    ],
+    "runs": [
+     {
+      "run_id": "load_cla-003",
+      "component": "load_claims",
+      "start": "2026-12-07T11:30:00",
+      "end": "2026-12-07T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-004",
+      "component": "load_claims",
+      "start": "2026-12-07T12:00:00",
+      "end": "2026-12-07T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-005",
+      "component": "load_claims",
+      "start": "2026-12-07T12:30:00",
+      "end": "2026-12-07T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-006",
+      "component": "load_claims",
+      "start": "2026-12-07T13:00:00",
+      "end": "2026-12-07T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-007",
+      "component": "load_claims",
+      "start": "2026-12-07T13:30:00",
+      "end": "2026-12-07T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-008",
+      "component": "load_claims",
+      "start": "2026-12-07T14:00:00",
+      "end": "2026-12-07T14:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-009",
+      "component": "load_claims",
+      "start": "2026-12-07T14:30:00",
+      "end": "2026-12-07T14:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-010",
+      "component": "load_claims",
+      "start": "2026-12-07T15:00:00",
+      "end": "2026-12-07T15:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-011",
+      "component": "load_claims",
+      "start": "2026-12-07T15:30:00",
+      "end": "2026-12-07T15:34:00",
+      "status": "failed",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-012",
+      "component": "load_claims",
+      "start": "2026-12-07T16:00:00",
+      "end": "2026-12-07T16:04:00",
+      "status": "failed",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E8": {
+   "id": "E8",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_claims"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-07T15:40:00",
+     "before": 899.227,
+     "after": 0.0,
+     "ratio": 0.0,
+     "direction": "down"
+    }
+   ]
+  },
+  "E9": {
+   "id": "E9",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_claims"
+   },
+   "result": []
+  },
+  "E10": {
+   "id": "E10",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_claims"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "stg_clai-003",
+      "component": "stg_claims",
+      "start": "2026-12-07T11:30:00",
+      "end": "2026-12-07T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-004",
+      "component": "stg_claims",
+      "start": "2026-12-07T12:00:00",
+      "end": "2026-12-07T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-005",
+      "component": "stg_claims",
+      "start": "2026-12-07T12:30:00",
+      "end": "2026-12-07T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-006",
+      "component": "stg_claims",
+      "start": "2026-12-07T13:00:00",
+      "end": "2026-12-07T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-007",
+      "component": "stg_claims",
+      "start": "2026-12-07T13:30:00",
+      "end": "2026-12-07T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-008",
+      "component": "stg_claims",
+      "start": "2026-12-07T14:00:00",
+      "end": "2026-12-07T14:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-009",
+      "component": "stg_claims",
+      "start": "2026-12-07T14:30:00",
+      "end": "2026-12-07T14:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-010",
+      "component": "stg_claims",
+      "start": "2026-12-07T15:00:00",
+      "end": "2026-12-07T15:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-011",
+      "component": "stg_claims",
+      "start": "2026-12-07T15:30:00",
+      "end": "2026-12-07T15:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-012",
+      "component": "stg_claims",
+      "start": "2026-12-07T16:00:00",
+      "end": "2026-12-07T16:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E11": {
+   "id": "E11",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "result": [
+    {
+     "metric": "revenue",
+     "stable": true,
+     "median": 486529.0686
+    },
+    {
+     "metric": "rows_out",
+     "stable": true,
+     "median": 898.171
+    }
+   ]
+  },
+  "E12": {
+   "id": "E12",
+   "tool": "new_log_events",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "result": []
+  },
+  "E13": {
+   "id": "E13",
+   "tool": "get_runs",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "fct_clai-003",
+      "component": "fct_claims_daily",
+      "start": "2026-12-07T11:30:00",
+      "end": "2026-12-07T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-004",
+      "component": "fct_claims_daily",
+      "start": "2026-12-07T12:00:00",
+      "end": "2026-12-07T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-005",
+      "component": "fct_claims_daily",
+      "start": "2026-12-07T12:30:00",
+      "end": "2026-12-07T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-006",
+      "component": "fct_claims_daily",
+      "start": "2026-12-07T13:00:00",
+      "end": "2026-12-07T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-007",
+      "component": "fct_claims_daily",
+      "start": "2026-12-07T13:30:00",
+      "end": "2026-12-07T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-008",
+      "component": "fct_claims_daily",
+      "start": "2026-12-07T14:00:00",
+      "end": "2026-12-07T14:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-009",
+      "component": "fct_claims_daily",
+      "start": "2026-12-07T14:30:00",
+      "end": "2026-12-07T14:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-010",
+      "component": "fct_claims_daily",
+      "start": "2026-12-07T15:00:00",
+      "end": "2026-12-07T15:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-011",
+      "component": "fct_claims_daily",
+      "start": "2026-12-07T15:30:00",
+      "end": "2026-12-07T15:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-012",
+      "component": "fct_claims_daily",
+      "start": "2026-12-07T16:00:00",
+      "end": "2026-12-07T16:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E14": {
+   "id": "E14",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": [
+    {
+     "metric": "freshness_minutes",
+     "stable": true,
+     "median": 12.1256
+    }
+   ]
+  },
+  "E15": {
+   "id": "E15",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": []
+  },
+  "E16": {
+   "id": "E16",
+   "tool": "get_runs",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E17": {
+   "id": "E17",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": []
+  },
+  "E18": {
+   "id": "E18",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": []
+  },
+  "E19": {
+   "id": "E19",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E20": {
+   "id": "E20",
+   "tool": "get_calendar",
+   "args": {},
+   "result": []
+  },
+  "E21": {
+   "id": "E21",
+   "tool": "get_changes",
+   "args": {},
+   "result": [
+    {
+     "id": "cf29e63",
+     "ts": "2026-12-07T14:20:00",
+     "component": "load_claims",
+     "type": "code",
+     "author": "asha",
+     "message": "Shorten batch log line",
+     "files": [
+      "ingest/load.py"
+     ],
+     "diff": "-    log.info(\"batch %s loaded ok\", n)\n+    log.info(\"batch %s loaded\", n)"
+    },
+    {
+     "id": "c7ee6f2",
+     "ts": "2026-12-07T15:25:00",
+     "component": "core_claims_source",
+     "type": "schema",
+     "author": "meera",
+     "message": "Rename field branch_code to site_code",
+     "files": [
+      "contracts/source.json"
+     ],
+     "diff": "-  \"branch_code\": \"string\"\n+  \"site_code\": \"string\""
+    }
+   ]
+  },
+  "E22": {
+   "id": "E22",
+   "tool": "get_changes",
+   "args": {
+    "component": "load_claims"
+   },
+   "result": [
+    {
+     "id": "cf29e63",
+     "ts": "2026-12-07T14:20:00",
+     "component": "load_claims",
+     "type": "code",
+     "author": "asha",
+     "message": "Shorten batch log line",
+     "files": [
+      "ingest/load.py"
+     ],
+     "diff": "-    log.info(\"batch %s loaded ok\", n)\n+    log.info(\"batch %s loaded\", n)"
+    }
+   ]
+  },
+  "E23": {
+   "id": "E23",
+   "tool": "get_changes",
+   "args": {
+    "component": "core_claims_source"
+   },
+   "result": [
+    {
+     "id": "c7ee6f2",
+     "ts": "2026-12-07T15:25:00",
+     "component": "core_claims_source",
+     "type": "schema",
+     "author": "meera",
+     "message": "Rename field branch_code to site_code",
+     "files": [
+      "contracts/source.json"
+     ],
+     "diff": "-  \"branch_code\": \"string\"\n+  \"site_code\": \"string\""
+    }
+   ]
+  },
+  "E24": {
+   "id": "E24",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_claims"
+   },
+   "result": []
+  },
+  "E25": {
+   "id": "E25",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "schema change Schema change c7ee6f2 on core_claims_source: \"Rename field branch_code to site_code\""
+   },
+   "result": [
+    {
+     "id": "P-102",
+     "class": "schema_change",
+     "summary": "schema change renamed column and broke loader"
+    }
+   ]
+  },
+  "E26": {
+   "id": "E26",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "schema change Code change cf29e63 on load_claims: \"Shorten batch log line\""
+   },
+   "result": [
+    {
+     "id": "P-102",
+     "class": "schema_change",
+     "summary": "schema change renamed column and broke loader"
+    }
+   ]
+  },
+  "E27": {
+   "id": "E27",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside stg_claims: row_count moved 899.23 -> 0"
+   },
+   "result": []
+  },
+  "E28": {
+   "id": "E28",
+   "tool": "coverage",
+   "args": {
+    "component": "core_claims_source"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  },
+  "E29": {
+   "id": "E29",
+   "tool": "coverage",
+   "args": {
+    "component": "load_claims"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E30": {
+   "id": "E30",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_claims"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "core_claims_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "core_claims_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "core_claims_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_claims"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_claims"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_claims"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_claims"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_claims"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_claims"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "load_claims"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "core_claims_source"
+   },
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_claims"
+   },
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "schema change Schema change c7ee6f2 on core_claims_source: \"Rename field branch_code to site_code\""
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "schema change Code change cf29e63 on load_claims: \"Shorten batch log line\""
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside stg_claims: row_count moved 899.23 -> 0"
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "core_claims_source"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "load_claims"
+   },
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_claims"
+   },
+   "evidence": "E30"
+  }
+ ],
+ "warnings": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 30,
+  "seconds": 0.04
+ }
+}

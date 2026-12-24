@@ -1,0 +1,14 @@
+[
+ {
+  "id": "c5966fd",
+  "ts": "2026-12-04T06:36:00",
+  "component": "ingest_payments",
+  "type": "code",
+  "author": "vikram",
+  "message": "Clean up date handling",
+  "files": [
+   "ingest/dates.py"
+  ],
+  "diff": "-    return stamp.astimezone(IST).date()\n+    return stamp.date()  # already utc"
+ }
+]

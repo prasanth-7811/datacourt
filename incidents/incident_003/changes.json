@@ -1,0 +1,26 @@
+[
+ {
+  "id": "c1535c8",
+  "ts": "2026-12-02T15:06:00",
+  "component": "fct_payments_daily",
+  "type": "code",
+  "author": "asha",
+  "message": "Simplify customer join",
+  "files": [
+   "models/fct_payments_daily.sql"
+  ],
+  "diff": "-left join dim_customer c on o.customer_id = c.customer_id and c.is_current\n+left join dim_customer c on o.customer_id = c.customer_id"
+ },
+ {
+  "id": "c5dc3dd",
+  "ts": "2026-12-02T15:08:00",
+  "component": "exec_dashboard",
+  "type": "code",
+  "author": "vikram",
+  "message": "Restyle header",
+  "files": [
+   "web/theme.css"
+  ],
+  "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+ }
+]

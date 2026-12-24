@@ -1,0 +1,26 @@
+[
+ {
+  "id": "cf29e63",
+  "ts": "2026-12-07T14:20:00",
+  "component": "load_claims",
+  "type": "code",
+  "author": "asha",
+  "message": "Shorten batch log line",
+  "files": [
+   "ingest/load.py"
+  ],
+  "diff": "-    log.info(\"batch %s loaded ok\", n)\n+    log.info(\"batch %s loaded\", n)"
+ },
+ {
+  "id": "c7ee6f2",
+  "ts": "2026-12-07T15:25:00",
+  "component": "core_claims_source",
+  "type": "schema",
+  "author": "meera",
+  "message": "Rename field branch_code to site_code",
+  "files": [
+   "contracts/source.json"
+  ],
+  "diff": "-  \"branch_code\": \"string\"\n+  \"site_code\": \"string\""
+ }
+]

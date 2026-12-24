@@ -1,0 +1,1323 @@
+{
+ "schema": "datacourt/level1",
+ "version": "0.1.0",
+ "incident": "incident_007",
+ "alert": {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-15T13:00:00",
+  "title": "Records are missing",
+  "component": "fct_orders_daily",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ "triage": {
+  "real_incident": true,
+  "reason": "Abnormal signals that no planned event explains.",
+  "severity": "SEV-1",
+  "severity_basis": {
+   "business_critical": true,
+   "sla_breached": true,
+   "minutes_from_onset_to_alert": 60,
+   "downstream_components": 5
+  },
+  "grouped_alerts": [
+   "A-1"
+  ],
+  "separate_alerts": [],
+  "first_affected_component": "vendor_orders_source",
+  "blast_radius": [
+   "exec_dashboard",
+   "fct_orders_daily",
+   "hr_report",
+   "pull_orders",
+   "stg_orders"
+  ],
+  "lineage_evidence": "E1"
+ },
+ "diagnosis": {
+  "verdict": "ROOT_CAUSE_FOUND",
+  "inconclusive_reason": null,
+  "what": "Fault inside vendor_orders_source: http_429_rate moved 0 -> 0.42",
+  "where": "vendor_orders_source",
+  "when": "2026-12-15T12:00:00",
+  "why": "Throttling or API errors rose at the dependency at vendor_orders_source [E2]; 4 of 4 abnormal components sit at or below vendor_orders_source [E1]; vendor_orders_source shows the earliest anomaly in the case [E2]",
+  "symptom": "Records are missing at fct_orders_daily",
+  "failure_class": "api_dependency",
+  "failure_class_name": "API failure, rate limit or dependency issue",
+  "suspect": "S1",
+  "confidence": 0.77,
+  "confidence_basis": {
+   "for": 5.0,
+   "against": 0,
+   "missing": 0,
+   "formula": "for / (for + k + 2*against), capped at 0.95 - 0.12*missing",
+   "settings": {
+    "k": 1.5,
+    "against": 2.0,
+    "cap": 0.95,
+    "per_missing": 0.12,
+    "convict": 0.6,
+    "margin": 0.1,
+    "clear": 3.0
+   }
+  },
+  "missing_evidence": [],
+  "evidence": [
+   "E1",
+   "E2"
+  ]
+ },
+ "suspects": [
+  {
+   "id": "S1",
+   "component": "vendor_orders_source",
+   "class": "api_dependency",
+   "change": null,
+   "trigger_ts": "2026-12-15T12:00:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 3,
+     "text": "Throttling or API errors rose at the dependency at vendor_orders_source",
+     "evidence": "E2",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "http_429_rate: 0.0 -> 0.4223"
+    },
+    {
+     "stance": "for",
+     "weight": 1.0,
+     "text": "4 of 4 abnormal components sit at or below vendor_orders_source",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "vendor_orders_source shows the earliest anomaly in the case",
+     "evidence": "E2",
+     "actor": "detective",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "convicted",
+   "statement": "Fault inside vendor_orders_source: http_429_rate moved 0 -> 0.42",
+   "confidence": 0.77,
+   "score": {
+    "for": 5.0,
+    "against": 0,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S2",
+   "component": "pull_orders",
+   "class": "api_dependency",
+   "change": null,
+   "trigger_ts": "2026-12-15T12:10:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 2,
+     "text": "An outside service throttled or failed calls at pull_orders",
+     "evidence": "E6",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "429 Too Many Requests, giving up after 5 attempts"
+    },
+    {
+     "stance": "for",
+     "weight": 0.75,
+     "text": "3 of 4 abnormal components sit at or below pull_orders",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "vendor_orders_source, upstream of pull_orders, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E2",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "S1 (vendor_orders_source) is upstream, came first and explains this",
+     "evidence": "E2",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside pull_orders: row_count moved 4,974.56 -> 2,480.03",
+   "confidence": 0.22,
+   "score": {
+    "for": 2.75,
+    "against": 4,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S3",
+   "component": "stg_orders",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-15T12:10:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 0.5,
+     "text": "2 of 4 abnormal components sit at or below stg_orders",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "stg_orders logged a new message when the trouble began",
+     "evidence": "E9",
+     "actor": "detective",
+     "kind": "fingerprint",
+     "quote": "schema check: optional field missing in some rows"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "vendor_orders_source, upstream of stg_orders, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E2",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "S1 (vendor_orders_source) is upstream, came first and explains this",
+     "evidence": "E2",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside stg_orders: row_count moved 4,988.84 -> 2,446.02",
+   "confidence": 0.14,
+   "score": {
+    "for": 1.5,
+    "against": 4,
+    "missing": 1
+   }
+  },
+  {
+   "id": "S4",
+   "component": "fct_orders_daily",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-15T12:10:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 0.25,
+     "text": "1 of 4 abnormal components sit at or below fct_orders_daily",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "vendor_orders_source, upstream of fct_orders_daily, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E2",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "S1 (vendor_orders_source) is upstream, came first and explains this",
+     "evidence": "E2",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside fct_orders_daily: revenue moved 2,701,031.38 -> 1,353,259.91",
+   "confidence": 0.03,
+   "score": {
+    "for": 0.25,
+    "against": 4,
+    "missing": 1
+   }
+  }
+ ],
+ "causal_chain": [
+  {
+   "component": "vendor_orders_source",
+   "first_anomaly": "2026-12-15T12:00:00",
+   "signal": "http_429_rate moved 0 -> 0.42",
+   "evidence": "E2"
+  },
+  {
+   "component": "pull_orders",
+   "first_anomaly": "2026-12-15T12:10:00",
+   "signal": "row_count moved 4,974.56 -> 2,480.03",
+   "evidence": "E5"
+  },
+  {
+   "component": "stg_orders",
+   "first_anomaly": "2026-12-15T12:10:00",
+   "signal": "row_count moved 4,988.84 -> 2,446.02",
+   "evidence": "E8"
+  },
+  {
+   "component": "fct_orders_daily",
+   "first_anomaly": "2026-12-15T12:10:00",
+   "signal": "revenue moved 2,701,031.38 -> 1,353,259.91",
+   "evidence": "E11"
+  }
+ ],
+ "timeline": [
+  {
+   "ts": "2026-12-15T12:00:00",
+   "component": "vendor_orders_source",
+   "event": "http_429_rate moved 0 -> 0.42",
+   "evidence": "E2"
+  },
+  {
+   "ts": "2026-12-15T12:10:00",
+   "component": "pull_orders",
+   "event": "row_count moved 4,974.56 -> 2,480.03",
+   "evidence": "E5"
+  },
+  {
+   "ts": "2026-12-15T12:10:00",
+   "component": "pull_orders",
+   "event": "ERROR: 429 Too Many Requests, giving up after 5 attempts",
+   "evidence": "E6"
+  },
+  {
+   "ts": "2026-12-15T12:10:00",
+   "component": "stg_orders",
+   "event": "row_count moved 4,988.84 -> 2,446.02",
+   "evidence": "E8"
+  },
+  {
+   "ts": "2026-12-15T12:10:00",
+   "component": "fct_orders_daily",
+   "event": "revenue moved 2,701,031.38 -> 1,353,259.91",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-15T12:10:00",
+   "component": "fct_orders_daily",
+   "event": "rows_out moved 5,032.02 -> 2,462.03",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-15T12:15:00",
+   "component": "stg_orders",
+   "event": "WARN: schema check: optional field missing in some rows",
+   "evidence": "E9"
+  },
+  {
+   "ts": "2026-12-15T13:00:00",
+   "component": "fct_orders_daily",
+   "event": "ALERT Records are missing"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 4
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 3
+  }
+ ],
+ "llm_log": [],
+ "security": {
+  "injection_attempts": [],
+  "masked_values": {},
+  "blocked_tool_calls": []
+ },
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "note": "Diagnosis only. Nothing was changed on any system."
+ },
+ "evidence": {
+  "E1": {
+   "id": "E1",
+   "tool": "get_lineage",
+   "args": {},
+   "result": {
+    "nodes": [
+     {
+      "id": "vendor_orders_source",
+      "type": "source"
+     },
+     {
+      "id": "pull_orders",
+      "type": "ingestion"
+     },
+     {
+      "id": "stg_orders",
+      "type": "table"
+     },
+     {
+      "id": "fct_orders_daily",
+      "type": "table"
+     },
+     {
+      "id": "exec_dashboard",
+      "type": "dashboard"
+     },
+     {
+      "id": "hr_report",
+      "type": "dashboard"
+     }
+    ],
+    "edges": [
+     [
+      "vendor_orders_source",
+      "pull_orders"
+     ],
+     [
+      "pull_orders",
+      "stg_orders"
+     ],
+     [
+      "stg_orders",
+      "fct_orders_daily"
+     ],
+     [
+      "fct_orders_daily",
+      "exec_dashboard"
+     ],
+     [
+      "stg_orders",
+      "hr_report"
+     ]
+    ]
+   }
+  },
+  "E2": {
+   "id": "E2",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "result": [
+    {
+     "metric": "http_429_rate",
+     "onset": "2026-12-15T12:00:00",
+     "before": 0.0,
+     "after": 0.4223,
+     "ratio": null,
+     "direction": "up"
+    },
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 5010.7768
+    }
+   ]
+  },
+  "E3": {
+   "id": "E3",
+   "tool": "new_log_events",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "result": []
+  },
+  "E4": {
+   "id": "E4",
+   "tool": "get_runs",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E5": {
+   "id": "E5",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "pull_orders"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-15T12:10:00",
+     "before": 4974.5629,
+     "after": 2480.0295,
+     "ratio": 0.4985,
+     "direction": "down"
+    }
+   ]
+  },
+  "E6": {
+   "id": "E6",
+   "tool": "new_log_events",
+   "args": {
+    "component": "pull_orders"
+   },
+   "result": [
+    {
+     "first_seen": "2026-12-15T12:10:00",
+     "level": "ERROR",
+     "message": "429 Too Many Requests, giving up after 5 attempts",
+     "count": 1
+    }
+   ]
+  },
+  "E7": {
+   "id": "E7",
+   "tool": "get_runs",
+   "args": {
+    "component": "pull_orders"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "pull_ord-002",
+      "component": "pull_orders",
+      "start": "2026-12-15T08:00:00",
+      "end": "2026-12-15T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-003",
+      "component": "pull_orders",
+      "start": "2026-12-15T08:30:00",
+      "end": "2026-12-15T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-004",
+      "component": "pull_orders",
+      "start": "2026-12-15T09:00:00",
+      "end": "2026-12-15T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-005",
+      "component": "pull_orders",
+      "start": "2026-12-15T09:30:00",
+      "end": "2026-12-15T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-006",
+      "component": "pull_orders",
+      "start": "2026-12-15T10:00:00",
+      "end": "2026-12-15T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-007",
+      "component": "pull_orders",
+      "start": "2026-12-15T10:30:00",
+      "end": "2026-12-15T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-008",
+      "component": "pull_orders",
+      "start": "2026-12-15T11:00:00",
+      "end": "2026-12-15T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-009",
+      "component": "pull_orders",
+      "start": "2026-12-15T11:30:00",
+      "end": "2026-12-15T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-010",
+      "component": "pull_orders",
+      "start": "2026-12-15T12:00:00",
+      "end": "2026-12-15T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "pull_ord-011",
+      "component": "pull_orders",
+      "start": "2026-12-15T12:30:00",
+      "end": "2026-12-15T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E8": {
+   "id": "E8",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_orders"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-15T12:10:00",
+     "before": 4988.8442,
+     "after": 2446.0212,
+     "ratio": 0.4903,
+     "direction": "down"
+    }
+   ]
+  },
+  "E9": {
+   "id": "E9",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_orders"
+   },
+   "result": [
+    {
+     "first_seen": "2026-12-15T12:15:00",
+     "level": "WARN",
+     "message": "schema check: optional field missing in some rows",
+     "count": 1
+    }
+   ]
+  },
+  "E10": {
+   "id": "E10",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_orders"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "stg_orde-002",
+      "component": "stg_orders",
+      "start": "2026-12-15T08:00:00",
+      "end": "2026-12-15T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-003",
+      "component": "stg_orders",
+      "start": "2026-12-15T08:30:00",
+      "end": "2026-12-15T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-004",
+      "component": "stg_orders",
+      "start": "2026-12-15T09:00:00",
+      "end": "2026-12-15T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-005",
+      "component": "stg_orders",
+      "start": "2026-12-15T09:30:00",
+      "end": "2026-12-15T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-006",
+      "component": "stg_orders",
+      "start": "2026-12-15T10:00:00",
+      "end": "2026-12-15T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-007",
+      "component": "stg_orders",
+      "start": "2026-12-15T10:30:00",
+      "end": "2026-12-15T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-008",
+      "component": "stg_orders",
+      "start": "2026-12-15T11:00:00",
+      "end": "2026-12-15T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-009",
+      "component": "stg_orders",
+      "start": "2026-12-15T11:30:00",
+      "end": "2026-12-15T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-010",
+      "component": "stg_orders",
+      "start": "2026-12-15T12:00:00",
+      "end": "2026-12-15T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_orde-011",
+      "component": "stg_orders",
+      "start": "2026-12-15T12:30:00",
+      "end": "2026-12-15T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E11": {
+   "id": "E11",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "result": [
+    {
+     "metric": "revenue",
+     "onset": "2026-12-15T12:10:00",
+     "before": 2701031.3793,
+     "after": 1353259.9068,
+     "ratio": 0.501,
+     "direction": "down"
+    },
+    {
+     "metric": "rows_out",
+     "onset": "2026-12-15T12:10:00",
+     "before": 5032.0177,
+     "after": 2462.0253,
+     "ratio": 0.4893,
+     "direction": "down"
+    }
+   ]
+  },
+  "E12": {
+   "id": "E12",
+   "tool": "new_log_events",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "result": []
+  },
+  "E13": {
+   "id": "E13",
+   "tool": "get_runs",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "fct_orde-002",
+      "component": "fct_orders_daily",
+      "start": "2026-12-15T08:00:00",
+      "end": "2026-12-15T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_orde-003",
+      "component": "fct_orders_daily",
+      "start": "2026-12-15T08:30:00",
+      "end": "2026-12-15T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_orde-004",
+      "component": "fct_orders_daily",
+      "start": "2026-12-15T09:00:00",
+      "end": "2026-12-15T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_orde-005",
+      "component": "fct_orders_daily",
+      "start": "2026-12-15T09:30:00",
+      "end": "2026-12-15T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_orde-006",
+      "component": "fct_orders_daily",
+      "start": "2026-12-15T10:00:00",
+      "end": "2026-12-15T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_orde-007",
+      "component": "fct_orders_daily",
+      "start": "2026-12-15T10:30:00",
+      "end": "2026-12-15T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_orde-008",
+      "component": "fct_orders_daily",
+      "start": "2026-12-15T11:00:00",
+      "end": "2026-12-15T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_orde-009",
+      "component": "fct_orders_daily",
+      "start": "2026-12-15T11:30:00",
+      "end": "2026-12-15T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_orde-010",
+      "component": "fct_orders_daily",
+      "start": "2026-12-15T12:00:00",
+      "end": "2026-12-15T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_orde-011",
+      "component": "fct_orders_daily",
+      "start": "2026-12-15T12:30:00",
+      "end": "2026-12-15T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E14": {
+   "id": "E14",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "result": [
+    {
+     "metric": "freshness_minutes",
+     "stable": true,
+     "median": 11.9062
+    }
+   ]
+  },
+  "E15": {
+   "id": "E15",
+   "tool": "new_log_events",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "result": []
+  },
+  "E16": {
+   "id": "E16",
+   "tool": "get_runs",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E17": {
+   "id": "E17",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "hr_report"
+   },
+   "result": []
+  },
+  "E18": {
+   "id": "E18",
+   "tool": "new_log_events",
+   "args": {
+    "component": "hr_report"
+   },
+   "result": []
+  },
+  "E19": {
+   "id": "E19",
+   "tool": "get_runs",
+   "args": {
+    "component": "hr_report"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E20": {
+   "id": "E20",
+   "tool": "get_calendar",
+   "args": {},
+   "result": []
+  },
+  "E21": {
+   "id": "E21",
+   "tool": "get_changes",
+   "args": {},
+   "result": []
+  },
+  "E22": {
+   "id": "E22",
+   "tool": "get_changes",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "result": []
+  },
+  "E23": {
+   "id": "E23",
+   "tool": "get_changes",
+   "args": {
+    "component": "pull_orders"
+   },
+   "result": []
+  },
+  "E24": {
+   "id": "E24",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_orders"
+   },
+   "result": []
+  },
+  "E25": {
+   "id": "E25",
+   "tool": "get_changes",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "result": []
+  },
+  "E26": {
+   "id": "E26",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "api dependency Fault inside vendor_orders_source: http_429_rate moved 0 -> 0.42"
+   },
+   "result": []
+  },
+  "E27": {
+   "id": "E27",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "api dependency Fault inside pull_orders: row_count moved 4,974.56 -> 2,480.03"
+   },
+   "result": []
+  },
+  "E28": {
+   "id": "E28",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside stg_orders: row_count moved 4,988.84 -> 2,446.02"
+   },
+   "result": []
+  },
+  "E29": {
+   "id": "E29",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside fct_orders_daily: revenue moved 2,701,031.38 -> 1,353,259.91"
+   },
+   "result": []
+  },
+  "E30": {
+   "id": "E30",
+   "tool": "coverage",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  },
+  "E31": {
+   "id": "E31",
+   "tool": "coverage",
+   "args": {
+    "component": "pull_orders"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E32": {
+   "id": "E32",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_orders"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E33": {
+   "id": "E33",
+   "tool": "coverage",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": true
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "hr_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "hr_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "hr_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "api dependency Fault inside vendor_orders_source: http_429_rate moved 0 -> 0.42"
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "api dependency Fault inside pull_orders: row_count moved 4,974.56 -> 2,480.03"
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside stg_orders: row_count moved 4,988.84 -> 2,446.02"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside fct_orders_daily: revenue moved 2,701,031.38 -> 1,353,259.91"
+   },
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "evidence": "E30"
+  },
+  {
+   "step": 31,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E31"
+  },
+  {
+   "step": 32,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E32"
+  },
+  {
+   "step": 33,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "evidence": "E33"
+  }
+ ],
+ "warnings": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 33,
+  "seconds": 0.04
+ }
+}

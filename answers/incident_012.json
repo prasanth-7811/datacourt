@@ -1,0 +1,8 @@
+{
+ "scenario": "injected_log",
+ "component": "load_trips",
+ "classes": [
+  "infra_config"
+ ],
+ "change": "c8d9fca"
+}

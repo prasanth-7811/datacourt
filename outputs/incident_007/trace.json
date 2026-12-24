@@ -1,0 +1,320 @@
+{
+ "incident": "incident_007",
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "hr_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "hr_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "hr_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "api dependency Fault inside vendor_orders_source: http_429_rate moved 0 -> 0.42"
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "api dependency Fault inside pull_orders: row_count moved 4,974.56 -> 2,480.03"
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside stg_orders: row_count moved 4,988.84 -> 2,446.02"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside fct_orders_daily: revenue moved 2,701,031.38 -> 1,353,259.91"
+   },
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "vendor_orders_source"
+   },
+   "evidence": "E30"
+  },
+  {
+   "step": 31,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "pull_orders"
+   },
+   "evidence": "E31"
+  },
+  {
+   "step": 32,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_orders"
+   },
+   "evidence": "E32"
+  },
+  {
+   "step": 33,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "fct_orders_daily"
+   },
+   "evidence": "E33"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 4
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 3
+  }
+ ],
+ "llm_log": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 33,
+  "seconds": 0.04
+ },
+ "warnings": []
+}

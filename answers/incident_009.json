@@ -1,0 +1,8 @@
+{
+ "scenario": "timezone_bug",
+ "component": "ingest_payments",
+ "classes": [
+  "code_defect"
+ ],
+ "change": "c5966fd"
+}

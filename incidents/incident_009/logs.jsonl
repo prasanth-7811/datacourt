@@ -1,0 +1,20 @@
+{"ts": "2026-12-04T01:00:00", "component": "ingest_payments", "level": "INFO", "message": "batch 1000 loaded"}
+{"ts": "2026-12-04T01:01:00", "component": "ingest_payments", "level": "WARN", "message": "slow response from peer after 1402 ms, retried once"}
+{"ts": "2026-12-04T01:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-04T02:00:00", "component": "ingest_payments", "level": "INFO", "message": "batch 1006 loaded"}
+{"ts": "2026-12-04T02:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-04T03:00:00", "component": "ingest_payments", "level": "INFO", "message": "batch 1012 loaded"}
+{"ts": "2026-12-04T03:01:00", "component": "ingest_payments", "level": "WARN", "message": "slow response from peer after 868 ms, retried once"}
+{"ts": "2026-12-04T03:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-04T04:00:00", "component": "ingest_payments", "level": "INFO", "message": "batch 1018 loaded"}
+{"ts": "2026-12-04T04:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-04T04:20:00", "component": "partner_payments_source", "level": "WARN", "message": "3 late files arrived"}
+{"ts": "2026-12-04T05:00:00", "component": "ingest_payments", "level": "INFO", "message": "batch 1024 loaded"}
+{"ts": "2026-12-04T05:01:00", "component": "ingest_payments", "level": "WARN", "message": "slow response from peer after 1496 ms, retried once"}
+{"ts": "2026-12-04T05:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-04T06:00:00", "component": "ingest_payments", "level": "INFO", "message": "batch 1030 loaded"}
+{"ts": "2026-12-04T06:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-04T06:10:00", "component": "partner_payments_source", "level": "WARN", "message": "4 late files arrived"}
+{"ts": "2026-12-04T07:00:00", "component": "ingest_payments", "level": "INFO", "message": "batch 1036 loaded"}
+{"ts": "2026-12-04T07:01:00", "component": "ingest_payments", "level": "WARN", "message": "slow response from peer after 1466 ms, retried once"}
+{"ts": "2026-12-04T07:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}

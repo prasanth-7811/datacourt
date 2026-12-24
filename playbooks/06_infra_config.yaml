@@ -1,0 +1,14 @@
+id: infra_config
+name: Infrastructure or configuration change
+signals:
+  changes:
+    - {type: [config, infra], weight: 2, meaning: "a runtime setting was changed"}
+    - {pattern: "memory|cpu|pool|timeout|replica|worker|disk|heap|concurrency|max_", weight: 1, meaning: "the setting controls a resource limit"}
+  logs:
+    - {pattern: "oom|out ?of ?memory|memory limit|heap space|exit code 137|evicted|no space left|pool (is )?(exhausted|full)|too many (open|connections)|waiting for (a )?(free )?connection", weight: 3, meaning: "a resource limit was hit"}
+  metrics:
+    - {name: "memory|cpu|disk|pool", direction: up, weight: 1, meaning: "resource pressure rose"}
+steps:
+  - Compare the setting before and after the change.
+  - Check whether load grew enough to explain the failure without the change.
+missing_hint: resource usage per worker

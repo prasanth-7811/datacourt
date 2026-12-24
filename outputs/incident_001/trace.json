@@ -1,0 +1,320 @@
+{
+ "incident": "incident_001",
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_trips"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_trips"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_trips"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_trips"
+   },
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "pipeline failure Fault inside stg_trips: WARN: no progress for 300 s, table lock not granted"
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside mart_trips_daily: rows_out moved 897.58 -> 0"
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Code change ce01f8f on finance_dashboard: \"Update button colour\""
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside finance_dashboard: freshness_minutes moved 11.95 -> 92.94"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "evidence": "E30"
+  },
+  {
+   "step": 31,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_trips"
+   },
+   "evidence": "E31"
+  },
+  {
+   "step": 32,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "evidence": "E32"
+  },
+  {
+   "step": 33,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E33"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 4
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 2
+  }
+ ],
+ "llm_log": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 33,
+  "seconds": 0.04
+ },
+ "warnings": []
+}

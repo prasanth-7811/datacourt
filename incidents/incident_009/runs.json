@@ -1,0 +1,338 @@
+[
+ {
+  "run_id": "ingest_p-000",
+  "component": "ingest_payments",
+  "start": "2026-12-04T01:00:00",
+  "end": "2026-12-04T01:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-001",
+  "component": "ingest_payments",
+  "start": "2026-12-04T01:30:00",
+  "end": "2026-12-04T01:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-002",
+  "component": "ingest_payments",
+  "start": "2026-12-04T02:00:00",
+  "end": "2026-12-04T02:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-003",
+  "component": "ingest_payments",
+  "start": "2026-12-04T02:30:00",
+  "end": "2026-12-04T02:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-004",
+  "component": "ingest_payments",
+  "start": "2026-12-04T03:00:00",
+  "end": "2026-12-04T03:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-005",
+  "component": "ingest_payments",
+  "start": "2026-12-04T03:30:00",
+  "end": "2026-12-04T03:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-006",
+  "component": "ingest_payments",
+  "start": "2026-12-04T04:00:00",
+  "end": "2026-12-04T04:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-007",
+  "component": "ingest_payments",
+  "start": "2026-12-04T04:30:00",
+  "end": "2026-12-04T04:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-008",
+  "component": "ingest_payments",
+  "start": "2026-12-04T05:00:00",
+  "end": "2026-12-04T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-009",
+  "component": "ingest_payments",
+  "start": "2026-12-04T05:30:00",
+  "end": "2026-12-04T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-010",
+  "component": "ingest_payments",
+  "start": "2026-12-04T06:00:00",
+  "end": "2026-12-04T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-011",
+  "component": "ingest_payments",
+  "start": "2026-12-04T06:30:00",
+  "end": "2026-12-04T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-012",
+  "component": "ingest_payments",
+  "start": "2026-12-04T07:00:00",
+  "end": "2026-12-04T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "ingest_p-013",
+  "component": "ingest_payments",
+  "start": "2026-12-04T07:30:00",
+  "end": "2026-12-04T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-000",
+  "component": "stg_payments",
+  "start": "2026-12-04T01:00:00",
+  "end": "2026-12-04T01:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-001",
+  "component": "stg_payments",
+  "start": "2026-12-04T01:30:00",
+  "end": "2026-12-04T01:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-002",
+  "component": "stg_payments",
+  "start": "2026-12-04T02:00:00",
+  "end": "2026-12-04T02:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-003",
+  "component": "stg_payments",
+  "start": "2026-12-04T02:30:00",
+  "end": "2026-12-04T02:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-004",
+  "component": "stg_payments",
+  "start": "2026-12-04T03:00:00",
+  "end": "2026-12-04T03:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-005",
+  "component": "stg_payments",
+  "start": "2026-12-04T03:30:00",
+  "end": "2026-12-04T03:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-006",
+  "component": "stg_payments",
+  "start": "2026-12-04T04:00:00",
+  "end": "2026-12-04T04:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-007",
+  "component": "stg_payments",
+  "start": "2026-12-04T04:30:00",
+  "end": "2026-12-04T04:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-008",
+  "component": "stg_payments",
+  "start": "2026-12-04T05:00:00",
+  "end": "2026-12-04T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-009",
+  "component": "stg_payments",
+  "start": "2026-12-04T05:30:00",
+  "end": "2026-12-04T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-010",
+  "component": "stg_payments",
+  "start": "2026-12-04T06:00:00",
+  "end": "2026-12-04T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-011",
+  "component": "stg_payments",
+  "start": "2026-12-04T06:30:00",
+  "end": "2026-12-04T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-012",
+  "component": "stg_payments",
+  "start": "2026-12-04T07:00:00",
+  "end": "2026-12-04T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_paym-013",
+  "component": "stg_payments",
+  "start": "2026-12-04T07:30:00",
+  "end": "2026-12-04T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-000",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T01:00:00",
+  "end": "2026-12-04T01:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-001",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T01:30:00",
+  "end": "2026-12-04T01:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-002",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T02:00:00",
+  "end": "2026-12-04T02:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-003",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T02:30:00",
+  "end": "2026-12-04T02:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-004",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T03:00:00",
+  "end": "2026-12-04T03:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-005",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T03:30:00",
+  "end": "2026-12-04T03:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-006",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T04:00:00",
+  "end": "2026-12-04T04:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-007",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T04:30:00",
+  "end": "2026-12-04T04:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-008",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T05:00:00",
+  "end": "2026-12-04T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-009",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T05:30:00",
+  "end": "2026-12-04T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-010",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T06:00:00",
+  "end": "2026-12-04T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-011",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T06:30:00",
+  "end": "2026-12-04T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-012",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T07:00:00",
+  "end": "2026-12-04T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "agg_paym-013",
+  "component": "agg_payments_daily",
+  "start": "2026-12-04T07:30:00",
+  "end": "2026-12-04T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ }
+]

@@ -1,0 +1,290 @@
+[
+ {
+  "run_id": "load_cla-000",
+  "component": "load_claims",
+  "start": "2026-12-01T05:00:00",
+  "end": "2026-12-01T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_cla-001",
+  "component": "load_claims",
+  "start": "2026-12-01T05:30:00",
+  "end": "2026-12-01T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_cla-002",
+  "component": "load_claims",
+  "start": "2026-12-01T06:00:00",
+  "end": "2026-12-01T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_cla-003",
+  "component": "load_claims",
+  "start": "2026-12-01T06:30:00",
+  "end": "2026-12-01T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_cla-004",
+  "component": "load_claims",
+  "start": "2026-12-01T07:00:00",
+  "end": "2026-12-01T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_cla-005",
+  "component": "load_claims",
+  "start": "2026-12-01T07:30:00",
+  "end": "2026-12-01T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_cla-006",
+  "component": "load_claims",
+  "start": "2026-12-01T08:00:00",
+  "end": "2026-12-01T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_cla-007",
+  "component": "load_claims",
+  "start": "2026-12-01T08:30:00",
+  "end": "2026-12-01T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_cla-008",
+  "component": "load_claims",
+  "start": "2026-12-01T09:00:00",
+  "end": "2026-12-01T09:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_cla-009",
+  "component": "load_claims",
+  "start": "2026-12-01T09:30:00",
+  "end": "2026-12-01T09:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_cla-010",
+  "component": "load_claims",
+  "start": "2026-12-01T10:00:00",
+  "end": "2026-12-01T10:04:00",
+  "status": "failed",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_cla-011",
+  "component": "load_claims",
+  "start": "2026-12-01T10:30:00",
+  "end": "2026-12-01T10:34:00",
+  "status": "failed",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-000",
+  "component": "stg_claims",
+  "start": "2026-12-01T05:00:00",
+  "end": "2026-12-01T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-001",
+  "component": "stg_claims",
+  "start": "2026-12-01T05:30:00",
+  "end": "2026-12-01T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-002",
+  "component": "stg_claims",
+  "start": "2026-12-01T06:00:00",
+  "end": "2026-12-01T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-003",
+  "component": "stg_claims",
+  "start": "2026-12-01T06:30:00",
+  "end": "2026-12-01T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-004",
+  "component": "stg_claims",
+  "start": "2026-12-01T07:00:00",
+  "end": "2026-12-01T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-005",
+  "component": "stg_claims",
+  "start": "2026-12-01T07:30:00",
+  "end": "2026-12-01T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-006",
+  "component": "stg_claims",
+  "start": "2026-12-01T08:00:00",
+  "end": "2026-12-01T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-007",
+  "component": "stg_claims",
+  "start": "2026-12-01T08:30:00",
+  "end": "2026-12-01T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-008",
+  "component": "stg_claims",
+  "start": "2026-12-01T09:00:00",
+  "end": "2026-12-01T09:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-009",
+  "component": "stg_claims",
+  "start": "2026-12-01T09:30:00",
+  "end": "2026-12-01T09:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-010",
+  "component": "stg_claims",
+  "start": "2026-12-01T10:00:00",
+  "end": "2026-12-01T10:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_clai-011",
+  "component": "stg_claims",
+  "start": "2026-12-01T10:30:00",
+  "end": "2026-12-01T10:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-000",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T05:00:00",
+  "end": "2026-12-01T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-001",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T05:30:00",
+  "end": "2026-12-01T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-002",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T06:00:00",
+  "end": "2026-12-01T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-003",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T06:30:00",
+  "end": "2026-12-01T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-004",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T07:00:00",
+  "end": "2026-12-01T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-005",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T07:30:00",
+  "end": "2026-12-01T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-006",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T08:00:00",
+  "end": "2026-12-01T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-007",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T08:30:00",
+  "end": "2026-12-01T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-008",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T09:00:00",
+  "end": "2026-12-01T09:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-009",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T09:30:00",
+  "end": "2026-12-01T09:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-010",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T10:00:00",
+  "end": "2026-12-01T10:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_clai-011",
+  "component": "fct_claims_daily",
+  "start": "2026-12-01T10:30:00",
+  "end": "2026-12-01T10:34:00",
+  "status": "success",
+  "duration_s": 240
+ }
+]

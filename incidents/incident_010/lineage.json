@@ -1,0 +1,50 @@
+{
+ "nodes": [
+  {
+   "id": "partner_bookings_source",
+   "type": "source"
+  },
+  {
+   "id": "load_bookings",
+   "type": "ingestion"
+  },
+  {
+   "id": "stg_bookings",
+   "type": "table"
+  },
+  {
+   "id": "mart_bookings_daily",
+   "type": "table"
+  },
+  {
+   "id": "ops_dashboard",
+   "type": "dashboard"
+  },
+  {
+   "id": "marketing_report",
+   "type": "dashboard"
+  }
+ ],
+ "edges": [
+  [
+   "partner_bookings_source",
+   "load_bookings"
+  ],
+  [
+   "load_bookings",
+   "stg_bookings"
+  ],
+  [
+   "stg_bookings",
+   "mart_bookings_daily"
+  ],
+  [
+   "mart_bookings_daily",
+   "ops_dashboard"
+  ],
+  [
+   "stg_bookings",
+   "marketing_report"
+  ]
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "scenario": "stuck_job",
+ "component": "stg_trips",
+ "classes": [
+  "pipeline_failure"
+ ],
+ "change": null
+}

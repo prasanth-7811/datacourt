@@ -1,0 +1,8 @@
+id: unknown
+name: Unknown class (generic fallback)
+signals: {}
+steps:
+  - Find the earliest anomaly with no abnormal component upstream of it.
+  - Read every new message and every change at that component.
+  - Explain the mechanism from evidence, or say the cause is not established.
+missing_hint: a domain expert's reading of the first new message

@@ -1,0 +1,8 @@
+{
+ "scenario": "duplicate_join",
+ "component": "fct_payments_daily",
+ "classes": [
+  "sql_transformation"
+ ],
+ "change": "c1535c8"
+}

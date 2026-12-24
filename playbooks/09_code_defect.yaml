@@ -1,0 +1,12 @@
+id: code_defect
+name: Framework or application-code defect
+signals:
+  changes:
+    - {type: [code], pattern: "(?s)\\.(py|java|scala|js|ts|go)\\b.*\\n[+-]", weight: 2, meaning: "application code on this path was edited"}
+    - {pattern: "(?m)^[+-].*(timezone|utc|now\\(|round\\(|int\\(|except|strptime|offset|version|==|upgrade)", weight: 2, meaning: "the edit touches logic that commonly alters results silently"}
+  logs:
+    - {pattern: "traceback|exception|typeerror|valueerror|nullpointer|attributeerror|keyerror|assert", weight: 2, meaning: "the code raised an exception"}
+steps:
+  - Read the diff and state what output it would change.
+  - Check that the first bad output follows the deploy.
+missing_hint: output of the previous code version on the same input

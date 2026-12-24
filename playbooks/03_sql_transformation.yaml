@@ -1,0 +1,15 @@
+id: sql_transformation
+name: SQL or transformation error
+signals:
+  changes:
+    - {pattern: "(?ms)\\.sql.*?^[+-][^\\n]*\\b(join|distinct|qualify|row_number|group by|where|union|coalesce|partition by)\\b", weight: 3, meaning: "query logic that controls row count or filtering was edited"}
+    - {pattern: "(?ms)\\.sql.*?^[+-]", weight: 1, meaning: "a SQL model was edited"}
+  metrics:
+    - {name: "rows_out|row_count", weight: 1, meaning: "output row count changed at this step"}   # weak: most failures change row counts
+    - {name: "duplicate|uniqueness", weight: 2, meaning: "key uniqueness changed at this step"}
+  logs:
+    - {pattern: "syntax error|division by zero|duplicate key|not unique|ambiguous", weight: 2, meaning: "the engine rejected or warned about the query"}
+steps:
+  - Compare rows in and rows out at the edited model.
+  - Check key uniqueness before and after the join.
+missing_hint: row counts and key uniqueness per model

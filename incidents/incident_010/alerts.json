@@ -1,0 +1,10 @@
+[
+ {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-12T10:00:00",
+  "title": "Order volume dropped",
+  "component": "mart_bookings_daily",
+  "business_critical": true,
+  "sla_minutes": 30
+ }
+]

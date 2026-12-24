@@ -1,0 +1,12 @@
+id: data_quality
+name: Data quality or unexpected source data
+signals:
+  metrics:
+    - {name: "^(avg|mean|median|p50|min|max|sum)_", power_of_ten: true, weight: 4, meaning: "values moved by an exact power of ten, which points to a unit change"}
+    - {name: "null|invalid|distinct|^(avg|mean|median|p50)_", weight: 2, meaning: "the distribution of source values changed"}
+  logs:
+    - {pattern: "out of (expected )?range|unexpected value|null (rate|values)|outlier|malformed", weight: 2, meaning: "values break expectations"}
+steps:
+  - Split the shift by segment to find which rows changed.
+  - Compare count and average separately. Stable counts with moved averages rule out duplication.
+missing_hint: the source owner's release notes

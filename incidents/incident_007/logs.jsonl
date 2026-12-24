@@ -1,0 +1,17 @@
+{"ts": "2026-12-15T07:00:00", "component": "pull_orders", "level": "INFO", "message": "batch 1000 loaded"}
+{"ts": "2026-12-15T07:01:00", "component": "pull_orders", "level": "WARN", "message": "slow response from peer after 1473 ms, retried once"}
+{"ts": "2026-12-15T07:03:00", "component": "stg_orders", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-15T08:00:00", "component": "pull_orders", "level": "INFO", "message": "batch 1006 loaded"}
+{"ts": "2026-12-15T08:03:00", "component": "stg_orders", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-15T09:00:00", "component": "pull_orders", "level": "INFO", "message": "batch 1012 loaded"}
+{"ts": "2026-12-15T09:01:00", "component": "pull_orders", "level": "WARN", "message": "slow response from peer after 1234 ms, retried once"}
+{"ts": "2026-12-15T09:03:00", "component": "stg_orders", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-15T10:00:00", "component": "pull_orders", "level": "INFO", "message": "batch 1018 loaded"}
+{"ts": "2026-12-15T10:03:00", "component": "stg_orders", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-15T11:00:00", "component": "pull_orders", "level": "INFO", "message": "batch 1024 loaded"}
+{"ts": "2026-12-15T11:01:00", "component": "pull_orders", "level": "WARN", "message": "slow response from peer after 1016 ms, retried once"}
+{"ts": "2026-12-15T11:03:00", "component": "stg_orders", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-15T12:00:00", "component": "pull_orders", "level": "INFO", "message": "batch 1030 loaded"}
+{"ts": "2026-12-15T12:03:00", "component": "stg_orders", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-15T12:10:00", "component": "pull_orders", "level": "ERROR", "message": "429 Too Many Requests, giving up after 5 attempts"}
+{"ts": "2026-12-15T12:15:00", "component": "stg_orders", "level": "WARN", "message": "schema check: optional field missing in some rows"}

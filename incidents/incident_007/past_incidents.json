@@ -1,0 +1,17 @@
+[
+ {
+  "id": "P-101",
+  "class": "infra_config",
+  "summary": "workers restarted after memory limit change"
+ },
+ {
+  "id": "P-102",
+  "class": "schema_change",
+  "summary": "schema change renamed column and broke loader"
+ },
+ {
+  "id": "P-103",
+  "class": "auth_connectivity",
+  "summary": "service account permission removed during cleanup"
+ }
+]

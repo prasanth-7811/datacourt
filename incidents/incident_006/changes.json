@@ -1,0 +1,14 @@
+[
+ {
+  "id": "c44e393",
+  "ts": "2026-12-13T15:05:00",
+  "component": "stg_payments",
+  "type": "config",
+  "author": "meera",
+  "message": "Right-size workers",
+  "files": [
+   "deploy/worker.yaml"
+  ],
+  "diff": "-  worker_memory: 8Gi\n+  worker_memory: 4Gi"
+ }
+]

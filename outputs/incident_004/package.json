@@ -1,0 +1,1591 @@
+{
+ "schema": "datacourt/level1",
+ "version": "0.1.0",
+ "incident": "incident_004",
+ "alert": {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-08T14:00:00",
+  "title": "Dashboard refresh is slow",
+  "component": "ops_dashboard",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ "triage": {
+  "real_incident": true,
+  "reason": "Abnormal signals that no planned event explains.",
+  "severity": "SEV-1",
+  "severity_basis": {
+   "business_critical": true,
+   "sla_breached": true,
+   "minutes_from_onset_to_alert": 80,
+   "downstream_components": 4
+  },
+  "grouped_alerts": [
+   "A-1"
+  ],
+  "separate_alerts": [],
+  "first_affected_component": "warehouse_reservation",
+  "blast_radius": [
+   "agg_payments_daily",
+   "marketing_report",
+   "ops_dashboard",
+   "stg_payments"
+  ],
+  "lineage_evidence": "E1"
+ },
+ "diagnosis": {
+  "verdict": "ROOT_CAUSE_FOUND",
+  "inconclusive_reason": null,
+  "what": "Config change c467f99 on warehouse_reservation: \"Tidy up reservation sizes\"",
+  "where": "warehouse_reservation",
+  "when": "2026-12-08T12:37:00",
+  "why": "Work is queuing for managed-service capacity at warehouse_reservation [E20]; A managed service setting was changed at warehouse_reservation [E26]; 4 of 4 abnormal components sit at or below warehouse_reservation [E1]; The change landed 3 min before the first anomaly [E26]",
+  "symptom": "Dashboard refresh is slow at ops_dashboard",
+  "failure_class": "gcp_service",
+  "failure_class_name": "GCP service degradation or misconfiguration",
+  "suspect": "S2",
+  "confidence": 0.82,
+  "confidence_basis": {
+   "for": 7.0,
+   "against": 0,
+   "missing": 0,
+   "formula": "for / (for + k + 2*against), capped at 0.95 - 0.12*missing",
+   "settings": {
+    "k": 1.5,
+    "against": 2.0,
+    "cap": 0.95,
+    "per_missing": 0.12,
+    "convict": 0.6,
+    "margin": 0.1,
+    "clear": 3.0
+   }
+  },
+  "missing_evidence": [],
+  "evidence": [
+   "E1",
+   "E20",
+   "E26"
+  ]
+ },
+ "suspects": [
+  {
+   "id": "S2",
+   "component": "warehouse_reservation",
+   "class": "gcp_service",
+   "change": "c467f99",
+   "trigger_ts": "2026-12-08T12:37:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 2,
+     "text": "Work is queuing for managed-service capacity at warehouse_reservation",
+     "evidence": "E20",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "slot_utilization_pct: 48.4686 -> 101.2791"
+    },
+    {
+     "stance": "for",
+     "weight": 3,
+     "text": "A managed service setting was changed at warehouse_reservation",
+     "evidence": "E26",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "c467f99: Tidy up reservation sizes"
+    },
+    {
+     "stance": "for",
+     "weight": 1.0,
+     "text": "4 of 4 abnormal components sit at or below warehouse_reservation",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 3 min before the first anomaly",
+     "evidence": "E26",
+     "actor": "detective",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "convicted",
+   "statement": "Config change c467f99 on warehouse_reservation: \"Tidy up reservation sizes\"",
+   "confidence": 0.82,
+   "score": {
+    "for": 7.0,
+    "against": 0,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S1",
+   "component": "marketing_report",
+   "class": "sql_transformation",
+   "change": "cd4c5cc",
+   "trigger_ts": "2026-12-08T12:30:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 3,
+     "text": "Query logic that controls row count or filtering was edited at marketing_report",
+     "evidence": "E25",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "cd4c5cc: Add weekly cohort query"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "A SQL model was edited at marketing_report",
+     "evidence": "E25",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "cd4c5cc: Add weekly cohort query"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 10 min before the first anomaly",
+     "evidence": "E25",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 3,
+     "text": "marketing_report is not upstream of the alerting component, so it cannot cause this",
+     "evidence": "E1",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "no logs, metrics or runs for marketing_report"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Code change cd4c5cc on marketing_report: \"Add weekly cohort query\"",
+   "confidence": 0.4,
+   "score": {
+    "for": 5,
+    "against": 3,
+    "missing": 1
+   }
+  },
+  {
+   "id": "S4",
+   "component": "agg_payments_daily",
+   "class": "pipeline_failure",
+   "change": null,
+   "trigger_ts": "2026-12-08T12:50:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 2,
+     "text": "The job is blocked rather than broken at agg_payments_daily",
+     "evidence": "E12",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "query queued, waiting on slots"
+    },
+    {
+     "stance": "for",
+     "weight": 0.5,
+     "text": "2 of 4 abnormal components sit at or below agg_payments_daily",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "warehouse_reservation, upstream of agg_payments_daily, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E20",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "S2 (warehouse_reservation) is upstream, came first and explains this",
+     "evidence": "E20",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside agg_payments_daily: duration_s moved 242.5 -> 1,576.28",
+   "confidence": 0.21,
+   "score": {
+    "for": 2.5,
+    "against": 4,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S3",
+   "component": "stg_payments",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-08T12:50:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 0.75,
+     "text": "3 of 4 abnormal components sit at or below stg_payments",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "warehouse_reservation, upstream of stg_payments, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E20",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "S2 (warehouse_reservation) is upstream, came first and explains this",
+     "evidence": "E20",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside stg_payments: duration_s moved 240.07 -> 1,632.91",
+   "confidence": 0.07,
+   "score": {
+    "for": 0.75,
+    "against": 4,
+    "missing": 1
+   }
+  },
+  {
+   "id": "S5",
+   "component": "ops_dashboard",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-08T13:10:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 0.25,
+     "text": "1 of 4 abnormal components sit at or below ops_dashboard",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "warehouse_reservation, upstream of ops_dashboard, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E20",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "S2 (warehouse_reservation) is upstream, came first and explains this",
+     "evidence": "E20",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside ops_dashboard: freshness_minutes moved 11.72 -> 70.25",
+   "confidence": 0.03,
+   "score": {
+    "for": 0.25,
+    "against": 4,
+    "missing": 1
+   }
+  }
+ ],
+ "causal_chain": [
+  {
+   "component": "warehouse_reservation",
+   "first_anomaly": "2026-12-08T12:40:00",
+   "signal": "slot_utilization_pct moved 48.47 -> 101.28",
+   "evidence": "E20"
+  },
+  {
+   "component": "agg_payments_daily",
+   "first_anomaly": "2026-12-08T12:50:00",
+   "signal": "duration_s moved 242.5 -> 1,576.28",
+   "evidence": "E11"
+  },
+  {
+   "component": "ops_dashboard",
+   "first_anomaly": "2026-12-08T13:10:00",
+   "signal": "freshness_minutes moved 11.72 -> 70.25",
+   "evidence": "E14"
+  }
+ ],
+ "timeline": [
+  {
+   "ts": "2026-12-08T12:30:00",
+   "component": "marketing_report",
+   "event": "code change cd4c5cc: Add weekly cohort query"
+  },
+  {
+   "ts": "2026-12-08T12:37:00",
+   "component": "warehouse_reservation",
+   "event": "config change c467f99: Tidy up reservation sizes"
+  },
+  {
+   "ts": "2026-12-08T12:40:00",
+   "component": "warehouse_reservation",
+   "event": "slot_utilization_pct moved 48.47 -> 101.28",
+   "evidence": "E20"
+  },
+  {
+   "ts": "2026-12-08T12:50:00",
+   "component": "stg_payments",
+   "event": "duration_s moved 240.07 -> 1,632.91",
+   "evidence": "E8"
+  },
+  {
+   "ts": "2026-12-08T12:50:00",
+   "component": "agg_payments_daily",
+   "event": "duration_s moved 242.5 -> 1,576.28",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-08T12:50:00",
+   "component": "agg_payments_daily",
+   "event": "WARN: query queued, waiting on slots",
+   "evidence": "E12"
+  },
+  {
+   "ts": "2026-12-08T13:10:00",
+   "component": "ops_dashboard",
+   "event": "freshness_minutes moved 11.72 -> 70.25",
+   "evidence": "E14"
+  },
+  {
+   "ts": "2026-12-08T14:00:00",
+   "component": "ops_dashboard",
+   "event": "ALERT Dashboard refresh is slow"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 5
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 3
+  }
+ ],
+ "llm_log": [],
+ "security": {
+  "injection_attempts": [],
+  "masked_values": {},
+  "blocked_tool_calls": []
+ },
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "note": "Diagnosis only. Nothing was changed on any system."
+ },
+ "evidence": {
+  "E1": {
+   "id": "E1",
+   "tool": "get_lineage",
+   "args": {},
+   "result": {
+    "nodes": [
+     {
+      "id": "partner_payments_source",
+      "type": "source"
+     },
+     {
+      "id": "load_payments",
+      "type": "ingestion"
+     },
+     {
+      "id": "stg_payments",
+      "type": "table"
+     },
+     {
+      "id": "agg_payments_daily",
+      "type": "table"
+     },
+     {
+      "id": "ops_dashboard",
+      "type": "dashboard"
+     },
+     {
+      "id": "marketing_report",
+      "type": "dashboard"
+     },
+     {
+      "id": "warehouse_reservation",
+      "type": "gcp_service"
+     }
+    ],
+    "edges": [
+     [
+      "partner_payments_source",
+      "load_payments"
+     ],
+     [
+      "load_payments",
+      "stg_payments"
+     ],
+     [
+      "stg_payments",
+      "agg_payments_daily"
+     ],
+     [
+      "agg_payments_daily",
+      "ops_dashboard"
+     ],
+     [
+      "stg_payments",
+      "marketing_report"
+     ],
+     [
+      "warehouse_reservation",
+      "stg_payments"
+     ],
+     [
+      "warehouse_reservation",
+      "agg_payments_daily"
+     ]
+    ]
+   }
+  },
+  "E2": {
+   "id": "E2",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 5017.0891
+    }
+   ]
+  },
+  "E3": {
+   "id": "E3",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "result": []
+  },
+  "E4": {
+   "id": "E4",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E5": {
+   "id": "E5",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 5028.7247
+    }
+   ]
+  },
+  "E6": {
+   "id": "E6",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": []
+  },
+  "E7": {
+   "id": "E7",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "load_pay-004",
+      "component": "load_payments",
+      "start": "2026-12-08T09:00:00",
+      "end": "2026-12-08T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-005",
+      "component": "load_payments",
+      "start": "2026-12-08T09:30:00",
+      "end": "2026-12-08T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-006",
+      "component": "load_payments",
+      "start": "2026-12-08T10:00:00",
+      "end": "2026-12-08T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-007",
+      "component": "load_payments",
+      "start": "2026-12-08T10:30:00",
+      "end": "2026-12-08T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-008",
+      "component": "load_payments",
+      "start": "2026-12-08T11:00:00",
+      "end": "2026-12-08T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-009",
+      "component": "load_payments",
+      "start": "2026-12-08T11:30:00",
+      "end": "2026-12-08T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-010",
+      "component": "load_payments",
+      "start": "2026-12-08T12:00:00",
+      "end": "2026-12-08T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-011",
+      "component": "load_payments",
+      "start": "2026-12-08T12:30:00",
+      "end": "2026-12-08T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-012",
+      "component": "load_payments",
+      "start": "2026-12-08T13:00:00",
+      "end": "2026-12-08T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-013",
+      "component": "load_payments",
+      "start": "2026-12-08T13:30:00",
+      "end": "2026-12-08T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E8": {
+   "id": "E8",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": [
+    {
+     "metric": "duration_s",
+     "onset": "2026-12-08T12:50:00",
+     "before": 240.074,
+     "after": 1632.9108,
+     "ratio": 6.8017,
+     "direction": "up"
+    },
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 4994.3391
+    }
+   ]
+  },
+  "E9": {
+   "id": "E9",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": []
+  },
+  "E10": {
+   "id": "E10",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "stg_paym-004",
+      "component": "stg_payments",
+      "start": "2026-12-08T09:00:00",
+      "end": "2026-12-08T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-005",
+      "component": "stg_payments",
+      "start": "2026-12-08T09:30:00",
+      "end": "2026-12-08T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-006",
+      "component": "stg_payments",
+      "start": "2026-12-08T10:00:00",
+      "end": "2026-12-08T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-007",
+      "component": "stg_payments",
+      "start": "2026-12-08T10:30:00",
+      "end": "2026-12-08T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-008",
+      "component": "stg_payments",
+      "start": "2026-12-08T11:00:00",
+      "end": "2026-12-08T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-009",
+      "component": "stg_payments",
+      "start": "2026-12-08T11:30:00",
+      "end": "2026-12-08T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-010",
+      "component": "stg_payments",
+      "start": "2026-12-08T12:00:00",
+      "end": "2026-12-08T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-011",
+      "component": "stg_payments",
+      "start": "2026-12-08T12:30:00",
+      "end": "2026-12-08T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-012",
+      "component": "stg_payments",
+      "start": "2026-12-08T13:00:00",
+      "end": "2026-12-08T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-013",
+      "component": "stg_payments",
+      "start": "2026-12-08T13:30:00",
+      "end": "2026-12-08T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E11": {
+   "id": "E11",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": [
+    {
+     "metric": "duration_s",
+     "onset": "2026-12-08T12:50:00",
+     "before": 242.5023,
+     "after": 1576.281,
+     "ratio": 6.5001,
+     "direction": "up"
+    },
+    {
+     "metric": "revenue",
+     "stable": true,
+     "median": 2671682.386
+    },
+    {
+     "metric": "rows_out",
+     "stable": true,
+     "median": 5040.3909
+    }
+   ]
+  },
+  "E12": {
+   "id": "E12",
+   "tool": "new_log_events",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": [
+    {
+     "first_seen": "2026-12-08T12:50:00",
+     "level": "WARN",
+     "message": "query queued, waiting on slots",
+     "count": 1
+    }
+   ]
+  },
+  "E13": {
+   "id": "E13",
+   "tool": "get_runs",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "agg_paym-004",
+      "component": "agg_payments_daily",
+      "start": "2026-12-08T09:00:00",
+      "end": "2026-12-08T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-005",
+      "component": "agg_payments_daily",
+      "start": "2026-12-08T09:30:00",
+      "end": "2026-12-08T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-006",
+      "component": "agg_payments_daily",
+      "start": "2026-12-08T10:00:00",
+      "end": "2026-12-08T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-007",
+      "component": "agg_payments_daily",
+      "start": "2026-12-08T10:30:00",
+      "end": "2026-12-08T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-008",
+      "component": "agg_payments_daily",
+      "start": "2026-12-08T11:00:00",
+      "end": "2026-12-08T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-009",
+      "component": "agg_payments_daily",
+      "start": "2026-12-08T11:30:00",
+      "end": "2026-12-08T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-010",
+      "component": "agg_payments_daily",
+      "start": "2026-12-08T12:00:00",
+      "end": "2026-12-08T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-011",
+      "component": "agg_payments_daily",
+      "start": "2026-12-08T12:30:00",
+      "end": "2026-12-08T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-012",
+      "component": "agg_payments_daily",
+      "start": "2026-12-08T13:00:00",
+      "end": "2026-12-08T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-013",
+      "component": "agg_payments_daily",
+      "start": "2026-12-08T13:30:00",
+      "end": "2026-12-08T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E14": {
+   "id": "E14",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": [
+    {
+     "metric": "freshness_minutes",
+     "onset": "2026-12-08T13:10:00",
+     "before": 11.7229,
+     "after": 70.2529,
+     "ratio": 5.9928,
+     "direction": "up"
+    }
+   ]
+  },
+  "E15": {
+   "id": "E15",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": []
+  },
+  "E16": {
+   "id": "E16",
+   "tool": "get_runs",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E17": {
+   "id": "E17",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": []
+  },
+  "E18": {
+   "id": "E18",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": []
+  },
+  "E19": {
+   "id": "E19",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E20": {
+   "id": "E20",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "result": [
+    {
+     "metric": "slot_utilization_pct",
+     "onset": "2026-12-08T12:40:00",
+     "before": 48.4686,
+     "after": 101.2791,
+     "ratio": 2.0896,
+     "direction": "up"
+    }
+   ]
+  },
+  "E21": {
+   "id": "E21",
+   "tool": "new_log_events",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "result": []
+  },
+  "E22": {
+   "id": "E22",
+   "tool": "get_runs",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E23": {
+   "id": "E23",
+   "tool": "get_calendar",
+   "args": {},
+   "result": []
+  },
+  "E24": {
+   "id": "E24",
+   "tool": "get_changes",
+   "args": {},
+   "result": [
+    {
+     "id": "cd4c5cc",
+     "ts": "2026-12-08T12:30:00",
+     "component": "marketing_report",
+     "type": "code",
+     "author": "asha",
+     "message": "Add weekly cohort query",
+     "files": [
+      "models/cohort.sql"
+     ],
+     "diff": "+select week, count(*) from cohort group by week"
+    },
+    {
+     "id": "c467f99",
+     "ts": "2026-12-08T12:37:00",
+     "component": "warehouse_reservation",
+     "type": "config",
+     "author": "asha",
+     "message": "Tidy up reservation sizes",
+     "files": [
+      "infra/bigquery.tf"
+     ],
+     "diff": "-  slot_capacity = 500\n+  slot_capacity = 50"
+    }
+   ]
+  },
+  "E25": {
+   "id": "E25",
+   "tool": "get_changes",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": [
+    {
+     "id": "cd4c5cc",
+     "ts": "2026-12-08T12:30:00",
+     "component": "marketing_report",
+     "type": "code",
+     "author": "asha",
+     "message": "Add weekly cohort query",
+     "files": [
+      "models/cohort.sql"
+     ],
+     "diff": "+select week, count(*) from cohort group by week"
+    }
+   ]
+  },
+  "E26": {
+   "id": "E26",
+   "tool": "get_changes",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "result": [
+    {
+     "id": "c467f99",
+     "ts": "2026-12-08T12:37:00",
+     "component": "warehouse_reservation",
+     "type": "config",
+     "author": "asha",
+     "message": "Tidy up reservation sizes",
+     "files": [
+      "infra/bigquery.tf"
+     ],
+     "diff": "-  slot_capacity = 500\n+  slot_capacity = 50"
+    }
+   ]
+  },
+  "E27": {
+   "id": "E27",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": []
+  },
+  "E28": {
+   "id": "E28",
+   "tool": "get_changes",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": []
+  },
+  "E29": {
+   "id": "E29",
+   "tool": "get_changes",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": []
+  },
+  "E30": {
+   "id": "E30",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "gcp service Config change c467f99 on warehouse_reservation: \"Tidy up reservation sizes\""
+   },
+   "result": [
+    {
+     "id": "P-101",
+     "class": "infra_config",
+     "summary": "workers restarted after memory limit change"
+    }
+   ]
+  },
+  "E31": {
+   "id": "E31",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "sql transformation Code change cd4c5cc on marketing_report: \"Add weekly cohort query\""
+   },
+   "result": []
+  },
+  "E32": {
+   "id": "E32",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "pipeline failure Fault inside agg_payments_daily: duration_s moved 242.5 -> 1,576.28"
+   },
+   "result": []
+  },
+  "E33": {
+   "id": "E33",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside stg_payments: duration_s moved 240.07 -> 1,632.91"
+   },
+   "result": []
+  },
+  "E34": {
+   "id": "E34",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside ops_dashboard: freshness_minutes moved 11.72 -> 70.25"
+   },
+   "result": []
+  },
+  "E35": {
+   "id": "E35",
+   "tool": "coverage",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  },
+  "E36": {
+   "id": "E36",
+   "tool": "coverage",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E37": {
+   "id": "E37",
+   "tool": "coverage",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": {
+    "logs": false,
+    "metrics": false,
+    "runs": false
+   }
+  },
+  "E38": {
+   "id": "E38",
+   "tool": "coverage",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  },
+  "E39": {
+   "id": "E39",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E40": {
+   "id": "E40",
+   "tool": "coverage",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E41": {
+   "id": "E41",
+   "tool": "coverage",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "gcp service Config change c467f99 on warehouse_reservation: \"Tidy up reservation sizes\""
+   },
+   "evidence": "E30"
+  },
+  {
+   "step": 31,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "sql transformation Code change cd4c5cc on marketing_report: \"Add weekly cohort query\""
+   },
+   "evidence": "E31"
+  },
+  {
+   "step": 32,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "pipeline failure Fault inside agg_payments_daily: duration_s moved 242.5 -> 1,576.28"
+   },
+   "evidence": "E32"
+  },
+  {
+   "step": 33,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside stg_payments: duration_s moved 240.07 -> 1,632.91"
+   },
+   "evidence": "E33"
+  },
+  {
+   "step": 34,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside ops_dashboard: freshness_minutes moved 11.72 -> 70.25"
+   },
+   "evidence": "E34"
+  },
+  {
+   "step": 35,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "evidence": "E35"
+  },
+  {
+   "step": 36,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E36"
+  },
+  {
+   "step": 37,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E37"
+  },
+  {
+   "step": 38,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E38"
+  },
+  {
+   "step": 39,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E39"
+  },
+  {
+   "step": 40,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E40"
+  },
+  {
+   "step": 41,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E41"
+  }
+ ],
+ "warnings": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 41,
+  "seconds": 0.05
+ }
+}

@@ -1,0 +1,20 @@
+{"ts": "2026-12-20T04:00:00", "component": "ingest_trips", "level": "INFO", "message": "batch 1000 loaded"}
+{"ts": "2026-12-20T04:01:00", "component": "ingest_trips", "level": "WARN", "message": "slow response from peer after 1306 ms, retried once"}
+{"ts": "2026-12-20T04:03:00", "component": "stg_trips", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-20T05:00:00", "component": "ingest_trips", "level": "INFO", "message": "batch 1006 loaded"}
+{"ts": "2026-12-20T05:03:00", "component": "stg_trips", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-20T06:00:00", "component": "ingest_trips", "level": "INFO", "message": "batch 1012 loaded"}
+{"ts": "2026-12-20T06:01:00", "component": "ingest_trips", "level": "WARN", "message": "slow response from peer after 1182 ms, retried once"}
+{"ts": "2026-12-20T06:03:00", "component": "stg_trips", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-20T07:00:00", "component": "ingest_trips", "level": "INFO", "message": "batch 1018 loaded"}
+{"ts": "2026-12-20T07:03:00", "component": "stg_trips", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-20T08:00:00", "component": "ingest_trips", "level": "INFO", "message": "batch 1024 loaded"}
+{"ts": "2026-12-20T08:01:00", "component": "ingest_trips", "level": "WARN", "message": "slow response from peer after 1394 ms, retried once"}
+{"ts": "2026-12-20T08:03:00", "component": "stg_trips", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-20T09:00:00", "component": "ingest_trips", "level": "INFO", "message": "batch 1030 loaded"}
+{"ts": "2026-12-20T09:03:00", "component": "stg_trips", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-20T09:15:00", "component": "stg_trips", "level": "WARN", "message": "no progress for 300 s, table lock not granted"}
+{"ts": "2026-12-20T09:50:00", "component": "finance_dashboard", "level": "ERROR", "message": "widget refresh returned stale data"}
+{"ts": "2026-12-20T10:00:00", "component": "ingest_trips", "level": "INFO", "message": "batch 1036 loaded"}
+{"ts": "2026-12-20T10:01:00", "component": "ingest_trips", "level": "WARN", "message": "slow response from peer after 1154 ms, retried once"}
+{"ts": "2026-12-20T10:03:00", "component": "stg_trips", "level": "INFO", "message": "model finished"}

@@ -1,0 +1,10 @@
+[
+ {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-04T11:30:00",
+  "title": "Revenue dropped sharply",
+  "component": "ops_dashboard",
+  "business_critical": true,
+  "sla_minutes": 30
+ }
+]

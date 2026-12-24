@@ -1,0 +1,1158 @@
+{
+ "schema": "datacourt/level1",
+ "version": "0.1.0",
+ "incident": "incident_006",
+ "alert": {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-13T16:30:00",
+  "title": "Transform job keeps failing",
+  "component": "stg_payments",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ "triage": {
+  "real_incident": true,
+  "reason": "Abnormal signals that no planned event explains.",
+  "severity": "SEV-1",
+  "severity_basis": {
+   "business_critical": true,
+   "sla_breached": true,
+   "minutes_from_onset_to_alert": 80,
+   "downstream_components": 3
+  },
+  "grouped_alerts": [
+   "A-1"
+  ],
+  "separate_alerts": [],
+  "first_affected_component": "stg_payments",
+  "blast_radius": [
+   "agg_payments_daily",
+   "crm_report",
+   "ops_dashboard"
+  ],
+  "lineage_evidence": "E1"
+ },
+ "diagnosis": {
+  "verdict": "ROOT_CAUSE_FOUND",
+  "inconclusive_reason": null,
+  "what": "Config change c44e393 on stg_payments: \"Right-size workers\"",
+  "where": "stg_payments",
+  "when": "2026-12-13T15:05:00",
+  "why": "A resource limit was hit at stg_payments [E9]; A runtime setting was changed at stg_payments [E22]; The setting controls a resource limit at stg_payments [E22]; 2 of 2 abnormal components sit at or below stg_payments [E1]; The change landed 5 min before the first anomaly [E22]; A past incident had the same failure class [E24]",
+  "symptom": "Transform job keeps failing at stg_payments",
+  "failure_class": "infra_config",
+  "failure_class_name": "Infrastructure or configuration change",
+  "suspect": "S1",
+  "confidence": 0.85,
+  "confidence_basis": {
+   "for": 8.5,
+   "against": 0,
+   "missing": 0,
+   "formula": "for / (for + k + 2*against), capped at 0.95 - 0.12*missing",
+   "settings": {
+    "k": 1.5,
+    "against": 2.0,
+    "cap": 0.95,
+    "per_missing": 0.12,
+    "convict": 0.6,
+    "margin": 0.1,
+    "clear": 3.0
+   }
+  },
+  "missing_evidence": [],
+  "evidence": [
+   "E1",
+   "E9",
+   "E22",
+   "E24"
+  ]
+ },
+ "suspects": [
+  {
+   "id": "S1",
+   "component": "stg_payments",
+   "class": "infra_config",
+   "change": "c44e393",
+   "trigger_ts": "2026-12-13T15:05:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 3,
+     "text": "A resource limit was hit at stg_payments",
+     "evidence": "E9",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "Container killed: OOMKilled, exit code 137"
+    },
+    {
+     "stance": "for",
+     "weight": 2,
+     "text": "A runtime setting was changed at stg_payments",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "c44e393: Right-size workers"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The setting controls a resource limit at stg_payments",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "c44e393: Right-size workers"
+    },
+    {
+     "stance": "for",
+     "weight": 1.0,
+     "text": "2 of 2 abnormal components sit at or below stg_payments",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 5 min before the first anomaly",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 0.5,
+     "text": "A past incident had the same failure class",
+     "evidence": "E24",
+     "actor": "detective",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "convicted",
+   "statement": "Config change c44e393 on stg_payments: \"Right-size workers\"",
+   "confidence": 0.85,
+   "score": {
+    "for": 8.5,
+    "against": 0,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S2",
+   "component": "agg_payments_daily",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-13T15:20:00",
+   "claims": [
+    {
+     "stance": "against",
+     "weight": 3,
+     "text": "agg_payments_daily is not upstream of the alerting component, so it cannot cause this",
+     "evidence": "E1",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "stg_payments, upstream of agg_payments_daily, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E8",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside agg_payments_daily: rows_out moved 23,881.24 -> 0",
+   "confidence": 0.0,
+   "score": {
+    "for": 0,
+    "against": 5,
+    "missing": 1
+   }
+  }
+ ],
+ "causal_chain": [
+  {
+   "component": "stg_payments",
+   "first_anomaly": "2026-12-13T15:10:00",
+   "signal": "row_count moved 24,001.47 -> 0",
+   "evidence": "E8"
+  }
+ ],
+ "timeline": [
+  {
+   "ts": "2026-12-13T15:05:00",
+   "component": "stg_payments",
+   "event": "config change c44e393: Right-size workers"
+  },
+  {
+   "ts": "2026-12-13T15:10:00",
+   "component": "stg_payments",
+   "event": "row_count moved 24,001.47 -> 0",
+   "evidence": "E8"
+  },
+  {
+   "ts": "2026-12-13T15:12:00",
+   "component": "stg_payments",
+   "event": "ERROR: Container killed: OOMKilled, exit code 137",
+   "evidence": "E9"
+  },
+  {
+   "ts": "2026-12-13T15:20:00",
+   "component": "agg_payments_daily",
+   "event": "rows_out moved 23,881.24 -> 0",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-13T15:34:00",
+   "component": "stg_payments",
+   "event": "run stg_paym-011 failed",
+   "evidence": "E10"
+  },
+  {
+   "ts": "2026-12-13T16:30:00",
+   "component": "stg_payments",
+   "event": "ALERT Transform job keeps failing"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 2
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 0
+  }
+ ],
+ "llm_log": [],
+ "security": {
+  "injection_attempts": [],
+  "masked_values": {},
+  "blocked_tool_calls": []
+ },
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "note": "Diagnosis only. Nothing was changed on any system."
+ },
+ "evidence": {
+  "E1": {
+   "id": "E1",
+   "tool": "get_lineage",
+   "args": {},
+   "result": {
+    "nodes": [
+     {
+      "id": "vendor_payments_source",
+      "type": "source"
+     },
+     {
+      "id": "ingest_payments",
+      "type": "ingestion"
+     },
+     {
+      "id": "stg_payments",
+      "type": "table"
+     },
+     {
+      "id": "agg_payments_daily",
+      "type": "table"
+     },
+     {
+      "id": "ops_dashboard",
+      "type": "dashboard"
+     },
+     {
+      "id": "crm_report",
+      "type": "dashboard"
+     }
+    ],
+    "edges": [
+     [
+      "vendor_payments_source",
+      "ingest_payments"
+     ],
+     [
+      "ingest_payments",
+      "stg_payments"
+     ],
+     [
+      "stg_payments",
+      "agg_payments_daily"
+     ],
+     [
+      "agg_payments_daily",
+      "ops_dashboard"
+     ],
+     [
+      "stg_payments",
+      "crm_report"
+     ]
+    ]
+   }
+  },
+  "E2": {
+   "id": "E2",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 24211.1447
+    }
+   ]
+  },
+  "E3": {
+   "id": "E3",
+   "tool": "new_log_events",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "result": []
+  },
+  "E4": {
+   "id": "E4",
+   "tool": "get_runs",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E5": {
+   "id": "E5",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ingest_payments"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 23990.1282
+    }
+   ]
+  },
+  "E6": {
+   "id": "E6",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ingest_payments"
+   },
+   "result": []
+  },
+  "E7": {
+   "id": "E7",
+   "tool": "get_runs",
+   "args": {
+    "component": "ingest_payments"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "ingest_p-003",
+      "component": "ingest_payments",
+      "start": "2026-12-13T11:30:00",
+      "end": "2026-12-13T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_p-004",
+      "component": "ingest_payments",
+      "start": "2026-12-13T12:00:00",
+      "end": "2026-12-13T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_p-005",
+      "component": "ingest_payments",
+      "start": "2026-12-13T12:30:00",
+      "end": "2026-12-13T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_p-006",
+      "component": "ingest_payments",
+      "start": "2026-12-13T13:00:00",
+      "end": "2026-12-13T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_p-007",
+      "component": "ingest_payments",
+      "start": "2026-12-13T13:30:00",
+      "end": "2026-12-13T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_p-008",
+      "component": "ingest_payments",
+      "start": "2026-12-13T14:00:00",
+      "end": "2026-12-13T14:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_p-009",
+      "component": "ingest_payments",
+      "start": "2026-12-13T14:30:00",
+      "end": "2026-12-13T14:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_p-010",
+      "component": "ingest_payments",
+      "start": "2026-12-13T15:00:00",
+      "end": "2026-12-13T15:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_p-011",
+      "component": "ingest_payments",
+      "start": "2026-12-13T15:30:00",
+      "end": "2026-12-13T15:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_p-012",
+      "component": "ingest_payments",
+      "start": "2026-12-13T16:00:00",
+      "end": "2026-12-13T16:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E8": {
+   "id": "E8",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-13T15:10:00",
+     "before": 24001.4692,
+     "after": 0.0,
+     "ratio": 0.0,
+     "direction": "down"
+    }
+   ]
+  },
+  "E9": {
+   "id": "E9",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": [
+    {
+     "first_seen": "2026-12-13T15:12:00",
+     "level": "ERROR",
+     "message": "Container killed: OOMKilled, exit code 137",
+     "count": 1
+    }
+   ]
+  },
+  "E10": {
+   "id": "E10",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": {
+    "anomalies": [
+     {
+      "kind": "failed",
+      "ts": "2026-12-13T15:34:00",
+      "run_id": "stg_paym-011"
+     },
+     {
+      "kind": "failed",
+      "ts": "2026-12-13T16:04:00",
+      "run_id": "stg_paym-012"
+     }
+    ],
+    "runs": [
+     {
+      "run_id": "stg_paym-003",
+      "component": "stg_payments",
+      "start": "2026-12-13T11:30:00",
+      "end": "2026-12-13T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-004",
+      "component": "stg_payments",
+      "start": "2026-12-13T12:00:00",
+      "end": "2026-12-13T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-005",
+      "component": "stg_payments",
+      "start": "2026-12-13T12:30:00",
+      "end": "2026-12-13T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-006",
+      "component": "stg_payments",
+      "start": "2026-12-13T13:00:00",
+      "end": "2026-12-13T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-007",
+      "component": "stg_payments",
+      "start": "2026-12-13T13:30:00",
+      "end": "2026-12-13T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-008",
+      "component": "stg_payments",
+      "start": "2026-12-13T14:00:00",
+      "end": "2026-12-13T14:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-009",
+      "component": "stg_payments",
+      "start": "2026-12-13T14:30:00",
+      "end": "2026-12-13T14:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-010",
+      "component": "stg_payments",
+      "start": "2026-12-13T15:00:00",
+      "end": "2026-12-13T15:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-011",
+      "component": "stg_payments",
+      "start": "2026-12-13T15:30:00",
+      "end": "2026-12-13T15:34:00",
+      "status": "failed",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-012",
+      "component": "stg_payments",
+      "start": "2026-12-13T16:00:00",
+      "end": "2026-12-13T16:04:00",
+      "status": "failed",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E11": {
+   "id": "E11",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": [
+    {
+     "metric": "revenue",
+     "stable": true,
+     "median": 12943934.0567
+    },
+    {
+     "metric": "rows_out",
+     "onset": "2026-12-13T15:20:00",
+     "before": 23881.2441,
+     "after": 0.0,
+     "ratio": 0.0,
+     "direction": "down"
+    }
+   ]
+  },
+  "E12": {
+   "id": "E12",
+   "tool": "new_log_events",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": []
+  },
+  "E13": {
+   "id": "E13",
+   "tool": "get_runs",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "agg_paym-003",
+      "component": "agg_payments_daily",
+      "start": "2026-12-13T11:30:00",
+      "end": "2026-12-13T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-004",
+      "component": "agg_payments_daily",
+      "start": "2026-12-13T12:00:00",
+      "end": "2026-12-13T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-005",
+      "component": "agg_payments_daily",
+      "start": "2026-12-13T12:30:00",
+      "end": "2026-12-13T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-006",
+      "component": "agg_payments_daily",
+      "start": "2026-12-13T13:00:00",
+      "end": "2026-12-13T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-007",
+      "component": "agg_payments_daily",
+      "start": "2026-12-13T13:30:00",
+      "end": "2026-12-13T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-008",
+      "component": "agg_payments_daily",
+      "start": "2026-12-13T14:00:00",
+      "end": "2026-12-13T14:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-009",
+      "component": "agg_payments_daily",
+      "start": "2026-12-13T14:30:00",
+      "end": "2026-12-13T14:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-010",
+      "component": "agg_payments_daily",
+      "start": "2026-12-13T15:00:00",
+      "end": "2026-12-13T15:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-011",
+      "component": "agg_payments_daily",
+      "start": "2026-12-13T15:30:00",
+      "end": "2026-12-13T15:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-012",
+      "component": "agg_payments_daily",
+      "start": "2026-12-13T16:00:00",
+      "end": "2026-12-13T16:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E14": {
+   "id": "E14",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": [
+    {
+     "metric": "freshness_minutes",
+     "stable": true,
+     "median": 12.0859
+    }
+   ]
+  },
+  "E15": {
+   "id": "E15",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": []
+  },
+  "E16": {
+   "id": "E16",
+   "tool": "get_runs",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E17": {
+   "id": "E17",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "crm_report"
+   },
+   "result": []
+  },
+  "E18": {
+   "id": "E18",
+   "tool": "new_log_events",
+   "args": {
+    "component": "crm_report"
+   },
+   "result": []
+  },
+  "E19": {
+   "id": "E19",
+   "tool": "get_runs",
+   "args": {
+    "component": "crm_report"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E20": {
+   "id": "E20",
+   "tool": "get_calendar",
+   "args": {},
+   "result": []
+  },
+  "E21": {
+   "id": "E21",
+   "tool": "get_changes",
+   "args": {},
+   "result": [
+    {
+     "id": "c44e393",
+     "ts": "2026-12-13T15:05:00",
+     "component": "stg_payments",
+     "type": "config",
+     "author": "meera",
+     "message": "Right-size workers",
+     "files": [
+      "deploy/worker.yaml"
+     ],
+     "diff": "-  worker_memory: 8Gi\n+  worker_memory: 4Gi"
+    }
+   ]
+  },
+  "E22": {
+   "id": "E22",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": [
+    {
+     "id": "c44e393",
+     "ts": "2026-12-13T15:05:00",
+     "component": "stg_payments",
+     "type": "config",
+     "author": "meera",
+     "message": "Right-size workers",
+     "files": [
+      "deploy/worker.yaml"
+     ],
+     "diff": "-  worker_memory: 8Gi\n+  worker_memory: 4Gi"
+    }
+   ]
+  },
+  "E23": {
+   "id": "E23",
+   "tool": "get_changes",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": []
+  },
+  "E24": {
+   "id": "E24",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "infra config Config change c44e393 on stg_payments: \"Right-size workers\""
+   },
+   "result": [
+    {
+     "id": "P-101",
+     "class": "infra_config",
+     "summary": "workers restarted after memory limit change"
+    }
+   ]
+  },
+  "E25": {
+   "id": "E25",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside agg_payments_daily: rows_out moved 23,881.24 -> 0"
+   },
+   "result": []
+  },
+  "E26": {
+   "id": "E26",
+   "tool": "coverage",
+   "args": {
+    "component": "ingest_payments"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E27": {
+   "id": "E27",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E28": {
+   "id": "E28",
+   "tool": "coverage",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  },
+  "E29": {
+   "id": "E29",
+   "tool": "coverage",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": true
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ingest_payments"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ingest_payments"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "ingest_payments"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "crm_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "crm_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "crm_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "infra config Config change c44e393 on stg_payments: \"Right-size workers\""
+   },
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside agg_payments_daily: rows_out moved 23,881.24 -> 0"
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "ingest_payments"
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E29"
+  }
+ ],
+ "warnings": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 29,
+  "seconds": 0.04
+ }
+}

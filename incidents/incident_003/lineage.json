@@ -1,0 +1,50 @@
+{
+ "nodes": [
+  {
+   "id": "partner_payments_source",
+   "type": "source"
+  },
+  {
+   "id": "load_payments",
+   "type": "ingestion"
+  },
+  {
+   "id": "stg_payments",
+   "type": "table"
+  },
+  {
+   "id": "fct_payments_daily",
+   "type": "table"
+  },
+  {
+   "id": "exec_dashboard",
+   "type": "dashboard"
+  },
+  {
+   "id": "crm_report",
+   "type": "dashboard"
+  }
+ ],
+ "edges": [
+  [
+   "partner_payments_source",
+   "load_payments"
+  ],
+  [
+   "load_payments",
+   "stg_payments"
+  ],
+  [
+   "stg_payments",
+   "fct_payments_daily"
+  ],
+  [
+   "fct_payments_daily",
+   "exec_dashboard"
+  ],
+  [
+   "stg_payments",
+   "crm_report"
+  ]
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "nodes": [
+  {
+   "id": "core_claims_source",
+   "type": "source"
+  },
+  {
+   "id": "load_claims",
+   "type": "ingestion"
+  },
+  {
+   "id": "stg_claims",
+   "type": "table"
+  },
+  {
+   "id": "fct_claims_daily",
+   "type": "table"
+  },
+  {
+   "id": "ops_dashboard",
+   "type": "dashboard"
+  },
+  {
+   "id": "marketing_report",
+   "type": "dashboard"
+  }
+ ],
+ "edges": [
+  [
+   "core_claims_source",
+   "load_claims"
+  ],
+  [
+   "load_claims",
+   "stg_claims"
+  ],
+  [
+   "stg_claims",
+   "fct_claims_daily"
+  ],
+  [
+   "fct_claims_daily",
+   "ops_dashboard"
+  ],
+  [
+   "stg_claims",
+   "marketing_report"
+  ]
+ ]
+}

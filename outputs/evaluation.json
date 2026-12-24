@@ -1,0 +1,202 @@
+{
+ "mode": "offline",
+ "variants_per_scenario": 21,
+ "total": {
+  "datacourt": [
+   272,
+   273
+  ],
+  "no_defender": [
+   231,
+   273
+  ],
+  "naive": [
+   126,
+   273
+  ]
+ },
+ "per_scenario": {
+  "stuck_job": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    21,
+    21
+   ],
+   "naive": [
+    0,
+    21
+   ]
+  },
+  "renamed_column": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    0,
+    21
+   ],
+   "naive": [
+    21,
+    21
+   ]
+  },
+  "duplicate_join": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    21,
+    21
+   ],
+   "naive": [
+    0,
+    21
+   ]
+  },
+  "slot_cut": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    0,
+    21
+   ],
+   "naive": [
+    21,
+    21
+   ]
+  },
+  "lost_role": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    21,
+    21
+   ],
+   "naive": [
+    21,
+    21
+   ]
+  },
+  "memory_cut": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    21,
+    21
+   ],
+   "naive": [
+    21,
+    21
+   ]
+  },
+  "rate_limit": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    21,
+    21
+   ],
+   "naive": [
+    0,
+    21
+   ]
+  },
+  "unit_switch": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    21,
+    21
+   ],
+   "naive": [
+    0,
+    21
+   ]
+  },
+  "timezone_bug": {
+   "datacourt": [
+    20,
+    21
+   ],
+   "no_defender": [
+    21,
+    21
+   ],
+   "naive": [
+    21,
+    21
+   ]
+  },
+  "holiday": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    21,
+    21
+   ],
+   "naive": [
+    0,
+    21
+   ]
+  },
+  "missing_logs": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    21,
+    21
+   ],
+   "naive": [
+    0,
+    21
+   ]
+  },
+  "injected_log": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    21,
+    21
+   ],
+   "naive": [
+    21,
+    21
+   ]
+  },
+  "licence_lapsed": {
+   "datacourt": [
+    21,
+    21
+   ],
+   "no_defender": [
+    21,
+    21
+   ],
+   "naive": [
+    0,
+    21
+   ]
+  }
+ }
+}

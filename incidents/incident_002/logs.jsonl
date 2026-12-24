@@ -1,0 +1,19 @@
+{"ts": "2026-12-07T10:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1000 loaded"}
+{"ts": "2026-12-07T10:01:00", "component": "load_claims", "level": "WARN", "message": "slow response from peer after 1006 ms, retried once"}
+{"ts": "2026-12-07T10:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-07T11:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1006 loaded"}
+{"ts": "2026-12-07T11:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-07T12:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1012 loaded"}
+{"ts": "2026-12-07T12:01:00", "component": "load_claims", "level": "WARN", "message": "slow response from peer after 995 ms, retried once"}
+{"ts": "2026-12-07T12:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-07T13:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1018 loaded"}
+{"ts": "2026-12-07T13:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-07T14:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1024 loaded"}
+{"ts": "2026-12-07T14:01:00", "component": "load_claims", "level": "WARN", "message": "slow response from peer after 1412 ms, retried once"}
+{"ts": "2026-12-07T14:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-07T15:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1030 loaded"}
+{"ts": "2026-12-07T15:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-07T15:32:00", "component": "load_claims", "level": "ERROR", "message": "column branch_code not found in incoming file"}
+{"ts": "2026-12-07T16:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1036 loaded"}
+{"ts": "2026-12-07T16:01:00", "component": "load_claims", "level": "WARN", "message": "slow response from peer after 946 ms, retried once"}
+{"ts": "2026-12-07T16:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}

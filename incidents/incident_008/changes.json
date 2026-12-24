@@ -1,0 +1,14 @@
+[
+ {
+  "id": "cc92eaf",
+  "ts": "2026-12-04T12:13:00",
+  "component": "agg_orders_daily",
+  "type": "code",
+  "author": "asha",
+  "message": "Update button colour",
+  "files": [
+   "web/theme.css"
+  ],
+  "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+ }
+]

@@ -1,0 +1,8 @@
+{
+ "scenario": "licence_lapsed",
+ "component": "stg_payments",
+ "classes": [
+  "unknown"
+ ],
+ "change": null
+}

@@ -1,0 +1,18 @@
+{"ts": "2026-12-12T03:00:00", "component": "load_bookings", "level": "INFO", "message": "batch 1000 loaded"}
+{"ts": "2026-12-12T03:01:00", "component": "load_bookings", "level": "WARN", "message": "slow response from peer after 1236 ms, retried once"}
+{"ts": "2026-12-12T03:03:00", "component": "stg_bookings", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-12T04:00:00", "component": "load_bookings", "level": "INFO", "message": "batch 1006 loaded"}
+{"ts": "2026-12-12T04:03:00", "component": "stg_bookings", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-12T05:00:00", "component": "load_bookings", "level": "INFO", "message": "batch 1012 loaded"}
+{"ts": "2026-12-12T05:01:00", "component": "load_bookings", "level": "WARN", "message": "slow response from peer after 1296 ms, retried once"}
+{"ts": "2026-12-12T05:03:00", "component": "stg_bookings", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-12T06:00:00", "component": "load_bookings", "level": "INFO", "message": "batch 1018 loaded"}
+{"ts": "2026-12-12T06:03:00", "component": "stg_bookings", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-12T07:00:00", "component": "load_bookings", "level": "INFO", "message": "batch 1024 loaded"}
+{"ts": "2026-12-12T07:01:00", "component": "load_bookings", "level": "WARN", "message": "slow response from peer after 876 ms, retried once"}
+{"ts": "2026-12-12T07:03:00", "component": "stg_bookings", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-12T08:00:00", "component": "load_bookings", "level": "INFO", "message": "batch 1030 loaded"}
+{"ts": "2026-12-12T08:03:00", "component": "stg_bookings", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-12T09:00:00", "component": "load_bookings", "level": "INFO", "message": "batch 1036 loaded"}
+{"ts": "2026-12-12T09:01:00", "component": "load_bookings", "level": "WARN", "message": "slow response from peer after 1190 ms, retried once"}
+{"ts": "2026-12-12T09:03:00", "component": "stg_bookings", "level": "INFO", "message": "model finished"}

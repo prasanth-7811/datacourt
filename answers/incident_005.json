@@ -1,0 +1,8 @@
+{
+ "scenario": "lost_role",
+ "component": "load_claims",
+ "classes": [
+  "auth_connectivity"
+ ],
+ "change": "c80cd68"
+}

@@ -1,0 +1,8 @@
+{
+ "scenario": "unit_switch",
+ "component": "partner_orders_source",
+ "classes": [
+  "data_quality"
+ ],
+ "change": null
+}

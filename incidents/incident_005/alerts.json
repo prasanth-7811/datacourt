@@ -1,0 +1,26 @@
+[
+ {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-01T10:50:00",
+  "title": "Ingestion has stopped",
+  "component": "load_claims",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ {
+  "alert_id": "A-2",
+  "fired_at": "2026-12-01T10:50:00",
+  "title": "Dashboard is stale",
+  "component": "finance_dashboard",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ {
+  "alert_id": "A-3",
+  "fired_at": "2026-12-01T10:50:00",
+  "title": "Payroll export finished late",
+  "component": "payroll_export",
+  "business_critical": false,
+  "sla_minutes": 30
+ }
+]

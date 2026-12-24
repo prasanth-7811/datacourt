@@ -1,0 +1,16 @@
+{"ts": "2026-12-01T05:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1000 loaded"}
+{"ts": "2026-12-01T05:01:00", "component": "load_claims", "level": "WARN", "message": "slow response from peer after 1487 ms, retried once"}
+{"ts": "2026-12-01T05:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-01T06:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1006 loaded"}
+{"ts": "2026-12-01T06:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-01T07:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1012 loaded"}
+{"ts": "2026-12-01T07:01:00", "component": "load_claims", "level": "WARN", "message": "slow response from peer after 1403 ms, retried once"}
+{"ts": "2026-12-01T07:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-01T08:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1018 loaded"}
+{"ts": "2026-12-01T08:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-01T09:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1024 loaded"}
+{"ts": "2026-12-01T09:01:00", "component": "load_claims", "level": "WARN", "message": "slow response from peer after 1125 ms, retried once"}
+{"ts": "2026-12-01T09:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-01T09:52:00", "component": "load_claims", "level": "ERROR", "message": "Permission denied reading landing bucket as sa-claims@demo-project.iam.gserviceaccount.com"}
+{"ts": "2026-12-01T10:00:00", "component": "load_claims", "level": "INFO", "message": "batch 1030 loaded"}
+{"ts": "2026-12-01T10:03:00", "component": "stg_claims", "level": "INFO", "message": "model finished"}

@@ -1,0 +1,18 @@
+{"ts": "2026-12-02T10:00:00", "component": "load_payments", "level": "INFO", "message": "batch 1000 loaded"}
+{"ts": "2026-12-02T10:01:00", "component": "load_payments", "level": "WARN", "message": "slow response from peer after 1282 ms, retried once"}
+{"ts": "2026-12-02T10:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-02T11:00:00", "component": "load_payments", "level": "INFO", "message": "batch 1006 loaded"}
+{"ts": "2026-12-02T11:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-02T12:00:00", "component": "load_payments", "level": "INFO", "message": "batch 1012 loaded"}
+{"ts": "2026-12-02T12:01:00", "component": "load_payments", "level": "WARN", "message": "slow response from peer after 1400 ms, retried once"}
+{"ts": "2026-12-02T12:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-02T13:00:00", "component": "load_payments", "level": "INFO", "message": "batch 1018 loaded"}
+{"ts": "2026-12-02T13:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-02T14:00:00", "component": "load_payments", "level": "INFO", "message": "batch 1024 loaded"}
+{"ts": "2026-12-02T14:01:00", "component": "load_payments", "level": "WARN", "message": "slow response from peer after 1268 ms, retried once"}
+{"ts": "2026-12-02T14:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-02T15:00:00", "component": "load_payments", "level": "INFO", "message": "batch 1030 loaded"}
+{"ts": "2026-12-02T15:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}
+{"ts": "2026-12-02T16:00:00", "component": "load_payments", "level": "INFO", "message": "batch 1036 loaded"}
+{"ts": "2026-12-02T16:01:00", "component": "load_payments", "level": "WARN", "message": "slow response from peer after 944 ms, retried once"}
+{"ts": "2026-12-02T16:03:00", "component": "stg_payments", "level": "INFO", "message": "model finished"}

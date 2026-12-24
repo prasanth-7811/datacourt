@@ -1,0 +1,1340 @@
+{
+ "schema": "datacourt/level1",
+ "version": "0.1.0",
+ "incident": "incident_005",
+ "alert": {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-01T10:50:00",
+  "title": "Ingestion has stopped",
+  "component": "load_claims",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ "triage": {
+  "real_incident": true,
+  "reason": "Abnormal signals that no planned event explains.",
+  "severity": "SEV-1",
+  "severity_basis": {
+   "business_critical": true,
+   "sla_breached": true,
+   "minutes_from_onset_to_alert": 60,
+   "downstream_components": 4
+  },
+  "grouped_alerts": [
+   "A-1",
+   "A-2"
+  ],
+  "separate_alerts": [
+   "A-3"
+  ],
+  "first_affected_component": "load_claims",
+  "blast_radius": [
+   "crm_report",
+   "fct_claims_daily",
+   "finance_dashboard",
+   "stg_claims"
+  ],
+  "lineage_evidence": "E1"
+ },
+ "diagnosis": {
+  "verdict": "ROOT_CAUSE_FOUND",
+  "inconclusive_reason": null,
+  "what": "IAM change c80cd68 on load_claims: \"Remove unused roles\"",
+  "where": "load_claims",
+  "when": "2026-12-01T09:44:00",
+  "why": "The platform refused access at load_claims [E6]; Access or network rules were changed at load_claims [E23]; The change touches identity or network access at load_claims [E23]; 3 of 3 abnormal components sit at or below load_claims [E1]; The change landed 6 min before the first anomaly [E23]; 'project.iam.gserviceaccount.com' appears both in the diff and in new errors at load_claims [E6]; A past incident had the same failure class [E25]",
+  "symptom": "Ingestion has stopped at load_claims",
+  "failure_class": "auth_connectivity",
+  "failure_class_name": "Authentication, permissions or connectivity",
+  "suspect": "S2",
+  "confidence": 0.88,
+  "confidence_basis": {
+   "for": 11.5,
+   "against": 0,
+   "missing": 0,
+   "formula": "for / (for + k + 2*against), capped at 0.95 - 0.12*missing",
+   "settings": {
+    "k": 1.5,
+    "against": 2.0,
+    "cap": 0.95,
+    "per_missing": 0.12,
+    "convict": 0.6,
+    "margin": 0.1,
+    "clear": 3.0
+   }
+  },
+  "missing_evidence": [],
+  "evidence": [
+   "E1",
+   "E6",
+   "E23",
+   "E25"
+  ]
+ },
+ "suspects": [
+  {
+   "id": "S2",
+   "component": "load_claims",
+   "class": "auth_connectivity",
+   "change": "c80cd68",
+   "trigger_ts": "2026-12-01T09:44:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 3,
+     "text": "The platform refused access at load_claims",
+     "evidence": "E6",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "Permission denied reading landing bucket as sa-claims@demo-project.iam.gserviceaccount.com"
+    },
+    {
+     "stance": "for",
+     "weight": 3,
+     "text": "Access or network rules were changed at load_claims",
+     "evidence": "E23",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "c80cd68: Remove unused roles"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change touches identity or network access at load_claims",
+     "evidence": "E23",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "c80cd68: Remove unused roles"
+    },
+    {
+     "stance": "for",
+     "weight": 1.0,
+     "text": "3 of 3 abnormal components sit at or below load_claims",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 6 min before the first anomaly",
+     "evidence": "E23",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 2,
+     "text": "'project.iam.gserviceaccount.com' appears both in the diff and in new errors at load_claims",
+     "evidence": "E6",
+     "actor": "detective",
+     "kind": "fingerprint",
+     "quote": "project.iam.gserviceaccount.com"
+    },
+    {
+     "stance": "for",
+     "weight": 0.5,
+     "text": "A past incident had the same failure class",
+     "evidence": "E25",
+     "actor": "detective",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "convicted",
+   "statement": "IAM change c80cd68 on load_claims: \"Remove unused roles\"",
+   "confidence": 0.88,
+   "score": {
+    "for": 11.5,
+    "against": 0,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S1",
+   "component": "stg_claims",
+   "class": "sql_transformation",
+   "change": "ce1e1bc",
+   "trigger_ts": "2026-12-01T08:20:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "Output row count changed at this step at stg_claims",
+     "evidence": "E8",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "row_count: 4992.5148 -> 0.0"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "A SQL model was edited at stg_claims",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "ce1e1bc: Rename CTE"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 90 min before the first anomaly",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 3,
+     "text": "stg_claims is not upstream of the alerting component, so it cannot cause this",
+     "evidence": "E1",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "3 runs succeeded after this change and before the first anomaly",
+     "evidence": "E10",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Code change ce1e1bc on stg_claims: \"Rename CTE\"",
+   "confidence": 0.21,
+   "score": {
+    "for": 3,
+    "against": 5,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S3",
+   "component": "finance_dashboard",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-01T10:20:00",
+   "claims": [
+    {
+     "stance": "against",
+     "weight": 3,
+     "text": "finance_dashboard is not upstream of the alerting component, so it cannot cause this",
+     "evidence": "E1",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "load_claims, upstream of finance_dashboard, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E5",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside finance_dashboard: freshness_minutes moved 12.07 -> 79.71",
+   "confidence": 0.0,
+   "score": {
+    "for": 0,
+    "against": 5,
+    "missing": 1
+   }
+  }
+ ],
+ "causal_chain": [
+  {
+   "component": "load_claims",
+   "first_anomaly": "2026-12-01T09:50:00",
+   "signal": "row_count moved 4,972.98 -> 0",
+   "evidence": "E5"
+  }
+ ],
+ "timeline": [
+  {
+   "ts": "2026-12-01T08:20:00",
+   "component": "stg_claims",
+   "event": "code change ce1e1bc: Rename CTE"
+  },
+  {
+   "ts": "2026-12-01T09:44:00",
+   "component": "load_claims",
+   "event": "iam change c80cd68: Remove unused roles"
+  },
+  {
+   "ts": "2026-12-01T09:50:00",
+   "component": "load_claims",
+   "event": "row_count moved 4,972.98 -> 0",
+   "evidence": "E5"
+  },
+  {
+   "ts": "2026-12-01T09:52:00",
+   "component": "load_claims",
+   "event": "ERROR: Permission denied reading landing bucket as sa-claims@demo-project.iam.gserviceaccount.com",
+   "evidence": "E6"
+  },
+  {
+   "ts": "2026-12-01T10:00:00",
+   "component": "stg_claims",
+   "event": "row_count moved 4,992.51 -> 0",
+   "evidence": "E8"
+  },
+  {
+   "ts": "2026-12-01T10:04:00",
+   "component": "load_claims",
+   "event": "run load_cla-010 failed",
+   "evidence": "E7"
+  },
+  {
+   "ts": "2026-12-01T10:20:00",
+   "component": "finance_dashboard",
+   "event": "freshness_minutes moved 12.07 -> 79.71",
+   "evidence": "E14"
+  },
+  {
+   "ts": "2026-12-01T10:50:00",
+   "component": "load_claims",
+   "event": "ALERT Ingestion has stopped"
+  },
+  {
+   "ts": "2026-12-01T10:50:00",
+   "component": "finance_dashboard",
+   "event": "ALERT Dashboard is stale"
+  },
+  {
+   "ts": "2026-12-01T10:50:00",
+   "component": "payroll_export",
+   "event": "ALERT Payroll export finished late"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 3
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 0
+  }
+ ],
+ "llm_log": [],
+ "security": {
+  "injection_attempts": [],
+  "masked_values": {},
+  "blocked_tool_calls": []
+ },
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "note": "Diagnosis only. Nothing was changed on any system."
+ },
+ "evidence": {
+  "E1": {
+   "id": "E1",
+   "tool": "get_lineage",
+   "args": {},
+   "result": {
+    "nodes": [
+     {
+      "id": "vendor_claims_source",
+      "type": "source"
+     },
+     {
+      "id": "load_claims",
+      "type": "ingestion"
+     },
+     {
+      "id": "stg_claims",
+      "type": "table"
+     },
+     {
+      "id": "fct_claims_daily",
+      "type": "table"
+     },
+     {
+      "id": "finance_dashboard",
+      "type": "dashboard"
+     },
+     {
+      "id": "crm_report",
+      "type": "dashboard"
+     },
+     {
+      "id": "payroll_export",
+      "type": "job"
+     }
+    ],
+    "edges": [
+     [
+      "vendor_claims_source",
+      "load_claims"
+     ],
+     [
+      "load_claims",
+      "stg_claims"
+     ],
+     [
+      "stg_claims",
+      "fct_claims_daily"
+     ],
+     [
+      "fct_claims_daily",
+      "finance_dashboard"
+     ],
+     [
+      "stg_claims",
+      "crm_report"
+     ]
+    ]
+   }
+  },
+  "E2": {
+   "id": "E2",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "vendor_claims_source"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 4980.6557
+    }
+   ]
+  },
+  "E3": {
+   "id": "E3",
+   "tool": "new_log_events",
+   "args": {
+    "component": "vendor_claims_source"
+   },
+   "result": []
+  },
+  "E4": {
+   "id": "E4",
+   "tool": "get_runs",
+   "args": {
+    "component": "vendor_claims_source"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E5": {
+   "id": "E5",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_claims"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-01T09:50:00",
+     "before": 4972.9821,
+     "after": 0.0,
+     "ratio": 0.0,
+     "direction": "down"
+    }
+   ]
+  },
+  "E6": {
+   "id": "E6",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_claims"
+   },
+   "result": [
+    {
+     "first_seen": "2026-12-01T09:52:00",
+     "level": "ERROR",
+     "message": "Permission denied reading landing bucket as sa-claims@demo-project.iam.gserviceaccount.com",
+     "count": 1
+    }
+   ]
+  },
+  "E7": {
+   "id": "E7",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_claims"
+   },
+   "result": {
+    "anomalies": [
+     {
+      "kind": "failed",
+      "ts": "2026-12-01T10:04:00",
+      "run_id": "load_cla-010"
+     },
+     {
+      "kind": "failed",
+      "ts": "2026-12-01T10:34:00",
+      "run_id": "load_cla-011"
+     }
+    ],
+    "runs": [
+     {
+      "run_id": "load_cla-002",
+      "component": "load_claims",
+      "start": "2026-12-01T06:00:00",
+      "end": "2026-12-01T06:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-003",
+      "component": "load_claims",
+      "start": "2026-12-01T06:30:00",
+      "end": "2026-12-01T06:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-004",
+      "component": "load_claims",
+      "start": "2026-12-01T07:00:00",
+      "end": "2026-12-01T07:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-005",
+      "component": "load_claims",
+      "start": "2026-12-01T07:30:00",
+      "end": "2026-12-01T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-006",
+      "component": "load_claims",
+      "start": "2026-12-01T08:00:00",
+      "end": "2026-12-01T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-007",
+      "component": "load_claims",
+      "start": "2026-12-01T08:30:00",
+      "end": "2026-12-01T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-008",
+      "component": "load_claims",
+      "start": "2026-12-01T09:00:00",
+      "end": "2026-12-01T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-009",
+      "component": "load_claims",
+      "start": "2026-12-01T09:30:00",
+      "end": "2026-12-01T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-010",
+      "component": "load_claims",
+      "start": "2026-12-01T10:00:00",
+      "end": "2026-12-01T10:04:00",
+      "status": "failed",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_cla-011",
+      "component": "load_claims",
+      "start": "2026-12-01T10:30:00",
+      "end": "2026-12-01T10:34:00",
+      "status": "failed",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E8": {
+   "id": "E8",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_claims"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-01T10:00:00",
+     "before": 4992.5148,
+     "after": 0.0,
+     "ratio": 0.0,
+     "direction": "down"
+    }
+   ]
+  },
+  "E9": {
+   "id": "E9",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_claims"
+   },
+   "result": []
+  },
+  "E10": {
+   "id": "E10",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_claims"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "stg_clai-002",
+      "component": "stg_claims",
+      "start": "2026-12-01T06:00:00",
+      "end": "2026-12-01T06:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-003",
+      "component": "stg_claims",
+      "start": "2026-12-01T06:30:00",
+      "end": "2026-12-01T06:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-004",
+      "component": "stg_claims",
+      "start": "2026-12-01T07:00:00",
+      "end": "2026-12-01T07:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-005",
+      "component": "stg_claims",
+      "start": "2026-12-01T07:30:00",
+      "end": "2026-12-01T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-006",
+      "component": "stg_claims",
+      "start": "2026-12-01T08:00:00",
+      "end": "2026-12-01T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-007",
+      "component": "stg_claims",
+      "start": "2026-12-01T08:30:00",
+      "end": "2026-12-01T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-008",
+      "component": "stg_claims",
+      "start": "2026-12-01T09:00:00",
+      "end": "2026-12-01T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-009",
+      "component": "stg_claims",
+      "start": "2026-12-01T09:30:00",
+      "end": "2026-12-01T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-010",
+      "component": "stg_claims",
+      "start": "2026-12-01T10:00:00",
+      "end": "2026-12-01T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_clai-011",
+      "component": "stg_claims",
+      "start": "2026-12-01T10:30:00",
+      "end": "2026-12-01T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E11": {
+   "id": "E11",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "result": [
+    {
+     "metric": "revenue",
+     "stable": true,
+     "median": 2716956.1771
+    },
+    {
+     "metric": "rows_out",
+     "stable": true,
+     "median": 4969.9241
+    }
+   ]
+  },
+  "E12": {
+   "id": "E12",
+   "tool": "new_log_events",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "result": []
+  },
+  "E13": {
+   "id": "E13",
+   "tool": "get_runs",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "fct_clai-002",
+      "component": "fct_claims_daily",
+      "start": "2026-12-01T06:00:00",
+      "end": "2026-12-01T06:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-003",
+      "component": "fct_claims_daily",
+      "start": "2026-12-01T06:30:00",
+      "end": "2026-12-01T06:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-004",
+      "component": "fct_claims_daily",
+      "start": "2026-12-01T07:00:00",
+      "end": "2026-12-01T07:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-005",
+      "component": "fct_claims_daily",
+      "start": "2026-12-01T07:30:00",
+      "end": "2026-12-01T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-006",
+      "component": "fct_claims_daily",
+      "start": "2026-12-01T08:00:00",
+      "end": "2026-12-01T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-007",
+      "component": "fct_claims_daily",
+      "start": "2026-12-01T08:30:00",
+      "end": "2026-12-01T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-008",
+      "component": "fct_claims_daily",
+      "start": "2026-12-01T09:00:00",
+      "end": "2026-12-01T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-009",
+      "component": "fct_claims_daily",
+      "start": "2026-12-01T09:30:00",
+      "end": "2026-12-01T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-010",
+      "component": "fct_claims_daily",
+      "start": "2026-12-01T10:00:00",
+      "end": "2026-12-01T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_clai-011",
+      "component": "fct_claims_daily",
+      "start": "2026-12-01T10:30:00",
+      "end": "2026-12-01T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E14": {
+   "id": "E14",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": [
+    {
+     "metric": "freshness_minutes",
+     "onset": "2026-12-01T10:20:00",
+     "before": 12.0656,
+     "after": 79.7079,
+     "ratio": 6.6062,
+     "direction": "up"
+    }
+   ]
+  },
+  "E15": {
+   "id": "E15",
+   "tool": "new_log_events",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": []
+  },
+  "E16": {
+   "id": "E16",
+   "tool": "get_runs",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E17": {
+   "id": "E17",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "crm_report"
+   },
+   "result": []
+  },
+  "E18": {
+   "id": "E18",
+   "tool": "new_log_events",
+   "args": {
+    "component": "crm_report"
+   },
+   "result": []
+  },
+  "E19": {
+   "id": "E19",
+   "tool": "get_runs",
+   "args": {
+    "component": "crm_report"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E20": {
+   "id": "E20",
+   "tool": "get_calendar",
+   "args": {},
+   "result": []
+  },
+  "E21": {
+   "id": "E21",
+   "tool": "get_changes",
+   "args": {},
+   "result": [
+    {
+     "id": "ce1e1bc",
+     "ts": "2026-12-01T08:20:00",
+     "component": "stg_claims",
+     "type": "code",
+     "author": "meera",
+     "message": "Rename CTE",
+     "files": [
+      "models/stg_claims.sql"
+     ],
+     "diff": "-with a as (\n+with cleaned as ("
+    },
+    {
+     "id": "c80cd68",
+     "ts": "2026-12-01T09:44:00",
+     "component": "load_claims",
+     "type": "iam",
+     "author": "asha",
+     "message": "Remove unused roles",
+     "files": [
+      "iam/policy.yaml"
+     ],
+     "diff": "-  - role: roles/storage.objectViewer\n-    member: sa-claims@demo-project.iam.gserviceaccount.com"
+    }
+   ]
+  },
+  "E22": {
+   "id": "E22",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_claims"
+   },
+   "result": [
+    {
+     "id": "ce1e1bc",
+     "ts": "2026-12-01T08:20:00",
+     "component": "stg_claims",
+     "type": "code",
+     "author": "meera",
+     "message": "Rename CTE",
+     "files": [
+      "models/stg_claims.sql"
+     ],
+     "diff": "-with a as (\n+with cleaned as ("
+    }
+   ]
+  },
+  "E23": {
+   "id": "E23",
+   "tool": "get_changes",
+   "args": {
+    "component": "load_claims"
+   },
+   "result": [
+    {
+     "id": "c80cd68",
+     "ts": "2026-12-01T09:44:00",
+     "component": "load_claims",
+     "type": "iam",
+     "author": "asha",
+     "message": "Remove unused roles",
+     "files": [
+      "iam/policy.yaml"
+     ],
+     "diff": "-  - role: roles/storage.objectViewer\n-    member: sa-claims@demo-project.iam.gserviceaccount.com"
+    }
+   ]
+  },
+  "E24": {
+   "id": "E24",
+   "tool": "get_changes",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": []
+  },
+  "E25": {
+   "id": "E25",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "auth connectivity IAM change c80cd68 on load_claims: \"Remove unused roles\""
+   },
+   "result": [
+    {
+     "id": "P-103",
+     "class": "auth_connectivity",
+     "summary": "service account permission removed during cleanup"
+    }
+   ]
+  },
+  "E26": {
+   "id": "E26",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "sql transformation Code change ce1e1bc on stg_claims: \"Rename CTE\""
+   },
+   "result": []
+  },
+  "E27": {
+   "id": "E27",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside finance_dashboard: freshness_minutes moved 12.07 -> 79.71"
+   },
+   "result": []
+  },
+  "E28": {
+   "id": "E28",
+   "tool": "coverage",
+   "args": {
+    "component": "load_claims"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E29": {
+   "id": "E29",
+   "tool": "coverage",
+   "args": {
+    "component": "vendor_claims_source"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  },
+  "E30": {
+   "id": "E30",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_claims"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E31": {
+   "id": "E31",
+   "tool": "coverage",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E32": {
+   "id": "E32",
+   "tool": "coverage",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "vendor_claims_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "vendor_claims_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "vendor_claims_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_claims"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_claims"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_claims"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_claims"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_claims"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_claims"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "crm_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "crm_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "crm_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_claims"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "load_claims"
+   },
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "auth connectivity IAM change c80cd68 on load_claims: \"Remove unused roles\""
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "sql transformation Code change ce1e1bc on stg_claims: \"Rename CTE\""
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside finance_dashboard: freshness_minutes moved 12.07 -> 79.71"
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "load_claims"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "vendor_claims_source"
+   },
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_claims"
+   },
+   "evidence": "E30"
+  },
+  {
+   "step": 31,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "fct_claims_daily"
+   },
+   "evidence": "E31"
+  },
+  {
+   "step": 32,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E32"
+  }
+ ],
+ "warnings": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 32,
+  "seconds": 0.03
+ }
+}

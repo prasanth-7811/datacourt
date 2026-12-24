@@ -1,0 +1,10 @@
+[
+ {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-04T13:30:00",
+  "title": "Revenue is far from normal",
+  "component": "finance_dashboard",
+  "business_critical": true,
+  "sla_minutes": 30
+ }
+]

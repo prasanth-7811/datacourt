@@ -1,0 +1,1179 @@
+{
+ "schema": "datacourt/level1",
+ "version": "0.1.0",
+ "incident": "incident_003",
+ "alert": {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-02T16:20:00",
+  "title": "Revenue is about double",
+  "component": "exec_dashboard",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ "triage": {
+  "real_incident": true,
+  "reason": "Abnormal signals that no planned event explains.",
+  "severity": "SEV-2",
+  "severity_basis": {
+   "business_critical": true,
+   "sla_breached": true,
+   "minutes_from_onset_to_alert": 70,
+   "downstream_components": 1
+  },
+  "grouped_alerts": [
+   "A-1"
+  ],
+  "separate_alerts": [],
+  "first_affected_component": "fct_payments_daily",
+  "blast_radius": [
+   "exec_dashboard"
+  ],
+  "lineage_evidence": "E1"
+ },
+ "diagnosis": {
+  "verdict": "ROOT_CAUSE_FOUND",
+  "inconclusive_reason": null,
+  "what": "Code change c1535c8 on fct_payments_daily: \"Simplify customer join\"",
+  "where": "fct_payments_daily",
+  "when": "2026-12-02T15:06:00",
+  "why": "Output row count changed at this step at fct_payments_daily [E11]; Query logic that controls row count or filtering was edited at fct_payments_daily [E22]; A SQL model was edited at fct_payments_daily [E22]; 1 of 1 abnormal components sit at or below fct_payments_daily [E1]; The change landed 4 min before the first anomaly [E22]",
+  "symptom": "Revenue is about double at exec_dashboard",
+  "failure_class": "sql_transformation",
+  "failure_class_name": "SQL or transformation error",
+  "suspect": "S1",
+  "confidence": 0.82,
+  "confidence_basis": {
+   "for": 7.0,
+   "against": 0,
+   "missing": 0,
+   "formula": "for / (for + k + 2*against), capped at 0.95 - 0.12*missing",
+   "settings": {
+    "k": 1.5,
+    "against": 2.0,
+    "cap": 0.95,
+    "per_missing": 0.12,
+    "convict": 0.6,
+    "margin": 0.1,
+    "clear": 3.0
+   }
+  },
+  "missing_evidence": [],
+  "evidence": [
+   "E1",
+   "E11",
+   "E22"
+  ]
+ },
+ "suspects": [
+  {
+   "id": "S1",
+   "component": "fct_payments_daily",
+   "class": "sql_transformation",
+   "change": "c1535c8",
+   "trigger_ts": "2026-12-02T15:06:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "Output row count changed at this step at fct_payments_daily",
+     "evidence": "E11",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "rows_out: 909.117 -> 1776.495"
+    },
+    {
+     "stance": "for",
+     "weight": 3,
+     "text": "Query logic that controls row count or filtering was edited at fct_payments_daily",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "c1535c8: Simplify customer join"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "A SQL model was edited at fct_payments_daily",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "c1535c8: Simplify customer join"
+    },
+    {
+     "stance": "for",
+     "weight": 1.0,
+     "text": "1 of 1 abnormal components sit at or below fct_payments_daily",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 4 min before the first anomaly",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "convicted",
+   "statement": "Code change c1535c8 on fct_payments_daily: \"Simplify customer join\"",
+   "confidence": 0.82,
+   "score": {
+    "for": 7.0,
+    "against": 0,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S2",
+   "component": "exec_dashboard",
+   "class": "unknown",
+   "change": "c5dc3dd",
+   "trigger_ts": "2026-12-02T15:08:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 2 min before the first anomaly",
+     "evidence": "E23",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 3,
+     "text": "The diff only touches styling, comments or docs",
+     "evidence": "E23",
+     "actor": "defender",
+     "kind": "check",
+     "quote": "web/theme.css"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Code change c5dc3dd on exec_dashboard: \"Restyle header\"",
+   "confidence": 0.12,
+   "score": {
+    "for": 1,
+    "against": 3,
+    "missing": 1
+   }
+  }
+ ],
+ "causal_chain": [
+  {
+   "component": "fct_payments_daily",
+   "first_anomaly": "2026-12-02T15:10:00",
+   "signal": "revenue moved 485,196.02 -> 964,320.76",
+   "evidence": "E11"
+  },
+  {
+   "component": "exec_dashboard",
+   "first_anomaly": null,
+   "signal": "no abnormal signal recorded",
+   "evidence": "E1"
+  }
+ ],
+ "timeline": [
+  {
+   "ts": "2026-12-02T15:06:00",
+   "component": "fct_payments_daily",
+   "event": "code change c1535c8: Simplify customer join"
+  },
+  {
+   "ts": "2026-12-02T15:08:00",
+   "component": "exec_dashboard",
+   "event": "code change c5dc3dd: Restyle header"
+  },
+  {
+   "ts": "2026-12-02T15:10:00",
+   "component": "fct_payments_daily",
+   "event": "revenue moved 485,196.02 -> 964,320.76",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-02T15:10:00",
+   "component": "fct_payments_daily",
+   "event": "rows_out moved 909.12 -> 1,776.49",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-02T16:20:00",
+   "component": "exec_dashboard",
+   "event": "ALERT Revenue is about double"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 2
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 0
+  }
+ ],
+ "llm_log": [],
+ "security": {
+  "injection_attempts": [],
+  "masked_values": {},
+  "blocked_tool_calls": []
+ },
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "note": "Diagnosis only. Nothing was changed on any system."
+ },
+ "evidence": {
+  "E1": {
+   "id": "E1",
+   "tool": "get_lineage",
+   "args": {},
+   "result": {
+    "nodes": [
+     {
+      "id": "partner_payments_source",
+      "type": "source"
+     },
+     {
+      "id": "load_payments",
+      "type": "ingestion"
+     },
+     {
+      "id": "stg_payments",
+      "type": "table"
+     },
+     {
+      "id": "fct_payments_daily",
+      "type": "table"
+     },
+     {
+      "id": "exec_dashboard",
+      "type": "dashboard"
+     },
+     {
+      "id": "crm_report",
+      "type": "dashboard"
+     }
+    ],
+    "edges": [
+     [
+      "partner_payments_source",
+      "load_payments"
+     ],
+     [
+      "load_payments",
+      "stg_payments"
+     ],
+     [
+      "stg_payments",
+      "fct_payments_daily"
+     ],
+     [
+      "fct_payments_daily",
+      "exec_dashboard"
+     ],
+     [
+      "stg_payments",
+      "crm_report"
+     ]
+    ]
+   }
+  },
+  "E2": {
+   "id": "E2",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 905.5329
+    }
+   ]
+  },
+  "E3": {
+   "id": "E3",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "result": []
+  },
+  "E4": {
+   "id": "E4",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E5": {
+   "id": "E5",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 891.9453
+    }
+   ]
+  },
+  "E6": {
+   "id": "E6",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": []
+  },
+  "E7": {
+   "id": "E7",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "load_pay-003",
+      "component": "load_payments",
+      "start": "2026-12-02T11:30:00",
+      "end": "2026-12-02T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-004",
+      "component": "load_payments",
+      "start": "2026-12-02T12:00:00",
+      "end": "2026-12-02T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-005",
+      "component": "load_payments",
+      "start": "2026-12-02T12:30:00",
+      "end": "2026-12-02T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-006",
+      "component": "load_payments",
+      "start": "2026-12-02T13:00:00",
+      "end": "2026-12-02T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-007",
+      "component": "load_payments",
+      "start": "2026-12-02T13:30:00",
+      "end": "2026-12-02T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-008",
+      "component": "load_payments",
+      "start": "2026-12-02T14:00:00",
+      "end": "2026-12-02T14:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-009",
+      "component": "load_payments",
+      "start": "2026-12-02T14:30:00",
+      "end": "2026-12-02T14:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-010",
+      "component": "load_payments",
+      "start": "2026-12-02T15:00:00",
+      "end": "2026-12-02T15:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-011",
+      "component": "load_payments",
+      "start": "2026-12-02T15:30:00",
+      "end": "2026-12-02T15:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-012",
+      "component": "load_payments",
+      "start": "2026-12-02T16:00:00",
+      "end": "2026-12-02T16:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E8": {
+   "id": "E8",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 890.7987
+    }
+   ]
+  },
+  "E9": {
+   "id": "E9",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": []
+  },
+  "E10": {
+   "id": "E10",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "stg_paym-003",
+      "component": "stg_payments",
+      "start": "2026-12-02T11:30:00",
+      "end": "2026-12-02T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-004",
+      "component": "stg_payments",
+      "start": "2026-12-02T12:00:00",
+      "end": "2026-12-02T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-005",
+      "component": "stg_payments",
+      "start": "2026-12-02T12:30:00",
+      "end": "2026-12-02T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-006",
+      "component": "stg_payments",
+      "start": "2026-12-02T13:00:00",
+      "end": "2026-12-02T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-007",
+      "component": "stg_payments",
+      "start": "2026-12-02T13:30:00",
+      "end": "2026-12-02T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-008",
+      "component": "stg_payments",
+      "start": "2026-12-02T14:00:00",
+      "end": "2026-12-02T14:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-009",
+      "component": "stg_payments",
+      "start": "2026-12-02T14:30:00",
+      "end": "2026-12-02T14:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-010",
+      "component": "stg_payments",
+      "start": "2026-12-02T15:00:00",
+      "end": "2026-12-02T15:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-011",
+      "component": "stg_payments",
+      "start": "2026-12-02T15:30:00",
+      "end": "2026-12-02T15:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-012",
+      "component": "stg_payments",
+      "start": "2026-12-02T16:00:00",
+      "end": "2026-12-02T16:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E11": {
+   "id": "E11",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "fct_payments_daily"
+   },
+   "result": [
+    {
+     "metric": "revenue",
+     "onset": "2026-12-02T15:10:00",
+     "before": 485196.0175,
+     "after": 964320.7615,
+     "ratio": 1.9875,
+     "direction": "up"
+    },
+    {
+     "metric": "rows_out",
+     "onset": "2026-12-02T15:10:00",
+     "before": 909.117,
+     "after": 1776.495,
+     "ratio": 1.9541,
+     "direction": "up"
+    }
+   ]
+  },
+  "E12": {
+   "id": "E12",
+   "tool": "new_log_events",
+   "args": {
+    "component": "fct_payments_daily"
+   },
+   "result": []
+  },
+  "E13": {
+   "id": "E13",
+   "tool": "get_runs",
+   "args": {
+    "component": "fct_payments_daily"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "fct_paym-003",
+      "component": "fct_payments_daily",
+      "start": "2026-12-02T11:30:00",
+      "end": "2026-12-02T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_paym-004",
+      "component": "fct_payments_daily",
+      "start": "2026-12-02T12:00:00",
+      "end": "2026-12-02T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_paym-005",
+      "component": "fct_payments_daily",
+      "start": "2026-12-02T12:30:00",
+      "end": "2026-12-02T12:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_paym-006",
+      "component": "fct_payments_daily",
+      "start": "2026-12-02T13:00:00",
+      "end": "2026-12-02T13:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_paym-007",
+      "component": "fct_payments_daily",
+      "start": "2026-12-02T13:30:00",
+      "end": "2026-12-02T13:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_paym-008",
+      "component": "fct_payments_daily",
+      "start": "2026-12-02T14:00:00",
+      "end": "2026-12-02T14:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_paym-009",
+      "component": "fct_payments_daily",
+      "start": "2026-12-02T14:30:00",
+      "end": "2026-12-02T14:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_paym-010",
+      "component": "fct_payments_daily",
+      "start": "2026-12-02T15:00:00",
+      "end": "2026-12-02T15:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_paym-011",
+      "component": "fct_payments_daily",
+      "start": "2026-12-02T15:30:00",
+      "end": "2026-12-02T15:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "fct_paym-012",
+      "component": "fct_payments_daily",
+      "start": "2026-12-02T16:00:00",
+      "end": "2026-12-02T16:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E14": {
+   "id": "E14",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "result": [
+    {
+     "metric": "freshness_minutes",
+     "stable": true,
+     "median": 11.9996
+    }
+   ]
+  },
+  "E15": {
+   "id": "E15",
+   "tool": "new_log_events",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "result": []
+  },
+  "E16": {
+   "id": "E16",
+   "tool": "get_runs",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E17": {
+   "id": "E17",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "crm_report"
+   },
+   "result": []
+  },
+  "E18": {
+   "id": "E18",
+   "tool": "new_log_events",
+   "args": {
+    "component": "crm_report"
+   },
+   "result": []
+  },
+  "E19": {
+   "id": "E19",
+   "tool": "get_runs",
+   "args": {
+    "component": "crm_report"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E20": {
+   "id": "E20",
+   "tool": "get_calendar",
+   "args": {},
+   "result": [
+    {
+     "name": "Festival sale",
+     "start": "2026-12-02T14:40:00",
+     "end": "2026-12-02T18:00:00",
+     "expected_ratio": [
+      1.05,
+      1.3
+     ]
+    }
+   ]
+  },
+  "E21": {
+   "id": "E21",
+   "tool": "get_changes",
+   "args": {},
+   "result": [
+    {
+     "id": "c1535c8",
+     "ts": "2026-12-02T15:06:00",
+     "component": "fct_payments_daily",
+     "type": "code",
+     "author": "asha",
+     "message": "Simplify customer join",
+     "files": [
+      "models/fct_payments_daily.sql"
+     ],
+     "diff": "-left join dim_customer c on o.customer_id = c.customer_id and c.is_current\n+left join dim_customer c on o.customer_id = c.customer_id"
+    },
+    {
+     "id": "c5dc3dd",
+     "ts": "2026-12-02T15:08:00",
+     "component": "exec_dashboard",
+     "type": "code",
+     "author": "vikram",
+     "message": "Restyle header",
+     "files": [
+      "web/theme.css"
+     ],
+     "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+    }
+   ]
+  },
+  "E22": {
+   "id": "E22",
+   "tool": "get_changes",
+   "args": {
+    "component": "fct_payments_daily"
+   },
+   "result": [
+    {
+     "id": "c1535c8",
+     "ts": "2026-12-02T15:06:00",
+     "component": "fct_payments_daily",
+     "type": "code",
+     "author": "asha",
+     "message": "Simplify customer join",
+     "files": [
+      "models/fct_payments_daily.sql"
+     ],
+     "diff": "-left join dim_customer c on o.customer_id = c.customer_id and c.is_current\n+left join dim_customer c on o.customer_id = c.customer_id"
+    }
+   ]
+  },
+  "E23": {
+   "id": "E23",
+   "tool": "get_changes",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "result": [
+    {
+     "id": "c5dc3dd",
+     "ts": "2026-12-02T15:08:00",
+     "component": "exec_dashboard",
+     "type": "code",
+     "author": "vikram",
+     "message": "Restyle header",
+     "files": [
+      "web/theme.css"
+     ],
+     "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+    }
+   ]
+  },
+  "E24": {
+   "id": "E24",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "sql transformation Code change c1535c8 on fct_payments_daily: \"Simplify customer join\""
+   },
+   "result": []
+  },
+  "E25": {
+   "id": "E25",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Code change c5dc3dd on exec_dashboard: \"Restyle header\""
+   },
+   "result": []
+  },
+  "E26": {
+   "id": "E26",
+   "tool": "coverage",
+   "args": {
+    "component": "fct_payments_daily"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E27": {
+   "id": "E27",
+   "tool": "coverage",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E28": {
+   "id": "E28",
+   "tool": "coverage",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  },
+  "E29": {
+   "id": "E29",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E30": {
+   "id": "E30",
+   "tool": "coverage",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "fct_payments_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "fct_payments_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "fct_payments_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "crm_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "crm_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "crm_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "fct_payments_daily"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "sql transformation Code change c1535c8 on fct_payments_daily: \"Simplify customer join\""
+   },
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Code change c5dc3dd on exec_dashboard: \"Restyle header\""
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "fct_payments_daily"
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "exec_dashboard"
+   },
+   "evidence": "E30"
+  }
+ ],
+ "warnings": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 30,
+  "seconds": 0.04
+ }
+}

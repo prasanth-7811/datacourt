@@ -1,0 +1,26 @@
+[
+ {
+  "id": "cd4c5cc",
+  "ts": "2026-12-08T12:30:00",
+  "component": "marketing_report",
+  "type": "code",
+  "author": "asha",
+  "message": "Add weekly cohort query",
+  "files": [
+   "models/cohort.sql"
+  ],
+  "diff": "+select week, count(*) from cohort group by week"
+ },
+ {
+  "id": "c467f99",
+  "ts": "2026-12-08T12:37:00",
+  "component": "warehouse_reservation",
+  "type": "config",
+  "author": "asha",
+  "message": "Tidy up reservation sizes",
+  "files": [
+   "infra/bigquery.tf"
+  ],
+  "diff": "-  slot_capacity = 500\n+  slot_capacity = 50"
+ }
+]

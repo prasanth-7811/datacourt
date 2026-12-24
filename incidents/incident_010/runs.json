@@ -1,0 +1,338 @@
+[
+ {
+  "run_id": "load_boo-000",
+  "component": "load_bookings",
+  "start": "2026-12-12T03:00:00",
+  "end": "2026-12-12T03:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-001",
+  "component": "load_bookings",
+  "start": "2026-12-12T03:30:00",
+  "end": "2026-12-12T03:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-002",
+  "component": "load_bookings",
+  "start": "2026-12-12T04:00:00",
+  "end": "2026-12-12T04:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-003",
+  "component": "load_bookings",
+  "start": "2026-12-12T04:30:00",
+  "end": "2026-12-12T04:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-004",
+  "component": "load_bookings",
+  "start": "2026-12-12T05:00:00",
+  "end": "2026-12-12T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-005",
+  "component": "load_bookings",
+  "start": "2026-12-12T05:30:00",
+  "end": "2026-12-12T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-006",
+  "component": "load_bookings",
+  "start": "2026-12-12T06:00:00",
+  "end": "2026-12-12T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-007",
+  "component": "load_bookings",
+  "start": "2026-12-12T06:30:00",
+  "end": "2026-12-12T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-008",
+  "component": "load_bookings",
+  "start": "2026-12-12T07:00:00",
+  "end": "2026-12-12T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-009",
+  "component": "load_bookings",
+  "start": "2026-12-12T07:30:00",
+  "end": "2026-12-12T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-010",
+  "component": "load_bookings",
+  "start": "2026-12-12T08:00:00",
+  "end": "2026-12-12T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-011",
+  "component": "load_bookings",
+  "start": "2026-12-12T08:30:00",
+  "end": "2026-12-12T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-012",
+  "component": "load_bookings",
+  "start": "2026-12-12T09:00:00",
+  "end": "2026-12-12T09:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_boo-013",
+  "component": "load_bookings",
+  "start": "2026-12-12T09:30:00",
+  "end": "2026-12-12T09:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-000",
+  "component": "stg_bookings",
+  "start": "2026-12-12T03:00:00",
+  "end": "2026-12-12T03:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-001",
+  "component": "stg_bookings",
+  "start": "2026-12-12T03:30:00",
+  "end": "2026-12-12T03:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-002",
+  "component": "stg_bookings",
+  "start": "2026-12-12T04:00:00",
+  "end": "2026-12-12T04:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-003",
+  "component": "stg_bookings",
+  "start": "2026-12-12T04:30:00",
+  "end": "2026-12-12T04:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-004",
+  "component": "stg_bookings",
+  "start": "2026-12-12T05:00:00",
+  "end": "2026-12-12T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-005",
+  "component": "stg_bookings",
+  "start": "2026-12-12T05:30:00",
+  "end": "2026-12-12T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-006",
+  "component": "stg_bookings",
+  "start": "2026-12-12T06:00:00",
+  "end": "2026-12-12T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-007",
+  "component": "stg_bookings",
+  "start": "2026-12-12T06:30:00",
+  "end": "2026-12-12T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-008",
+  "component": "stg_bookings",
+  "start": "2026-12-12T07:00:00",
+  "end": "2026-12-12T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-009",
+  "component": "stg_bookings",
+  "start": "2026-12-12T07:30:00",
+  "end": "2026-12-12T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-010",
+  "component": "stg_bookings",
+  "start": "2026-12-12T08:00:00",
+  "end": "2026-12-12T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-011",
+  "component": "stg_bookings",
+  "start": "2026-12-12T08:30:00",
+  "end": "2026-12-12T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-012",
+  "component": "stg_bookings",
+  "start": "2026-12-12T09:00:00",
+  "end": "2026-12-12T09:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_book-013",
+  "component": "stg_bookings",
+  "start": "2026-12-12T09:30:00",
+  "end": "2026-12-12T09:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-000",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T03:00:00",
+  "end": "2026-12-12T03:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-001",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T03:30:00",
+  "end": "2026-12-12T03:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-002",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T04:00:00",
+  "end": "2026-12-12T04:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-003",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T04:30:00",
+  "end": "2026-12-12T04:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-004",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T05:00:00",
+  "end": "2026-12-12T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-005",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T05:30:00",
+  "end": "2026-12-12T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-006",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T06:00:00",
+  "end": "2026-12-12T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-007",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T06:30:00",
+  "end": "2026-12-12T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-008",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T07:00:00",
+  "end": "2026-12-12T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-009",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T07:30:00",
+  "end": "2026-12-12T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-010",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T08:00:00",
+  "end": "2026-12-12T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-011",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T08:30:00",
+  "end": "2026-12-12T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-012",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T09:00:00",
+  "end": "2026-12-12T09:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_boo-013",
+  "component": "mart_bookings_daily",
+  "start": "2026-12-12T09:30:00",
+  "end": "2026-12-12T09:34:00",
+  "status": "success",
+  "duration_s": 240
+ }
+]

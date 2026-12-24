@@ -1,0 +1,26 @@
+[
+ {
+  "id": "ce1e1bc",
+  "ts": "2026-12-01T08:20:00",
+  "component": "stg_claims",
+  "type": "code",
+  "author": "meera",
+  "message": "Rename CTE",
+  "files": [
+   "models/stg_claims.sql"
+  ],
+  "diff": "-with a as (\n+with cleaned as ("
+ },
+ {
+  "id": "c80cd68",
+  "ts": "2026-12-01T09:44:00",
+  "component": "load_claims",
+  "type": "iam",
+  "author": "asha",
+  "message": "Remove unused roles",
+  "files": [
+   "iam/policy.yaml"
+  ],
+  "diff": "-  - role: roles/storage.objectViewer\n-    member: sa-claims@demo-project.iam.gserviceaccount.com"
+ }
+]

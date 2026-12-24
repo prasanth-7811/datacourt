@@ -1,0 +1,9 @@
+{
+ "scenario": "slot_cut",
+ "component": "warehouse_reservation",
+ "classes": [
+  "gcp_service",
+  "infra_config"
+ ],
+ "change": "c467f99"
+}

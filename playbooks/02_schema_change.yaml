@@ -1,0 +1,12 @@
+id: schema_change
+name: Schema or data-contract change
+signals:
+  changes:
+    - {type: [schema], weight: 3, meaning: "the data contract was changed"}
+    - {pattern: "(rename|drop|alter|remove)[^\\n]{0,30}(column|field)", weight: 1, meaning: "a column was renamed, removed or altered"}
+  logs:
+    - {pattern: "(unrecognized|unknown|missing|no such|invalid) (name|column|field)|column .*not (found|exist)|schema mismatch|cannot (cast|parse) .* (as|to)", weight: 2, meaning: "a consumer cannot find or read a field"}
+steps:
+  - Compare the field named in the error with the producer's contract.
+  - Check whether the producer or the consumer changed first.
+missing_hint: producer schema history

@@ -1,0 +1,1335 @@
+{
+ "schema": "datacourt/level1",
+ "version": "0.1.0",
+ "incident": "incident_001",
+ "alert": {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-20T10:30:00",
+  "title": "Dashboard is stale",
+  "component": "finance_dashboard",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ "triage": {
+  "real_incident": true,
+  "reason": "Abnormal signals that no planned event explains.",
+  "severity": "SEV-1",
+  "severity_basis": {
+   "business_critical": true,
+   "sla_breached": true,
+   "minutes_from_onset_to_alert": 75,
+   "downstream_components": 3
+  },
+  "grouped_alerts": [
+   "A-1"
+  ],
+  "separate_alerts": [],
+  "first_affected_component": "stg_trips",
+  "blast_radius": [
+   "finance_dashboard",
+   "marketing_report",
+   "mart_trips_daily"
+  ],
+  "lineage_evidence": "E1"
+ },
+ "diagnosis": {
+  "verdict": "ROOT_CAUSE_FOUND",
+  "inconclusive_reason": null,
+  "what": "Fault inside stg_trips: WARN: no progress for 300 s, table lock not granted",
+  "where": "stg_trips",
+  "when": "2026-12-20T09:15:00",
+  "why": "The job is blocked rather than broken at stg_trips [E9]; A run started and never finished at stg_trips [E10]; 3 of 3 abnormal components sit at or below stg_trips [E1]; stg_trips shows the earliest anomaly in the case [E9]",
+  "symptom": "Dashboard is stale at finance_dashboard",
+  "failure_class": "pipeline_failure",
+  "failure_class_name": "Data pipeline failure",
+  "suspect": "S2",
+  "confidence": 0.82,
+  "confidence_basis": {
+   "for": 7.0,
+   "against": 0,
+   "missing": 0,
+   "formula": "for / (for + k + 2*against), capped at 0.95 - 0.12*missing",
+   "settings": {
+    "k": 1.5,
+    "against": 2.0,
+    "cap": 0.95,
+    "per_missing": 0.12,
+    "convict": 0.6,
+    "margin": 0.1,
+    "clear": 3.0
+   }
+  },
+  "missing_evidence": [],
+  "evidence": [
+   "E1",
+   "E9",
+   "E10"
+  ]
+ },
+ "suspects": [
+  {
+   "id": "S2",
+   "component": "stg_trips",
+   "class": "pipeline_failure",
+   "change": null,
+   "trigger_ts": "2026-12-20T09:15:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 2,
+     "text": "The job is blocked rather than broken at stg_trips",
+     "evidence": "E9",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "no progress for 300 s, table lock not granted"
+    },
+    {
+     "stance": "for",
+     "weight": 3,
+     "text": "A run started and never finished at stg_trips",
+     "evidence": "E10",
+     "actor": "detective",
+     "kind": "mechanism",
+     "quote": "stg_trip-011 stuck"
+    },
+    {
+     "stance": "for",
+     "weight": 1.0,
+     "text": "3 of 3 abnormal components sit at or below stg_trips",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "stg_trips shows the earliest anomaly in the case",
+     "evidence": "E9",
+     "actor": "detective",
+     "kind": "check"
+    }
+   ],
+   "missing": [],
+   "raised_by": "detective",
+   "status": "convicted",
+   "statement": "Fault inside stg_trips: WARN: no progress for 300 s, table lock not granted",
+   "confidence": 0.82,
+   "score": {
+    "for": 7.0,
+    "against": 0,
+    "missing": 0
+   }
+  },
+  {
+   "id": "S1",
+   "component": "finance_dashboard",
+   "class": "unknown",
+   "change": "ce01f8f",
+   "trigger_ts": "2026-12-20T09:03:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 0.33,
+     "text": "1 of 3 abnormal components sit at or below finance_dashboard",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 12 min before the first anomaly",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 3,
+     "text": "The diff only touches styling, comments or docs",
+     "evidence": "E22",
+     "actor": "defender",
+     "kind": "check",
+     "quote": "web/theme.css"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Code change ce01f8f on finance_dashboard: \"Update button colour\"",
+   "confidence": 0.15,
+   "score": {
+    "for": 1.33,
+    "against": 3,
+    "missing": 1
+   }
+  },
+  {
+   "id": "S3",
+   "component": "mart_trips_daily",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-20T09:30:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 0.67,
+     "text": "2 of 3 abnormal components sit at or below mart_trips_daily",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "stg_trips, upstream of mart_trips_daily, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E9",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "S2 (stg_trips) is upstream, came first and explains this",
+     "evidence": "E9",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside mart_trips_daily: rows_out moved 897.58 -> 0",
+   "confidence": 0.07,
+   "score": {
+    "for": 0.67,
+    "against": 4,
+    "missing": 1
+   }
+  },
+  {
+   "id": "S4",
+   "component": "finance_dashboard",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-20T09:40:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 0.33,
+     "text": "1 of 3 abnormal components sit at or below finance_dashboard",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "stg_trips, upstream of finance_dashboard, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E9",
+     "actor": "defender",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "S2 (stg_trips) is upstream, came first and explains this",
+     "evidence": "E9",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside finance_dashboard: freshness_minutes moved 11.95 -> 92.94",
+   "confidence": 0.03,
+   "score": {
+    "for": 0.33,
+    "against": 4,
+    "missing": 1
+   }
+  }
+ ],
+ "causal_chain": [
+  {
+   "component": "stg_trips",
+   "first_anomaly": "2026-12-20T09:15:00",
+   "signal": "WARN: no progress for 300 s, table lock not granted",
+   "evidence": "E9"
+  },
+  {
+   "component": "mart_trips_daily",
+   "first_anomaly": "2026-12-20T09:30:00",
+   "signal": "rows_out moved 897.58 -> 0",
+   "evidence": "E11"
+  },
+  {
+   "component": "finance_dashboard",
+   "first_anomaly": "2026-12-20T09:40:00",
+   "signal": "freshness_minutes moved 11.95 -> 92.94",
+   "evidence": "E14"
+  }
+ ],
+ "timeline": [
+  {
+   "ts": "2026-12-20T09:03:00",
+   "component": "finance_dashboard",
+   "event": "code change ce01f8f: Update button colour"
+  },
+  {
+   "ts": "2026-12-20T09:15:00",
+   "component": "stg_trips",
+   "event": "WARN: no progress for 300 s, table lock not granted",
+   "evidence": "E9"
+  },
+  {
+   "ts": "2026-12-20T09:30:00",
+   "component": "stg_trips",
+   "event": "row_count moved 896.92 -> 0",
+   "evidence": "E8"
+  },
+  {
+   "ts": "2026-12-20T09:30:00",
+   "component": "mart_trips_daily",
+   "event": "rows_out moved 897.58 -> 0",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-20T09:38:00",
+   "component": "stg_trips",
+   "event": "run stg_trip-011 stuck",
+   "evidence": "E10"
+  },
+  {
+   "ts": "2026-12-20T09:40:00",
+   "component": "finance_dashboard",
+   "event": "freshness_minutes moved 11.95 -> 92.94",
+   "evidence": "E14"
+  },
+  {
+   "ts": "2026-12-20T09:50:00",
+   "component": "finance_dashboard",
+   "event": "ERROR: widget refresh returned stale data",
+   "evidence": "E15"
+  },
+  {
+   "ts": "2026-12-20T10:30:00",
+   "component": "finance_dashboard",
+   "event": "ALERT Dashboard is stale"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 4
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 2
+  }
+ ],
+ "llm_log": [],
+ "security": {
+  "injection_attempts": [],
+  "masked_values": {},
+  "blocked_tool_calls": []
+ },
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "note": "Diagnosis only. Nothing was changed on any system."
+ },
+ "evidence": {
+  "E1": {
+   "id": "E1",
+   "tool": "get_lineage",
+   "args": {},
+   "result": {
+    "nodes": [
+     {
+      "id": "partner_trips_source",
+      "type": "source"
+     },
+     {
+      "id": "ingest_trips",
+      "type": "ingestion"
+     },
+     {
+      "id": "stg_trips",
+      "type": "table"
+     },
+     {
+      "id": "mart_trips_daily",
+      "type": "table"
+     },
+     {
+      "id": "finance_dashboard",
+      "type": "dashboard"
+     },
+     {
+      "id": "marketing_report",
+      "type": "dashboard"
+     }
+    ],
+    "edges": [
+     [
+      "partner_trips_source",
+      "ingest_trips"
+     ],
+     [
+      "ingest_trips",
+      "stg_trips"
+     ],
+     [
+      "stg_trips",
+      "mart_trips_daily"
+     ],
+     [
+      "mart_trips_daily",
+      "finance_dashboard"
+     ],
+     [
+      "stg_trips",
+      "marketing_report"
+     ]
+    ]
+   }
+  },
+  "E2": {
+   "id": "E2",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 901.6103
+    }
+   ]
+  },
+  "E3": {
+   "id": "E3",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "result": []
+  },
+  "E4": {
+   "id": "E4",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E5": {
+   "id": "E5",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 900.9013
+    }
+   ]
+  },
+  "E6": {
+   "id": "E6",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "result": []
+  },
+  "E7": {
+   "id": "E7",
+   "tool": "get_runs",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "ingest_t-003",
+      "component": "ingest_trips",
+      "start": "2026-12-20T05:30:00",
+      "end": "2026-12-20T05:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_t-004",
+      "component": "ingest_trips",
+      "start": "2026-12-20T06:00:00",
+      "end": "2026-12-20T06:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_t-005",
+      "component": "ingest_trips",
+      "start": "2026-12-20T06:30:00",
+      "end": "2026-12-20T06:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_t-006",
+      "component": "ingest_trips",
+      "start": "2026-12-20T07:00:00",
+      "end": "2026-12-20T07:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_t-007",
+      "component": "ingest_trips",
+      "start": "2026-12-20T07:30:00",
+      "end": "2026-12-20T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_t-008",
+      "component": "ingest_trips",
+      "start": "2026-12-20T08:00:00",
+      "end": "2026-12-20T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_t-009",
+      "component": "ingest_trips",
+      "start": "2026-12-20T08:30:00",
+      "end": "2026-12-20T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_t-010",
+      "component": "ingest_trips",
+      "start": "2026-12-20T09:00:00",
+      "end": "2026-12-20T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_t-011",
+      "component": "ingest_trips",
+      "start": "2026-12-20T09:30:00",
+      "end": "2026-12-20T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "ingest_t-012",
+      "component": "ingest_trips",
+      "start": "2026-12-20T10:00:00",
+      "end": "2026-12-20T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E8": {
+   "id": "E8",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_trips"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-20T09:30:00",
+     "before": 896.916,
+     "after": 0.0,
+     "ratio": 0.0,
+     "direction": "down"
+    }
+   ]
+  },
+  "E9": {
+   "id": "E9",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_trips"
+   },
+   "result": [
+    {
+     "first_seen": "2026-12-20T09:15:00",
+     "level": "WARN",
+     "message": "no progress for 300 s, table lock not granted",
+     "count": 1
+    }
+   ]
+  },
+  "E10": {
+   "id": "E10",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_trips"
+   },
+   "result": {
+    "anomalies": [
+     {
+      "kind": "stuck",
+      "ts": "2026-12-20T09:38:00",
+      "run_id": "stg_trip-011",
+      "normal_duration_s": 240
+     }
+    ],
+    "runs": [
+     {
+      "run_id": "stg_trip-002",
+      "component": "stg_trips",
+      "start": "2026-12-20T05:00:00",
+      "end": "2026-12-20T05:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_trip-003",
+      "component": "stg_trips",
+      "start": "2026-12-20T05:30:00",
+      "end": "2026-12-20T05:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_trip-004",
+      "component": "stg_trips",
+      "start": "2026-12-20T06:00:00",
+      "end": "2026-12-20T06:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_trip-005",
+      "component": "stg_trips",
+      "start": "2026-12-20T06:30:00",
+      "end": "2026-12-20T06:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_trip-006",
+      "component": "stg_trips",
+      "start": "2026-12-20T07:00:00",
+      "end": "2026-12-20T07:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_trip-007",
+      "component": "stg_trips",
+      "start": "2026-12-20T07:30:00",
+      "end": "2026-12-20T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_trip-008",
+      "component": "stg_trips",
+      "start": "2026-12-20T08:00:00",
+      "end": "2026-12-20T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_trip-009",
+      "component": "stg_trips",
+      "start": "2026-12-20T08:30:00",
+      "end": "2026-12-20T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_trip-010",
+      "component": "stg_trips",
+      "start": "2026-12-20T09:00:00",
+      "end": "2026-12-20T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_trip-011",
+      "component": "stg_trips",
+      "start": "2026-12-20T09:30:00",
+      "end": null,
+      "status": "running",
+      "duration_s": null
+     }
+    ]
+   }
+  },
+  "E11": {
+   "id": "E11",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "result": [
+    {
+     "metric": "revenue",
+     "stable": true,
+     "median": 488533.8261
+    },
+    {
+     "metric": "rows_out",
+     "onset": "2026-12-20T09:30:00",
+     "before": 897.5824,
+     "after": 0.0,
+     "ratio": 0.0,
+     "direction": "down"
+    }
+   ]
+  },
+  "E12": {
+   "id": "E12",
+   "tool": "new_log_events",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "result": []
+  },
+  "E13": {
+   "id": "E13",
+   "tool": "get_runs",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "mart_tri-003",
+      "component": "mart_trips_daily",
+      "start": "2026-12-20T05:30:00",
+      "end": "2026-12-20T05:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_tri-004",
+      "component": "mart_trips_daily",
+      "start": "2026-12-20T06:00:00",
+      "end": "2026-12-20T06:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_tri-005",
+      "component": "mart_trips_daily",
+      "start": "2026-12-20T06:30:00",
+      "end": "2026-12-20T06:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_tri-006",
+      "component": "mart_trips_daily",
+      "start": "2026-12-20T07:00:00",
+      "end": "2026-12-20T07:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_tri-007",
+      "component": "mart_trips_daily",
+      "start": "2026-12-20T07:30:00",
+      "end": "2026-12-20T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_tri-008",
+      "component": "mart_trips_daily",
+      "start": "2026-12-20T08:00:00",
+      "end": "2026-12-20T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_tri-009",
+      "component": "mart_trips_daily",
+      "start": "2026-12-20T08:30:00",
+      "end": "2026-12-20T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_tri-010",
+      "component": "mart_trips_daily",
+      "start": "2026-12-20T09:00:00",
+      "end": "2026-12-20T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_tri-011",
+      "component": "mart_trips_daily",
+      "start": "2026-12-20T09:30:00",
+      "end": "2026-12-20T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_tri-012",
+      "component": "mart_trips_daily",
+      "start": "2026-12-20T10:00:00",
+      "end": "2026-12-20T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E14": {
+   "id": "E14",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": [
+    {
+     "metric": "freshness_minutes",
+     "onset": "2026-12-20T09:40:00",
+     "before": 11.9488,
+     "after": 92.9401,
+     "ratio": 7.7782,
+     "direction": "up"
+    }
+   ]
+  },
+  "E15": {
+   "id": "E15",
+   "tool": "new_log_events",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": [
+    {
+     "first_seen": "2026-12-20T09:50:00",
+     "level": "ERROR",
+     "message": "widget refresh returned stale data",
+     "count": 1
+    }
+   ]
+  },
+  "E16": {
+   "id": "E16",
+   "tool": "get_runs",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E17": {
+   "id": "E17",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": []
+  },
+  "E18": {
+   "id": "E18",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": []
+  },
+  "E19": {
+   "id": "E19",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E20": {
+   "id": "E20",
+   "tool": "get_calendar",
+   "args": {},
+   "result": []
+  },
+  "E21": {
+   "id": "E21",
+   "tool": "get_changes",
+   "args": {},
+   "result": [
+    {
+     "id": "ce01f8f",
+     "ts": "2026-12-20T09:03:00",
+     "component": "finance_dashboard",
+     "type": "code",
+     "author": "vikram",
+     "message": "Update button colour",
+     "files": [
+      "web/theme.css"
+     ],
+     "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+    }
+   ]
+  },
+  "E22": {
+   "id": "E22",
+   "tool": "get_changes",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": [
+    {
+     "id": "ce01f8f",
+     "ts": "2026-12-20T09:03:00",
+     "component": "finance_dashboard",
+     "type": "code",
+     "author": "vikram",
+     "message": "Update button colour",
+     "files": [
+      "web/theme.css"
+     ],
+     "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+    }
+   ]
+  },
+  "E23": {
+   "id": "E23",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_trips"
+   },
+   "result": []
+  },
+  "E24": {
+   "id": "E24",
+   "tool": "get_changes",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "result": []
+  },
+  "E25": {
+   "id": "E25",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "pipeline failure Fault inside stg_trips: WARN: no progress for 300 s, table lock not granted"
+   },
+   "result": []
+  },
+  "E26": {
+   "id": "E26",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside mart_trips_daily: rows_out moved 897.58 -> 0"
+   },
+   "result": []
+  },
+  "E27": {
+   "id": "E27",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Code change ce01f8f on finance_dashboard: \"Update button colour\""
+   },
+   "result": []
+  },
+  "E28": {
+   "id": "E28",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside finance_dashboard: freshness_minutes moved 11.95 -> 92.94"
+   },
+   "result": []
+  },
+  "E29": {
+   "id": "E29",
+   "tool": "coverage",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E30": {
+   "id": "E30",
+   "tool": "coverage",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  },
+  "E31": {
+   "id": "E31",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_trips"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E32": {
+   "id": "E32",
+   "tool": "coverage",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E33": {
+   "id": "E33",
+   "tool": "coverage",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": false
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_trips"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_trips"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_trips"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_trips"
+   },
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "pipeline failure Fault inside stg_trips: WARN: no progress for 300 s, table lock not granted"
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside mart_trips_daily: rows_out moved 897.58 -> 0"
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Code change ce01f8f on finance_dashboard: \"Update button colour\""
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside finance_dashboard: freshness_minutes moved 11.95 -> 92.94"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "ingest_trips"
+   },
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "partner_trips_source"
+   },
+   "evidence": "E30"
+  },
+  {
+   "step": 31,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_trips"
+   },
+   "evidence": "E31"
+  },
+  {
+   "step": 32,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "mart_trips_daily"
+   },
+   "evidence": "E32"
+  },
+  {
+   "step": 33,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "finance_dashboard"
+   },
+   "evidence": "E33"
+  }
+ ],
+ "warnings": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 33,
+  "seconds": 0.04
+ }
+}

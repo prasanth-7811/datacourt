@@ -1,0 +1,13 @@
+id: gcp_service
+name: GCP service degradation or misconfiguration
+signals:
+  changes:
+    - {pattern: "slot|reservation|autoscal|dataproc|dataflow|composer|pub/?sub|bigquery\\.", weight: 3, meaning: "a managed service setting was changed"}
+  metrics:
+    - {name: "slot|pending_units|queue_time|backlog", direction: up, weight: 2, meaning: "work is queuing for managed-service capacity"}
+  logs:
+    - {pattern: "slots?\\b|reservation|resources exceeded|service unavailable|\\b503\\b|backend error", weight: 2, meaning: "the managed service reports capacity or availability trouble"}
+steps:
+  - Check service capacity settings and status before blaming a query.
+  - Check whether all consumers of the service slowed together.
+missing_hint: cloud status history and quota settings

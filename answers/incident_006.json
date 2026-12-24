@@ -1,0 +1,8 @@
+{
+ "scenario": "memory_cut",
+ "component": "stg_payments",
+ "classes": [
+  "infra_config"
+ ],
+ "change": "c44e393"
+}

@@ -1,0 +1,1226 @@
+{
+ "schema": "datacourt/level1",
+ "version": "0.1.0",
+ "incident": "incident_013",
+ "alert": {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-01T12:30:00",
+  "title": "Report totals are too small",
+  "component": "ops_dashboard",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ "triage": {
+  "real_incident": true,
+  "reason": "Abnormal signals that no planned event explains.",
+  "severity": "SEV-1",
+  "severity_basis": {
+   "business_critical": true,
+   "sla_breached": true,
+   "minutes_from_onset_to_alert": 70,
+   "downstream_components": 3
+  },
+  "grouped_alerts": [
+   "A-1"
+  ],
+  "separate_alerts": [],
+  "first_affected_component": "stg_payments",
+  "blast_radius": [
+   "agg_payments_daily",
+   "marketing_report",
+   "ops_dashboard"
+  ],
+  "lineage_evidence": "E1"
+ },
+ "diagnosis": {
+  "verdict": "ROOT_CAUSE_FOUND",
+  "inconclusive_reason": null,
+  "what": "Fault inside stg_payments: row_count moved 897.31 -> 178.51",
+  "where": "stg_payments",
+  "when": "2026-12-01T11:20:00",
+  "why": "2 of 2 abnormal components sit at or below stg_payments [E1]; stg_payments shows the earliest anomaly in the case [E8]; stg_payments logged a new message when the trouble began [E9]",
+  "symptom": "Report totals are too small at ops_dashboard",
+  "failure_class": "unknown",
+  "failure_class_name": "Unknown class (generic fallback)",
+  "suspect": "S2",
+  "confidence": 0.67,
+  "confidence_basis": {
+   "for": 3.0,
+   "against": 0,
+   "missing": 1,
+   "formula": "for / (for + k + 2*against), capped at 0.95 - 0.12*missing",
+   "settings": {
+    "k": 1.5,
+    "against": 2.0,
+    "cap": 0.95,
+    "per_missing": 0.12,
+    "convict": 0.6,
+    "margin": 0.1,
+    "clear": 3.0
+   }
+  },
+  "missing_evidence": [
+   "a domain expert's reading of the first new message"
+  ],
+  "evidence": [
+   "E1",
+   "E8",
+   "E9"
+  ]
+ },
+ "suspects": [
+  {
+   "id": "S2",
+   "component": "stg_payments",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-01T11:20:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 1.0,
+     "text": "2 of 2 abnormal components sit at or below stg_payments",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "stg_payments shows the earliest anomaly in the case",
+     "evidence": "E8",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "stg_payments logged a new message when the trouble began",
+     "evidence": "E9",
+     "actor": "detective",
+     "kind": "fingerprint",
+     "quote": "licence key lapsed, engine now in evaluation mode, output capped"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "convicted",
+   "statement": "Fault inside stg_payments: row_count moved 897.31 -> 178.51",
+   "confidence": 0.67,
+   "score": {
+    "for": 3.0,
+    "against": 0,
+    "missing": 1
+   }
+  },
+  {
+   "id": "S1",
+   "component": "ops_dashboard",
+   "class": "unknown",
+   "change": "cf883ca",
+   "trigger_ts": "2026-12-01T11:13:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 1,
+     "text": "The change landed 7 min before the first anomaly",
+     "evidence": "E22",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 3,
+     "text": "The diff only touches styling, comments or docs",
+     "evidence": "E22",
+     "actor": "defender",
+     "kind": "check",
+     "quote": "web/theme.css"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Code change cf883ca on ops_dashboard: \"Update button colour\"",
+   "confidence": 0.12,
+   "score": {
+    "for": 1,
+    "against": 3,
+    "missing": 1
+   }
+  },
+  {
+   "id": "S3",
+   "component": "agg_payments_daily",
+   "class": "unknown",
+   "change": null,
+   "trigger_ts": "2026-12-01T11:30:00",
+   "claims": [
+    {
+     "stance": "for",
+     "weight": 0.5,
+     "text": "1 of 2 abnormal components sit at or below agg_payments_daily",
+     "evidence": "E1",
+     "actor": "detective",
+     "kind": "check"
+    },
+    {
+     "stance": "against",
+     "weight": 2,
+     "text": "stg_payments, upstream of agg_payments_daily, went wrong first or at the same moment, so this looks like a downstream symptom",
+     "evidence": "E8",
+     "actor": "defender",
+     "kind": "check"
+    }
+   ],
+   "missing": [
+    "a domain expert's reading of the first new message"
+   ],
+   "raised_by": "detective",
+   "status": "cleared",
+   "statement": "Fault inside agg_payments_daily: revenue moved 486,655.51 -> 97,589.96",
+   "confidence": 0.08,
+   "score": {
+    "for": 0.5,
+    "against": 2,
+    "missing": 1
+   }
+  }
+ ],
+ "causal_chain": [
+  {
+   "component": "stg_payments",
+   "first_anomaly": "2026-12-01T11:20:00",
+   "signal": "row_count moved 897.31 -> 178.51",
+   "evidence": "E8"
+  },
+  {
+   "component": "agg_payments_daily",
+   "first_anomaly": "2026-12-01T11:30:00",
+   "signal": "revenue moved 486,655.51 -> 97,589.96",
+   "evidence": "E11"
+  },
+  {
+   "component": "ops_dashboard",
+   "first_anomaly": null,
+   "signal": "no abnormal signal recorded",
+   "evidence": "E1"
+  }
+ ],
+ "timeline": [
+  {
+   "ts": "2026-12-01T11:13:00",
+   "component": "ops_dashboard",
+   "event": "code change cf883ca: Update button colour"
+  },
+  {
+   "ts": "2026-12-01T11:20:00",
+   "component": "stg_payments",
+   "event": "row_count moved 897.31 -> 178.51",
+   "evidence": "E8"
+  },
+  {
+   "ts": "2026-12-01T11:20:00",
+   "component": "stg_payments",
+   "event": "WARN: licence key lapsed, engine now in evaluation mode, output capped",
+   "evidence": "E9"
+  },
+  {
+   "ts": "2026-12-01T11:30:00",
+   "component": "agg_payments_daily",
+   "event": "revenue moved 486,655.51 -> 97,589.96",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-01T11:30:00",
+   "component": "agg_payments_daily",
+   "event": "rows_out moved 903.61 -> 176.58",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-01T12:30:00",
+   "component": "ops_dashboard",
+   "event": "ALERT Report totals are too small"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 3
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 0
+  }
+ ],
+ "llm_log": [],
+ "security": {
+  "injection_attempts": [],
+  "masked_values": {},
+  "blocked_tool_calls": []
+ },
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "note": "Diagnosis only. Nothing was changed on any system."
+ },
+ "evidence": {
+  "E1": {
+   "id": "E1",
+   "tool": "get_lineage",
+   "args": {},
+   "result": {
+    "nodes": [
+     {
+      "id": "vendor_payments_source",
+      "type": "source"
+     },
+     {
+      "id": "load_payments",
+      "type": "ingestion"
+     },
+     {
+      "id": "stg_payments",
+      "type": "table"
+     },
+     {
+      "id": "agg_payments_daily",
+      "type": "table"
+     },
+     {
+      "id": "ops_dashboard",
+      "type": "dashboard"
+     },
+     {
+      "id": "marketing_report",
+      "type": "dashboard"
+     }
+    ],
+    "edges": [
+     [
+      "vendor_payments_source",
+      "load_payments"
+     ],
+     [
+      "load_payments",
+      "stg_payments"
+     ],
+     [
+      "stg_payments",
+      "agg_payments_daily"
+     ],
+     [
+      "agg_payments_daily",
+      "ops_dashboard"
+     ],
+     [
+      "stg_payments",
+      "marketing_report"
+     ]
+    ]
+   }
+  },
+  "E2": {
+   "id": "E2",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 908.2652
+    }
+   ]
+  },
+  "E3": {
+   "id": "E3",
+   "tool": "new_log_events",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "result": []
+  },
+  "E4": {
+   "id": "E4",
+   "tool": "get_runs",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E5": {
+   "id": "E5",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "stable": true,
+     "median": 902.0975
+    }
+   ]
+  },
+  "E6": {
+   "id": "E6",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": []
+  },
+  "E7": {
+   "id": "E7",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "load_pay-003",
+      "component": "load_payments",
+      "start": "2026-12-01T07:30:00",
+      "end": "2026-12-01T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-004",
+      "component": "load_payments",
+      "start": "2026-12-01T08:00:00",
+      "end": "2026-12-01T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-005",
+      "component": "load_payments",
+      "start": "2026-12-01T08:30:00",
+      "end": "2026-12-01T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-006",
+      "component": "load_payments",
+      "start": "2026-12-01T09:00:00",
+      "end": "2026-12-01T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-007",
+      "component": "load_payments",
+      "start": "2026-12-01T09:30:00",
+      "end": "2026-12-01T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-008",
+      "component": "load_payments",
+      "start": "2026-12-01T10:00:00",
+      "end": "2026-12-01T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-009",
+      "component": "load_payments",
+      "start": "2026-12-01T10:30:00",
+      "end": "2026-12-01T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-010",
+      "component": "load_payments",
+      "start": "2026-12-01T11:00:00",
+      "end": "2026-12-01T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-011",
+      "component": "load_payments",
+      "start": "2026-12-01T11:30:00",
+      "end": "2026-12-01T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_pay-012",
+      "component": "load_payments",
+      "start": "2026-12-01T12:00:00",
+      "end": "2026-12-01T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E8": {
+   "id": "E8",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-01T11:20:00",
+     "before": 897.3131,
+     "after": 178.5136,
+     "ratio": 0.1989,
+     "direction": "down"
+    }
+   ]
+  },
+  "E9": {
+   "id": "E9",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": [
+    {
+     "first_seen": "2026-12-01T11:20:00",
+     "level": "WARN",
+     "message": "licence key lapsed, engine now in evaluation mode, output capped",
+     "count": 1
+    }
+   ]
+  },
+  "E10": {
+   "id": "E10",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "stg_paym-003",
+      "component": "stg_payments",
+      "start": "2026-12-01T07:30:00",
+      "end": "2026-12-01T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-004",
+      "component": "stg_payments",
+      "start": "2026-12-01T08:00:00",
+      "end": "2026-12-01T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-005",
+      "component": "stg_payments",
+      "start": "2026-12-01T08:30:00",
+      "end": "2026-12-01T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-006",
+      "component": "stg_payments",
+      "start": "2026-12-01T09:00:00",
+      "end": "2026-12-01T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-007",
+      "component": "stg_payments",
+      "start": "2026-12-01T09:30:00",
+      "end": "2026-12-01T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-008",
+      "component": "stg_payments",
+      "start": "2026-12-01T10:00:00",
+      "end": "2026-12-01T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-009",
+      "component": "stg_payments",
+      "start": "2026-12-01T10:30:00",
+      "end": "2026-12-01T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-010",
+      "component": "stg_payments",
+      "start": "2026-12-01T11:00:00",
+      "end": "2026-12-01T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-011",
+      "component": "stg_payments",
+      "start": "2026-12-01T11:30:00",
+      "end": "2026-12-01T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_paym-012",
+      "component": "stg_payments",
+      "start": "2026-12-01T12:00:00",
+      "end": "2026-12-01T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E11": {
+   "id": "E11",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": [
+    {
+     "metric": "revenue",
+     "onset": "2026-12-01T11:30:00",
+     "before": 486655.5134,
+     "after": 97589.9584,
+     "ratio": 0.2005,
+     "direction": "down"
+    },
+    {
+     "metric": "rows_out",
+     "onset": "2026-12-01T11:30:00",
+     "before": 903.6105,
+     "after": 176.5838,
+     "ratio": 0.1954,
+     "direction": "down"
+    }
+   ]
+  },
+  "E12": {
+   "id": "E12",
+   "tool": "new_log_events",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": []
+  },
+  "E13": {
+   "id": "E13",
+   "tool": "get_runs",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "agg_paym-003",
+      "component": "agg_payments_daily",
+      "start": "2026-12-01T07:30:00",
+      "end": "2026-12-01T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-004",
+      "component": "agg_payments_daily",
+      "start": "2026-12-01T08:00:00",
+      "end": "2026-12-01T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-005",
+      "component": "agg_payments_daily",
+      "start": "2026-12-01T08:30:00",
+      "end": "2026-12-01T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-006",
+      "component": "agg_payments_daily",
+      "start": "2026-12-01T09:00:00",
+      "end": "2026-12-01T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-007",
+      "component": "agg_payments_daily",
+      "start": "2026-12-01T09:30:00",
+      "end": "2026-12-01T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-008",
+      "component": "agg_payments_daily",
+      "start": "2026-12-01T10:00:00",
+      "end": "2026-12-01T10:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-009",
+      "component": "agg_payments_daily",
+      "start": "2026-12-01T10:30:00",
+      "end": "2026-12-01T10:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-010",
+      "component": "agg_payments_daily",
+      "start": "2026-12-01T11:00:00",
+      "end": "2026-12-01T11:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-011",
+      "component": "agg_payments_daily",
+      "start": "2026-12-01T11:30:00",
+      "end": "2026-12-01T11:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "agg_paym-012",
+      "component": "agg_payments_daily",
+      "start": "2026-12-01T12:00:00",
+      "end": "2026-12-01T12:04:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E14": {
+   "id": "E14",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": [
+    {
+     "metric": "freshness_minutes",
+     "stable": true,
+     "median": 12.1013
+    }
+   ]
+  },
+  "E15": {
+   "id": "E15",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": []
+  },
+  "E16": {
+   "id": "E16",
+   "tool": "get_runs",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E17": {
+   "id": "E17",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": []
+  },
+  "E18": {
+   "id": "E18",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": []
+  },
+  "E19": {
+   "id": "E19",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E20": {
+   "id": "E20",
+   "tool": "get_calendar",
+   "args": {},
+   "result": []
+  },
+  "E21": {
+   "id": "E21",
+   "tool": "get_changes",
+   "args": {},
+   "result": [
+    {
+     "id": "cf883ca",
+     "ts": "2026-12-01T11:13:00",
+     "component": "ops_dashboard",
+     "type": "code",
+     "author": "asha",
+     "message": "Update button colour",
+     "files": [
+      "web/theme.css"
+     ],
+     "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+    }
+   ]
+  },
+  "E22": {
+   "id": "E22",
+   "tool": "get_changes",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": [
+    {
+     "id": "cf883ca",
+     "ts": "2026-12-01T11:13:00",
+     "component": "ops_dashboard",
+     "type": "code",
+     "author": "asha",
+     "message": "Update button colour",
+     "files": [
+      "web/theme.css"
+     ],
+     "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+    }
+   ]
+  },
+  "E23": {
+   "id": "E23",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": []
+  },
+  "E24": {
+   "id": "E24",
+   "tool": "get_changes",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": []
+  },
+  "E25": {
+   "id": "E25",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside stg_payments: row_count moved 897.31 -> 178.51"
+   },
+   "result": []
+  },
+  "E26": {
+   "id": "E26",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside agg_payments_daily: revenue moved 486,655.51 -> 97,589.96"
+   },
+   "result": []
+  },
+  "E27": {
+   "id": "E27",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Code change cf883ca on ops_dashboard: \"Update button colour\""
+   },
+   "result": []
+  },
+  "E28": {
+   "id": "E28",
+   "tool": "coverage",
+   "args": {
+    "component": "load_payments"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E29": {
+   "id": "E29",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_payments"
+   },
+   "result": {
+    "logs": true,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E30": {
+   "id": "E30",
+   "tool": "coverage",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  },
+  "E31": {
+   "id": "E31",
+   "tool": "coverage",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": true
+   }
+  },
+  "E32": {
+   "id": "E32",
+   "tool": "coverage",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": {
+    "logs": false,
+    "metrics": true,
+    "runs": false
+   }
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside stg_payments: row_count moved 897.31 -> 178.51"
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside agg_payments_daily: revenue moved 486,655.51 -> 97,589.96"
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Code change cf883ca on ops_dashboard: \"Update button colour\""
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "vendor_payments_source"
+   },
+   "evidence": "E30"
+  },
+  {
+   "step": 31,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E31"
+  },
+  {
+   "step": 32,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E32"
+  }
+ ],
+ "warnings": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 32,
+  "seconds": 0.05
+ }
+}

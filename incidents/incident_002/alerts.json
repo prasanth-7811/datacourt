@@ -1,0 +1,10 @@
+[
+ {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-07T16:20:00",
+  "title": "Load job failed",
+  "component": "load_claims",
+  "business_critical": true,
+  "sla_minutes": 30
+ }
+]

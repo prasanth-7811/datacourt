@@ -1,0 +1,13 @@
+id: pipeline_failure
+name: Data pipeline failure
+signals:
+  runs:
+    - {kind: stuck, weight: 3, meaning: "a run started and never finished"}
+    - {kind: failed, weight: 1, meaning: "runs of this component fail"}
+  logs:
+    - {pattern: "lock|deadlock|waiting (for|on)|no progress|heartbeat|stalled|upstream .*not (ready|complete)", weight: 2, meaning: "the job is blocked rather than broken"}
+steps:
+  - Find the first run that is failed, stuck or missing, not the last one that alerted.
+  - Check what the run was waiting for.
+  - Check that later jobs are only waiting on this one.
+missing_hint: scheduler state and lock table at the time of the stall

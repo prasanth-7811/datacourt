@@ -1,0 +1,10 @@
+[
+ {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-15T13:00:00",
+  "title": "Records are missing",
+  "component": "fct_orders_daily",
+  "business_critical": true,
+  "sla_minutes": 30
+ }
+]

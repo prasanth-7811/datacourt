@@ -1,0 +1,14 @@
+[
+ {
+  "id": "ce01f8f",
+  "ts": "2026-12-20T09:03:00",
+  "component": "finance_dashboard",
+  "type": "code",
+  "author": "vikram",
+  "message": "Update button colour",
+  "files": [
+   "web/theme.css"
+  ],
+  "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+ }
+]

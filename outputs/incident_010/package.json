@@ -1,0 +1,805 @@
+{
+ "schema": "datacourt/level1",
+ "version": "0.1.0",
+ "incident": "incident_010",
+ "alert": {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-12T10:00:00",
+  "title": "Order volume dropped",
+  "component": "mart_bookings_daily",
+  "business_critical": true,
+  "sla_minutes": 30
+ },
+ "triage": {
+  "real_incident": false,
+  "reason": "Every shift fits the planned event 'Public holiday' and nothing failed (E20).",
+  "severity": "none",
+  "severity_basis": {
+   "business_critical": true,
+   "sla_breached": true,
+   "minutes_from_onset_to_alert": 80,
+   "downstream_components": 5
+  },
+  "grouped_alerts": [
+   "A-1"
+  ],
+  "separate_alerts": [],
+  "first_affected_component": "partner_bookings_source",
+  "blast_radius": [
+   "load_bookings",
+   "marketing_report",
+   "mart_bookings_daily",
+   "ops_dashboard",
+   "stg_bookings"
+  ],
+  "lineage_evidence": "E1"
+ },
+ "diagnosis": null,
+ "suspects": [],
+ "causal_chain": [],
+ "timeline": [
+  {
+   "ts": "2026-12-12T08:40:00",
+   "component": "partner_bookings_source",
+   "event": "row_count moved 893.78 -> 495.55",
+   "evidence": "E2"
+  },
+  {
+   "ts": "2026-12-12T08:40:00",
+   "component": "load_bookings",
+   "event": "row_count moved 902.5 -> 491.93",
+   "evidence": "E5"
+  },
+  {
+   "ts": "2026-12-12T08:40:00",
+   "component": "stg_bookings",
+   "event": "row_count moved 905.56 -> 489.3",
+   "evidence": "E8"
+  },
+  {
+   "ts": "2026-12-12T08:40:00",
+   "component": "mart_bookings_daily",
+   "event": "revenue moved 479,536.73 -> 262,865.12",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-12T08:40:00",
+   "component": "mart_bookings_daily",
+   "event": "rows_out moved 899.52 -> 481.68",
+   "evidence": "E11"
+  },
+  {
+   "ts": "2026-12-12T10:00:00",
+   "component": "mart_bookings_daily",
+   "event": "ALERT Order volume dropped"
+  }
+ ],
+ "loops": [],
+ "llm_log": [],
+ "security": {
+  "injection_attempts": [],
+  "masked_values": {},
+  "blocked_tool_calls": []
+ },
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "note": "Diagnosis only. Nothing was changed on any system."
+ },
+ "evidence": {
+  "E1": {
+   "id": "E1",
+   "tool": "get_lineage",
+   "args": {},
+   "result": {
+    "nodes": [
+     {
+      "id": "partner_bookings_source",
+      "type": "source"
+     },
+     {
+      "id": "load_bookings",
+      "type": "ingestion"
+     },
+     {
+      "id": "stg_bookings",
+      "type": "table"
+     },
+     {
+      "id": "mart_bookings_daily",
+      "type": "table"
+     },
+     {
+      "id": "ops_dashboard",
+      "type": "dashboard"
+     },
+     {
+      "id": "marketing_report",
+      "type": "dashboard"
+     }
+    ],
+    "edges": [
+     [
+      "partner_bookings_source",
+      "load_bookings"
+     ],
+     [
+      "load_bookings",
+      "stg_bookings"
+     ],
+     [
+      "stg_bookings",
+      "mart_bookings_daily"
+     ],
+     [
+      "mart_bookings_daily",
+      "ops_dashboard"
+     ],
+     [
+      "stg_bookings",
+      "marketing_report"
+     ]
+    ]
+   }
+  },
+  "E2": {
+   "id": "E2",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_bookings_source"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-12T08:40:00",
+     "before": 893.7811,
+     "after": 495.554,
+     "ratio": 0.5544,
+     "direction": "down"
+    }
+   ]
+  },
+  "E3": {
+   "id": "E3",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_bookings_source"
+   },
+   "result": []
+  },
+  "E4": {
+   "id": "E4",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_bookings_source"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E5": {
+   "id": "E5",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_bookings"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-12T08:40:00",
+     "before": 902.5043,
+     "after": 491.9323,
+     "ratio": 0.5451,
+     "direction": "down"
+    }
+   ]
+  },
+  "E6": {
+   "id": "E6",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_bookings"
+   },
+   "result": []
+  },
+  "E7": {
+   "id": "E7",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_bookings"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "load_boo-004",
+      "component": "load_bookings",
+      "start": "2026-12-12T05:00:00",
+      "end": "2026-12-12T05:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_boo-005",
+      "component": "load_bookings",
+      "start": "2026-12-12T05:30:00",
+      "end": "2026-12-12T05:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_boo-006",
+      "component": "load_bookings",
+      "start": "2026-12-12T06:00:00",
+      "end": "2026-12-12T06:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_boo-007",
+      "component": "load_bookings",
+      "start": "2026-12-12T06:30:00",
+      "end": "2026-12-12T06:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_boo-008",
+      "component": "load_bookings",
+      "start": "2026-12-12T07:00:00",
+      "end": "2026-12-12T07:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_boo-009",
+      "component": "load_bookings",
+      "start": "2026-12-12T07:30:00",
+      "end": "2026-12-12T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_boo-010",
+      "component": "load_bookings",
+      "start": "2026-12-12T08:00:00",
+      "end": "2026-12-12T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_boo-011",
+      "component": "load_bookings",
+      "start": "2026-12-12T08:30:00",
+      "end": "2026-12-12T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_boo-012",
+      "component": "load_bookings",
+      "start": "2026-12-12T09:00:00",
+      "end": "2026-12-12T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "load_boo-013",
+      "component": "load_bookings",
+      "start": "2026-12-12T09:30:00",
+      "end": "2026-12-12T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E8": {
+   "id": "E8",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_bookings"
+   },
+   "result": [
+    {
+     "metric": "row_count",
+     "onset": "2026-12-12T08:40:00",
+     "before": 905.5631,
+     "after": 489.3011,
+     "ratio": 0.5403,
+     "direction": "down"
+    }
+   ]
+  },
+  "E9": {
+   "id": "E9",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_bookings"
+   },
+   "result": []
+  },
+  "E10": {
+   "id": "E10",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_bookings"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "stg_book-004",
+      "component": "stg_bookings",
+      "start": "2026-12-12T05:00:00",
+      "end": "2026-12-12T05:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_book-005",
+      "component": "stg_bookings",
+      "start": "2026-12-12T05:30:00",
+      "end": "2026-12-12T05:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_book-006",
+      "component": "stg_bookings",
+      "start": "2026-12-12T06:00:00",
+      "end": "2026-12-12T06:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_book-007",
+      "component": "stg_bookings",
+      "start": "2026-12-12T06:30:00",
+      "end": "2026-12-12T06:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_book-008",
+      "component": "stg_bookings",
+      "start": "2026-12-12T07:00:00",
+      "end": "2026-12-12T07:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_book-009",
+      "component": "stg_bookings",
+      "start": "2026-12-12T07:30:00",
+      "end": "2026-12-12T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_book-010",
+      "component": "stg_bookings",
+      "start": "2026-12-12T08:00:00",
+      "end": "2026-12-12T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_book-011",
+      "component": "stg_bookings",
+      "start": "2026-12-12T08:30:00",
+      "end": "2026-12-12T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_book-012",
+      "component": "stg_bookings",
+      "start": "2026-12-12T09:00:00",
+      "end": "2026-12-12T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "stg_book-013",
+      "component": "stg_bookings",
+      "start": "2026-12-12T09:30:00",
+      "end": "2026-12-12T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E11": {
+   "id": "E11",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "mart_bookings_daily"
+   },
+   "result": [
+    {
+     "metric": "revenue",
+     "onset": "2026-12-12T08:40:00",
+     "before": 479536.7335,
+     "after": 262865.1224,
+     "ratio": 0.5482,
+     "direction": "down"
+    },
+    {
+     "metric": "rows_out",
+     "onset": "2026-12-12T08:40:00",
+     "before": 899.5221,
+     "after": 481.6773,
+     "ratio": 0.5355,
+     "direction": "down"
+    }
+   ]
+  },
+  "E12": {
+   "id": "E12",
+   "tool": "new_log_events",
+   "args": {
+    "component": "mart_bookings_daily"
+   },
+   "result": []
+  },
+  "E13": {
+   "id": "E13",
+   "tool": "get_runs",
+   "args": {
+    "component": "mart_bookings_daily"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": [
+     {
+      "run_id": "mart_boo-004",
+      "component": "mart_bookings_daily",
+      "start": "2026-12-12T05:00:00",
+      "end": "2026-12-12T05:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_boo-005",
+      "component": "mart_bookings_daily",
+      "start": "2026-12-12T05:30:00",
+      "end": "2026-12-12T05:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_boo-006",
+      "component": "mart_bookings_daily",
+      "start": "2026-12-12T06:00:00",
+      "end": "2026-12-12T06:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_boo-007",
+      "component": "mart_bookings_daily",
+      "start": "2026-12-12T06:30:00",
+      "end": "2026-12-12T06:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_boo-008",
+      "component": "mart_bookings_daily",
+      "start": "2026-12-12T07:00:00",
+      "end": "2026-12-12T07:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_boo-009",
+      "component": "mart_bookings_daily",
+      "start": "2026-12-12T07:30:00",
+      "end": "2026-12-12T07:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_boo-010",
+      "component": "mart_bookings_daily",
+      "start": "2026-12-12T08:00:00",
+      "end": "2026-12-12T08:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_boo-011",
+      "component": "mart_bookings_daily",
+      "start": "2026-12-12T08:30:00",
+      "end": "2026-12-12T08:34:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_boo-012",
+      "component": "mart_bookings_daily",
+      "start": "2026-12-12T09:00:00",
+      "end": "2026-12-12T09:04:00",
+      "status": "success",
+      "duration_s": 240
+     },
+     {
+      "run_id": "mart_boo-013",
+      "component": "mart_bookings_daily",
+      "start": "2026-12-12T09:30:00",
+      "end": "2026-12-12T09:34:00",
+      "status": "success",
+      "duration_s": 240
+     }
+    ]
+   }
+  },
+  "E14": {
+   "id": "E14",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": [
+    {
+     "metric": "freshness_minutes",
+     "stable": true,
+     "median": 12.0215
+    }
+   ]
+  },
+  "E15": {
+   "id": "E15",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": []
+  },
+  "E16": {
+   "id": "E16",
+   "tool": "get_runs",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E17": {
+   "id": "E17",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": []
+  },
+  "E18": {
+   "id": "E18",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": []
+  },
+  "E19": {
+   "id": "E19",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "result": {
+    "anomalies": [],
+    "runs": []
+   }
+  },
+  "E20": {
+   "id": "E20",
+   "tool": "get_calendar",
+   "args": {},
+   "result": [
+    {
+     "name": "Public holiday",
+     "start": "2026-12-12T08:30:00",
+     "end": "2026-12-12T11:00:00",
+     "expected_ratio": [
+      0.35,
+      0.75
+     ]
+    }
+   ]
+  }
+ },
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_bookings_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_bookings_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_bookings_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_bookings"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_bookings"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_bookings"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_bookings"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_bookings"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_bookings"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "mart_bookings_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "mart_bookings_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "mart_bookings_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E20"
+  }
+ ],
+ "warnings": [],
+ "usage": {
+  "mode": "offline",
+  "provider": null,
+  "model": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tool_calls": 20,
+  "seconds": 0.03
+ }
+}

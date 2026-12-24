@@ -1,0 +1,8 @@
+{
+ "scenario": "renamed_column",
+ "component": "core_claims_source",
+ "classes": [
+  "schema_change"
+ ],
+ "change": "c7ee6f2"
+}

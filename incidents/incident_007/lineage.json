@@ -1,0 +1,50 @@
+{
+ "nodes": [
+  {
+   "id": "vendor_orders_source",
+   "type": "source"
+  },
+  {
+   "id": "pull_orders",
+   "type": "ingestion"
+  },
+  {
+   "id": "stg_orders",
+   "type": "table"
+  },
+  {
+   "id": "fct_orders_daily",
+   "type": "table"
+  },
+  {
+   "id": "exec_dashboard",
+   "type": "dashboard"
+  },
+  {
+   "id": "hr_report",
+   "type": "dashboard"
+  }
+ ],
+ "edges": [
+  [
+   "vendor_orders_source",
+   "pull_orders"
+  ],
+  [
+   "pull_orders",
+   "stg_orders"
+  ],
+  [
+   "stg_orders",
+   "fct_orders_daily"
+  ],
+  [
+   "fct_orders_daily",
+   "exec_dashboard"
+  ],
+  [
+   "stg_orders",
+   "hr_report"
+  ]
+ ]
+}

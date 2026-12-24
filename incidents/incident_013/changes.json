@@ -1,0 +1,14 @@
+[
+ {
+  "id": "cf883ca",
+  "ts": "2026-12-01T11:13:00",
+  "component": "ops_dashboard",
+  "type": "code",
+  "author": "asha",
+  "message": "Update button colour",
+  "files": [
+   "web/theme.css"
+  ],
+  "diff": "-  color: #1a73e8;\n+  color: #0b8043;"
+ }
+]

@@ -1,0 +1,290 @@
+[
+ {
+  "run_id": "pull_ord-000",
+  "component": "pull_orders",
+  "start": "2026-12-15T07:00:00",
+  "end": "2026-12-15T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "pull_ord-001",
+  "component": "pull_orders",
+  "start": "2026-12-15T07:30:00",
+  "end": "2026-12-15T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "pull_ord-002",
+  "component": "pull_orders",
+  "start": "2026-12-15T08:00:00",
+  "end": "2026-12-15T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "pull_ord-003",
+  "component": "pull_orders",
+  "start": "2026-12-15T08:30:00",
+  "end": "2026-12-15T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "pull_ord-004",
+  "component": "pull_orders",
+  "start": "2026-12-15T09:00:00",
+  "end": "2026-12-15T09:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "pull_ord-005",
+  "component": "pull_orders",
+  "start": "2026-12-15T09:30:00",
+  "end": "2026-12-15T09:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "pull_ord-006",
+  "component": "pull_orders",
+  "start": "2026-12-15T10:00:00",
+  "end": "2026-12-15T10:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "pull_ord-007",
+  "component": "pull_orders",
+  "start": "2026-12-15T10:30:00",
+  "end": "2026-12-15T10:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "pull_ord-008",
+  "component": "pull_orders",
+  "start": "2026-12-15T11:00:00",
+  "end": "2026-12-15T11:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "pull_ord-009",
+  "component": "pull_orders",
+  "start": "2026-12-15T11:30:00",
+  "end": "2026-12-15T11:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "pull_ord-010",
+  "component": "pull_orders",
+  "start": "2026-12-15T12:00:00",
+  "end": "2026-12-15T12:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "pull_ord-011",
+  "component": "pull_orders",
+  "start": "2026-12-15T12:30:00",
+  "end": "2026-12-15T12:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-000",
+  "component": "stg_orders",
+  "start": "2026-12-15T07:00:00",
+  "end": "2026-12-15T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-001",
+  "component": "stg_orders",
+  "start": "2026-12-15T07:30:00",
+  "end": "2026-12-15T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-002",
+  "component": "stg_orders",
+  "start": "2026-12-15T08:00:00",
+  "end": "2026-12-15T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-003",
+  "component": "stg_orders",
+  "start": "2026-12-15T08:30:00",
+  "end": "2026-12-15T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-004",
+  "component": "stg_orders",
+  "start": "2026-12-15T09:00:00",
+  "end": "2026-12-15T09:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-005",
+  "component": "stg_orders",
+  "start": "2026-12-15T09:30:00",
+  "end": "2026-12-15T09:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-006",
+  "component": "stg_orders",
+  "start": "2026-12-15T10:00:00",
+  "end": "2026-12-15T10:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-007",
+  "component": "stg_orders",
+  "start": "2026-12-15T10:30:00",
+  "end": "2026-12-15T10:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-008",
+  "component": "stg_orders",
+  "start": "2026-12-15T11:00:00",
+  "end": "2026-12-15T11:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-009",
+  "component": "stg_orders",
+  "start": "2026-12-15T11:30:00",
+  "end": "2026-12-15T11:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-010",
+  "component": "stg_orders",
+  "start": "2026-12-15T12:00:00",
+  "end": "2026-12-15T12:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_orde-011",
+  "component": "stg_orders",
+  "start": "2026-12-15T12:30:00",
+  "end": "2026-12-15T12:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-000",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T07:00:00",
+  "end": "2026-12-15T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-001",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T07:30:00",
+  "end": "2026-12-15T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-002",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T08:00:00",
+  "end": "2026-12-15T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-003",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T08:30:00",
+  "end": "2026-12-15T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-004",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T09:00:00",
+  "end": "2026-12-15T09:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-005",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T09:30:00",
+  "end": "2026-12-15T09:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-006",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T10:00:00",
+  "end": "2026-12-15T10:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-007",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T10:30:00",
+  "end": "2026-12-15T10:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-008",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T11:00:00",
+  "end": "2026-12-15T11:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-009",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T11:30:00",
+  "end": "2026-12-15T11:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-010",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T12:00:00",
+  "end": "2026-12-15T12:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "fct_orde-011",
+  "component": "fct_orders_daily",
+  "start": "2026-12-15T12:30:00",
+  "end": "2026-12-15T12:34:00",
+  "status": "success",
+  "duration_s": 240
+ }
+]

@@ -1,0 +1,338 @@
+[
+ {
+  "run_id": "load_tri-000",
+  "component": "load_trips",
+  "start": "2026-12-18T03:00:00",
+  "end": "2026-12-18T03:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-001",
+  "component": "load_trips",
+  "start": "2026-12-18T03:30:00",
+  "end": "2026-12-18T03:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-002",
+  "component": "load_trips",
+  "start": "2026-12-18T04:00:00",
+  "end": "2026-12-18T04:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-003",
+  "component": "load_trips",
+  "start": "2026-12-18T04:30:00",
+  "end": "2026-12-18T04:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-004",
+  "component": "load_trips",
+  "start": "2026-12-18T05:00:00",
+  "end": "2026-12-18T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-005",
+  "component": "load_trips",
+  "start": "2026-12-18T05:30:00",
+  "end": "2026-12-18T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-006",
+  "component": "load_trips",
+  "start": "2026-12-18T06:00:00",
+  "end": "2026-12-18T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-007",
+  "component": "load_trips",
+  "start": "2026-12-18T06:30:00",
+  "end": "2026-12-18T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-008",
+  "component": "load_trips",
+  "start": "2026-12-18T07:00:00",
+  "end": "2026-12-18T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-009",
+  "component": "load_trips",
+  "start": "2026-12-18T07:30:00",
+  "end": "2026-12-18T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-010",
+  "component": "load_trips",
+  "start": "2026-12-18T08:00:00",
+  "end": "2026-12-18T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-011",
+  "component": "load_trips",
+  "start": "2026-12-18T08:30:00",
+  "end": "2026-12-18T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-012",
+  "component": "load_trips",
+  "start": "2026-12-18T09:00:00",
+  "end": "2026-12-18T09:04:00",
+  "status": "failed",
+  "duration_s": 240
+ },
+ {
+  "run_id": "load_tri-013",
+  "component": "load_trips",
+  "start": "2026-12-18T09:30:00",
+  "end": "2026-12-18T09:34:00",
+  "status": "failed",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-000",
+  "component": "stg_trips",
+  "start": "2026-12-18T03:00:00",
+  "end": "2026-12-18T03:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-001",
+  "component": "stg_trips",
+  "start": "2026-12-18T03:30:00",
+  "end": "2026-12-18T03:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-002",
+  "component": "stg_trips",
+  "start": "2026-12-18T04:00:00",
+  "end": "2026-12-18T04:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-003",
+  "component": "stg_trips",
+  "start": "2026-12-18T04:30:00",
+  "end": "2026-12-18T04:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-004",
+  "component": "stg_trips",
+  "start": "2026-12-18T05:00:00",
+  "end": "2026-12-18T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-005",
+  "component": "stg_trips",
+  "start": "2026-12-18T05:30:00",
+  "end": "2026-12-18T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-006",
+  "component": "stg_trips",
+  "start": "2026-12-18T06:00:00",
+  "end": "2026-12-18T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-007",
+  "component": "stg_trips",
+  "start": "2026-12-18T06:30:00",
+  "end": "2026-12-18T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-008",
+  "component": "stg_trips",
+  "start": "2026-12-18T07:00:00",
+  "end": "2026-12-18T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-009",
+  "component": "stg_trips",
+  "start": "2026-12-18T07:30:00",
+  "end": "2026-12-18T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-010",
+  "component": "stg_trips",
+  "start": "2026-12-18T08:00:00",
+  "end": "2026-12-18T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-011",
+  "component": "stg_trips",
+  "start": "2026-12-18T08:30:00",
+  "end": "2026-12-18T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-012",
+  "component": "stg_trips",
+  "start": "2026-12-18T09:00:00",
+  "end": "2026-12-18T09:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "stg_trip-013",
+  "component": "stg_trips",
+  "start": "2026-12-18T09:30:00",
+  "end": "2026-12-18T09:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-000",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T03:00:00",
+  "end": "2026-12-18T03:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-001",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T03:30:00",
+  "end": "2026-12-18T03:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-002",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T04:00:00",
+  "end": "2026-12-18T04:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-003",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T04:30:00",
+  "end": "2026-12-18T04:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-004",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T05:00:00",
+  "end": "2026-12-18T05:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-005",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T05:30:00",
+  "end": "2026-12-18T05:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-006",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T06:00:00",
+  "end": "2026-12-18T06:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-007",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T06:30:00",
+  "end": "2026-12-18T06:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-008",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T07:00:00",
+  "end": "2026-12-18T07:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-009",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T07:30:00",
+  "end": "2026-12-18T07:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-010",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T08:00:00",
+  "end": "2026-12-18T08:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-011",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T08:30:00",
+  "end": "2026-12-18T08:34:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-012",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T09:00:00",
+  "end": "2026-12-18T09:04:00",
+  "status": "success",
+  "duration_s": 240
+ },
+ {
+  "run_id": "mart_tri-013",
+  "component": "mart_trips_daily",
+  "start": "2026-12-18T09:30:00",
+  "end": "2026-12-18T09:34:00",
+  "status": "success",
+  "duration_s": 240
+ }
+]

@@ -1,0 +1,10 @@
+[
+ {
+  "alert_id": "A-1",
+  "fired_at": "2026-12-04T07:50:00",
+  "title": "Daily total looks low",
+  "component": "agg_payments_daily",
+  "business_critical": true,
+  "sla_minutes": 30
+ }
+]
