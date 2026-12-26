@@ -11,3 +11,26 @@ steps:
   - Look for the policy change that removed it.
   - Separate a steady background of timeouts from a new refusal.
 missing_hint: IAM audit log for the refused identity
+fixes:
+  - id: narrow_grant
+    title: "Grant only the access that {where} was refused"
+    when: any
+    cause: root
+    undo: full
+    scope: narrow
+    minutes: 25
+    reprocess: true
+    why: "It restores the one permission the job needs, on the one resource it reads, instead of the old wider access."
+    steps:
+      - "Read the refused identity and permission from the error in this package."
+      - "Grant that permission on the single resource, not on the whole project."
+      - "Run {where} once and check the audit log shows only the expected access."
+    draft: |
+      # access request, for the security owner to review
+      identity:    <the identity named in the error>
+      permission:  <the permission named in the error>
+      resource:    <the one resource {where} reads>
+      expires:     <review date>
+    risks:
+      - {risk: "A narrower grant may miss a second permission the job also needs.", likelihood: medium, impact: medium, mitigation: "Test with one run before resuming the schedule."}
+    rollback: ["Remove the new grant."]

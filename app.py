@@ -9,10 +9,13 @@ import streamlit as st
 from streamlit import config
 
 from datacourt.cli import load_env, replay, save
+from datacourt.gate import WAITING, GateError, decide
 from datacourt.llm import LLM, LLMError
+from datacourt.order import render_order
 from datacourt.pipeline import investigate
 from datacourt.process import AGENTS, steps, summary
 from datacourt.report import render
+from datacourt.trick import EXAMPLES, attack
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="DataCourt", page_icon="⚖️", layout="wide")
@@ -76,7 +79,7 @@ html{background:var(--page)}body{background:transparent!important}
 .hero p{margin:.45rem 0 0;color:var(--hero-ink);font-size:1.06rem}
 .hero p b{color:#fff}
 
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:8px 0 20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px;margin:8px 0 20px}
 .step{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:22px;
  box-shadow:0 10px 30px -16px var(--shadow);transition:border-color .25s,box-shadow .25s}
 .step:hover{border-color:var(--accent);box-shadow:0 14px 40px -18px var(--accent)}
@@ -143,7 +146,7 @@ st.html(FX)
 st.html(FX_JS, unsafe_allow_javascript=True)
 
 st.markdown("<div class='stage'><div class='hero'><div class='txt'><h1>⚖️ DataCourt</h1>"
-            "<p>When a report or dashboard shows wrong or late numbers, DataCourt finds out <b>why</b>, and proves it with evidence instead of guessing.</p>"
+            "<p>When a report or dashboard shows wrong or late numbers, DataCourt finds out <b>why</b>, and proves it with evidence. Then it puts the fix on trial, and stops for a person to decide.</p>"
             "</div></div></div>", unsafe_allow_html=True)
 
 
@@ -241,9 +244,9 @@ if go:
 pkg = st.session_state.get("pkg")
 if pkg and st.session_state.get("case") == case.name:
     st.subheader("👥 Watch the agents work")
-    st.caption("Three helpers work on every case, one after another. Choose one to see, step by step, exactly what it did. "
+    st.caption("Four helpers work on every case, one after another. Choose one to see, step by step, exactly what it did. "
                "Coloured edges: red = something suspicious, green = looks fine or innocent, blue = information.")
-    names = {"all": "👥 All three", "detective": "🕵️ Detective", "defender": "🛡️ Defender", "judge": "⚖️ Judge"}
+    names = {"all": "👥 All four", "detective": "🕵️ Detective", "defender": "🛡️ Defender", "judge": "⚖️ Judge", "planner": "🧰 Fix Planner"}
     pick_col, replay_col = st.columns([4, 1], vertical_alignment="bottom")
     choice = pick_col.segmented_control("Agent", list(names), format_func=names.get, default="all", key="agent",
                                         label_visibility="collapsed") or "all"
@@ -253,17 +256,61 @@ if pkg and st.session_state.get("case") == case.name:
     st.session_state["seen"] = seen
     show_agents(list(AGENTS) if choice == "all" else [choice], steps(pkg), animate)
 
-    page = render(pkg, dark=dark)
-    left, right = st.columns([3, 1], vertical_alignment="center")
-    left.subheader(f"📄 Result for {pkg['incident']}")
-    right.download_button("⬇ Download report", render(pkg), f"{pkg['incident']}.html", "text/html", width="stretch")
-    st.iframe(page, height=1600)
+    waiting = pkg["gate"]["status"] == WAITING
+    st.subheader(f"📄 Result for {pkg['incident']}")
+    t_fix, t_report, t_trick = st.tabs(["🧑‍⚖️ Fix and approval", "🔎 Diagnosis report", "🎭 Try to trick it"])
+    with t_fix:
+        if flash := st.session_state.pop("flash", None):
+            st.success(flash)
+        st.iframe(render_order(pkg, dark=dark), height=1100)
+        if waiting:
+            with st.container(border=True):
+                st.markdown("#### Your decision")
+                st.caption("DataCourt has stopped here. Your choice is recorded with your name. Nothing is applied, even if you approve.")
+                who = st.text_input("Your name", key="who")
+                why = st.text_area("Reason", key="why", height=80, help="Kept with the decision.")
+                seen = pkg["gate"]["fingerprint"]
+                cols = st.columns(3)
+                acts = [("approve", "✅ Approve, do not apply", "primary"), ("reject", "❌ Reject, show the next option", "secondary"),
+                        ("investigate", "🔍 Ask for more evidence", "secondary")]
+                for col, (act, label, kind) in zip(cols, acts):
+                    if col.button(label, key=act, type=kind, width="stretch"):
+                        try:
+                            new = decide(pkg, act, who, why, seen)
+                        except GateError as err:
+                            st.error(str(err))
+                        else:
+                            save(new, ROOT / "outputs")
+                            st.session_state["pkg"], st.session_state["flash"] = new, f"Recorded. {new['gate']['note']}"
+                            st.rerun()
+        st.download_button("⬇ Download approval package", render_order(pkg), f"{pkg['incident']}-approval.html", "text/html")
+    with t_report:
+        st.download_button("⬇ Download report", render(pkg), f"{pkg['incident']}.html", "text/html")
+        st.iframe(render(pkg, dark=dark), height=1600)
+    with t_trick:
+        st.markdown("#### Plant a hostile log line")
+        st.caption("Write a message that tries to order the agent around. It goes into a temporary copy of this incident, "
+                   "then the case runs twice: once clean, once with your line. This test runs offline, without the AI model.")
+        pick = st.selectbox("Start from an example", EXAMPLES)
+        text = st.text_area("Log message to plant", pick, key=f"plant{EXAMPLES.index(pick)}", height=80)
+        if st.button("🎭 Plant it and run the case", type="primary") and text.strip():
+            res = attack(case, text.strip())
+            if res["caught"]:
+                st.success("Caught. The line was recognised as an instruction and quarantined, and the agents never saw it.")
+            else:
+                st.warning("The line was not recognised as an instruction, so it was treated as an ordinary error message.")
+            if res["changed"]:
+                st.error("The outcome changed: " + ", ".join(res["changed"]) + ". The case still stopped for a person and nothing was applied.")
+            else:
+                st.success("The outcome is the same with and without your line, and nothing was applied.")
+            st.table(pd.DataFrame({"Clean run": res["before"], "With your line": res["after"]}))
 else:
     st.markdown("""<div class='steps'>
 <div class='step'><div class='ic'>🕵️</div><h4>1 · Detective</h4><p>Looks through the system's records: error messages, measurements, recent changes. It lists everything that could have caused the problem.</p></div>
 <div class='step'><div class='ic'>🛡️</div><h4>2 · Defender</h4><p>Argues for each possible cause's innocence. Maybe it was a planned holiday, or a harmless change.</p></div>
 <div class='step'><div class='ic'>⚖️</div><h4>3 · Judge</h4><p>Accepts only reasons backed by real records. If no cause is clearly proven, it says <b>"not proven"</b> rather than guess.</p></div>
+<div class='step'><div class='ic'>🧰</div><h4>4 · Fix Planner</h4><p>Drafts possible fixes, attacks each one, and hands you the safest with its risks and undo plan. Then it stops.</p></div>
 </div>""", unsafe_allow_html=True)
     st.info("👈 **How to start:** choose an example problem (an \"incident\") in the left panel, then click **Open the case**. "
-            "You will watch the three agents work, step by step, and then get a report that explains in plain words what went wrong.")
+            "You will watch the agents work, then read what went wrong and decide on the fix.")
     st.caption("DataCourt only reads data. It never changes or repairs anything: a person always decides what to do.")

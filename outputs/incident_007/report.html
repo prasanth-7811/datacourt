@@ -18,31 +18,31 @@ h2 .n{background:var(--line);color:var(--ink);border-radius:99px;padding:3px 8px
 /* verdict */
 .verdict{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 4px 18px rgba(20,10,40,.06)}
 .vhead{display:flex;gap:24px;align-items:center;padding:22px 24px;flex-wrap:wrap}
-.vhead.found{background:linear-gradient(135deg,#fff 40%,var(--red-bg))}
-.vhead.unsure{background:linear-gradient(135deg,#fff 40%,var(--amber-bg))}
-.vhead.clear{background:linear-gradient(135deg,#fff 40%,var(--green-bg))}
+.vhead.found{background:linear-gradient(135deg,var(--card) 40%,var(--red-bg))}
+.vhead.unsure{background:linear-gradient(135deg,var(--card) 40%,var(--amber-bg))}
+.vhead.clear{background:linear-gradient(135deg,var(--card) 40%,var(--green-bg))}
 .ring{--c:var(--red);width:112px;height:112px;border-radius:50%;flex:none;display:grid;place-items:center;
 background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
-.ring>div{width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring>div{width:88px;height:88px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
 .ring b{font:700 26px/1 Georgia,serif}.ring span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .vtext{flex:1;min-width:260px}
 .vtext .what{font:600 19px/1.4 Georgia,Cambria,serif;margin:8px 0 0}
 .tag{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--mut)}
 .convicted,.found .tag.v{background:var(--red)}.cleared{background:var(--green)}.unproven{background:var(--amber)}
-.sev{background:var(--ink)}
+.sev{background:#1e1b2e}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border-top:1px solid var(--line)}
 .facts div{padding:14px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .facts b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-bottom:3px;font-weight:600}
 .why{padding:18px 24px 20px}
 .why h3{margin:0 0 8px;font-size:14px}
 .why ol{margin:0;padding-left:20px}.why li{margin:4px 0}
-.missing{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--amber-bg);border:1px solid #f1d9a8}
+.missing{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--amber-bg);border:1px solid var(--amber)}
 .missing ul{margin:6px 0 0;padding-left:20px}
 /* chain */
 .chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
 .step{flex:1 1 200px;display:flex;align-items:stretch}
 .step .box{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
-.step:first-child .box{border:2px solid var(--red);background:linear-gradient(#fff,var(--red-bg))}
+.step:first-child .box{border:2px solid var(--red);background:linear-gradient(var(--card),var(--red-bg))}
 .step .box .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
 .step:first-child .box .lbl{color:var(--red)}
 .step .box strong{display:block;font-size:16px;margin:2px 0}
@@ -77,11 +77,11 @@ details.sus-more[open]>summary .o{display:none}details.sus-more:not([open])>summ
 .tl{list-style:none;margin:0;padding:0 0 0 4px}
 .tl li{position:relative;padding:0 0 14px 22px;border-left:2px solid var(--line)}
 .tl li:last-child{border-left-color:transparent}
-.tl li:before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+.tl li:before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--accent)}
 .tl .t{font:600 12px ui-monospace,Consolas,monospace;color:var(--mut)}
 .tl .c{font-size:12px;font-weight:700;padding:0 7px;border-radius:5px;background:var(--soft);border:1px solid var(--line);margin-left:6px}
 /* security */
-.sec{border-color:#f1d9a8;background:linear-gradient(#fff,var(--amber-bg))}
+.sec{border-color:var(--amber);background:linear-gradient(var(--card),var(--amber-bg))}
 /* evidence */
 details.evi{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:6px 0;padding:0}
 details.evi>summary{cursor:pointer;padding:10px 14px;font-size:13px;display:flex;gap:10px;align-items:center}
@@ -106,43 +106,37 @@ footer .mut{color:var(--accent);opacity:.8}
  box-shadow:0 10px 24px -8px rgba(75,46,131,.35),inset 0 2px 4px rgba(255,255,255,.6)}
 @keyframes fill{from{--a:0}}
 body{background:radial-gradient(900px 600px at 10% -10%,#e9defc,transparent 60%),radial-gradient(800px 600px at 110% 20%,#fbe3f2,transparent 60%),var(--bg);background-attachment:fixed}
+html.dark{--ink:#e2e8f0;--mut:#94a3b8;--line:#1e293b;--bg:transparent;--card:#0e1422;--soft:#121a2c;
+ --red:#ff4d6d;--red-bg:rgba(255,77,109,.13);--green:#34d399;--green-bg:rgba(52,211,153,.12);--amber:#fbbf24;--amber-bg:rgba(251,191,36,.10);
+ --accent:#22d3ee;--accent-bg:rgba(34,211,238,.12);color-scheme:dark}
 html.embedded body{background:transparent}
-html.embedded .card,html.embedded .verdict,html.embedded .stat,html.embedded .plain,html.embedded details.evi{background-color:rgba(255,255,255,.82);backdrop-filter:blur(12px)}
-html.embedded h1,html.embedded .eyebrow{text-shadow:0 1px 0 rgba(255,255,255,.7)}
-.fx{position:relative;transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .3s;
- transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px))}
-.fx:hover{box-shadow:0 22px 44px -20px rgba(75,46,131,.45)}
-.fx:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--glare,0);transition:opacity .3s;
- background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.7),transparent 55%)}
+html.dark.embedded{color-scheme:normal}  /* a different scheme from the host page would paint an opaque backdrop */
+html.dark .sev{background:#1e293b;border:1px solid #334155}
+html.dark h1{background:linear-gradient(90deg,#fff,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.dark .ring{box-shadow:0 0 30px -6px var(--c)}
+html.dark .verdict,html.dark .card,html.dark .plain,html.dark .stat{box-shadow:0 10px 30px -16px rgba(0,0,0,.8)}
+html.dark .step:first-child .box{box-shadow:0 0 24px -8px var(--red)}
+html.embedded .card,html.embedded .verdict,html.embedded .stat,html.embedded .plain,html.embedded details.evi{background-color:rgba(255,255,255,.86);backdrop-filter:blur(12px)}
+html.dark.embedded .card,html.dark.embedded .verdict,html.dark.embedded .stat,html.dark.embedded .plain,html.dark.embedded details.evi{background-color:rgba(14,20,34,.85)}
 .rise{opacity:0;translate:0 18px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.8,.2,1),transform .18s ease-out,box-shadow .3s}
 .rise.in{opacity:1;translate:none}
 .verdict .pct,.pct{text-shadow:0 2px 6px rgba(0,0,0,.08)}
 .bar i{animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
 @keyframes grow{from{transform:scaleX(0)}}
 .tag{box-shadow:0 2px 6px -1px rgba(0,0,0,.2)}
-@media (prefers-reduced-motion:reduce){.ring,.bar i{animation:none}.fx{transition:none;transform:none}.rise{opacity:1;translate:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.ring,.bar i{animation:none}.rise{opacity:1;translate:none;transition:none}}
 </style><script>
 function ev(id){var d=document.getElementById(id);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}return false}
 if(window.self!==window.top)document.documentElement.classList.add('embedded');
 document.addEventListener('DOMContentLoaded',function(){
  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var big='.verdict,.plain,.card', small='.stat,.step .box';
- document.querySelectorAll(big+','+small).forEach(function(el){el.classList.add('fx');el.dataset.k=el.matches(small)?'10':'2.5'});
  document.querySelectorAll('main>section,main>h2,main>.card,main>.chain,main>.stats,main>.guide,main>footer').forEach(function(el,i){
   if(still)return;el.classList.add('rise');el.style.transitionDelay=Math.min(i*60,600)+'ms'});
  if(!still){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
   document.querySelectorAll('.rise').forEach(function(el){io.observe(el)});
   setTimeout(function(){document.querySelectorAll('.rise').forEach(function(el){el.classList.add('in')})},2500);}
- if(still)return;
- document.addEventListener('mousemove',function(e){
-  var el=e.target.closest&&e.target.closest('.fx');
-  document.querySelectorAll('.fx.on').forEach(function(o){if(o!==el){o.classList.remove('on');['--rx','--ry','--tz','--glare'].forEach(function(v){o.style.removeProperty(v)})}});
-  if(!el)return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k=+el.dataset.k;
-  el.classList.add('on');el.style.setProperty('--ry',((x-.5)*k).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y)*k).toFixed(2)+'deg');
-  el.style.setProperty('--tz',k>5?'14px':'4px');el.style.setProperty('--glare',k>5?'.6':'.35');
-  el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')},{passive:true});
 });
-</script><main><div class='eyebrow'>⚖ DataCourt · case incident_007 · alert fired 2026-12-15 13:00</div><h1>Records are missing</h1><section class='plain p-bad'><h3>In plain words</h3><ul><li><b>What you saw:</b> an alert said “Records are missing” at 2026-12-15 13:00.</li><li><b>What caused it:</b> the problem started earlier, in <b>vendor_orders_source</b>, at 2026-12-15 12:00. In simple terms, an outside service the platform calls failed, slowed down or started refusing requests.</li><li><b>What else is affected:</b> 5 things that use this data: exec_dashboard, fct_orders_daily, hr_report, pull_orders, stg_orders.</li><li><b>How sure we are:</b> 77%, so it is likely. We looked at 4 possible causes and ruled out 3.</li><li><b>How urgent:</b> Critical. Important business data is affected and it is already late. Needs attention now.</li><li><b>What to do next:</b> ask the team that owns <b>vendor_orders_source</b> to check it, using the reasons below. DataCourt only investigates: it did not change or fix anything.</li></ul></section><details class='guide'><summary>📖 How to read this report</summary><div class='gbody'>
+</script><main><div class='eyebrow'>⚖ DataCourt · case incident_007 · alert fired 2026-12-15 13:00</div><h1>Records are missing</h1><section class='plain p-bad'><h3>In plain words</h3><ul><li><b>What you saw:</b> an alert said “Records are missing” at 2026-12-15 13:00.</li><li><b>What caused it:</b> the problem started earlier, in <b>vendor_orders_source</b>, at 2026-12-15 12:00. In simple terms, an outside service the platform calls failed, slowed down or started refusing requests.</li><li><b>What else is affected:</b> 5 things that use this data: exec_dashboard, fct_orders_daily, hr_report, pull_orders, stg_orders.</li><li><b>How sure we are:</b> 77%, so it is likely. We looked at 4 possible causes and ruled out 3.</li><li><b>How urgent:</b> Critical. Important business data is affected and it is already late. Needs attention now.</li><li><b>What to do next:</b> ask the team that owns <b>vendor_orders_source</b> to check it, using the reasons below. The recommended fix is on the approval page. DataCourt did not change anything.</li></ul></section><details class='guide'><summary>📖 How to read this report</summary><div class='gbody'>
 <p>DataCourt works like a small court. When an alert fires, it lists every <b>possible cause</b> (a “suspect”). One helper, the
 <b>Detective</b>, collects reasons to blame each one. Another, the <b>Defender</b>, looks for reasons each one is innocent.
 A <b>Judge</b> then counts only reasons backed by real records, such as logs, measurements or change history.</p>
@@ -549,4 +543,4 @@ A <b>Judge</b> then counts only reasons backed by real records, such as logs, me
  &quot;logs&quot;: false,
  &quot;metrics&quot;: true,
  &quot;runs&quot;: true
-}</pre></details><footer><strong>🔐 Diagnosis only. Nothing was changed on any system.</strong> A person needs to review this before anything is fixed (status: awaiting human review).<br><span class='mut'>Worked offline with built-in rules, no AI model · 0 AI calls · 33 records checked · 0.04 s</span></footer></main></html>
+}</pre></details><footer><strong>🔐 Nothing was changed on any system. The agent has stopped and is waiting for a person.</strong> A person needs to review this before anything is fixed (status: awaiting human review).<br><span class='mut'>Worked offline with built-in rules, no AI model · 0 AI calls · 33 records checked · 0.06 s</span></footer></main></html>

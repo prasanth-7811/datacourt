@@ -8,6 +8,7 @@ import json
 import sys
 import tempfile
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,6 +39,19 @@ def right(pkg, ans):
     return d["verdict"] == "ROOT_CAUSE_FOUND" and d["where"] == ans["component"] and d["failure_class"] in ans["classes"] and change == ans["change"]
 
 
+def score_set(job):
+    """Score one set of incidents. Returns rows, in order."""
+    label, inc, ansd, llm = job
+    rows = []
+    for f in sorted(Path(ansd).glob("*.json")):
+        ans, p = json.loads(f.read_text()), Path(inc) / f.stem
+        pkg = investigate(p, llm)
+        ok, d = right(pkg, ans), pkg["diagnosis"] or {}
+        miss = None if ok else (label, f.stem, ans["scenario"], d.get("verdict", "false alarm"), d.get("where"), d.get("failure_class"), d.get("confidence"))
+        rows.append((ans["scenario"], ok, right(investigate(p, None, defender=False), ans), naive(p) == ans["component"], miss))
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=0)
@@ -55,18 +69,18 @@ def main():
         for s in range(1, a.seeds + 1):
             make(s, f"{tmp}/{s}/i", f"{tmp}/{s}/a")
             sets.append((f"seed{s}", Path(f"{tmp}/{s}/i"), Path(f"{tmp}/{s}/a")))
-        for label, inc, ansd in sets:
-            for f in sorted(ansd.glob("*.json")):
-                ans, p = json.loads(f.read_text()), inc / f.stem
-                pkg = investigate(p, llm)
-                ok = right(pkg, ans)
-                k = ans["scenario"]
-                score[k]["datacourt"].append(ok)
-                score[k]["no_defender"].append(right(investigate(p, None, defender=False), ans))
-                score[k]["naive"].append(naive(p) == ans["component"])
-                if not ok:
-                    d = pkg["diagnosis"] or {}
-                    wrong.append((label, f.stem, k, d.get("verdict", "false alarm"), d.get("where"), d.get("failure_class"), d.get("confidence")))
+        jobs = [(*s, llm) for s in sets]
+        if llm:  # one at a time, to respect the provider's rate limit
+            results = [score_set(j) for j in jobs]
+        else:
+            with ProcessPoolExecutor(4) as pool:
+                results = list(pool.map(score_set, jobs))
+        for k, ok, nodef, nv, miss in (row for rows in results for row in rows):
+            score[k]["datacourt"].append(ok)
+            score[k]["no_defender"].append(nodef)
+            score[k]["naive"].append(nv)
+            if miss:
+                wrong.append(miss)
     cols = ["datacourt", "no_defender", "naive"]
     print(f"{'scenario':18}" + "".join(f"{c:>14}" for c in cols))
     tot = {c: [0, 0] for c in cols}

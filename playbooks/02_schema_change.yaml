@@ -10,3 +10,28 @@ steps:
   - Compare the field named in the error with the producer's contract.
   - Check whether the producer or the consumer changed first.
 missing_hint: producer schema history
+fixes:
+  - id: compat_alias
+    title: "Accept the new name {new} and keep serving it as {old}"
+    when: rename
+    cause: root
+    undo: full
+    scope: narrow
+    minutes: 25
+    reprocess: true
+    why: "The reader adapts to the new contract. The source keeps its change, and everything downstream still sees {old}."
+    steps:
+      - "Confirm with the owner of {where} that {new} holds the same data as {old}."
+      - "Add the alias in the step that reads {where}."
+      - "Run that step once on a small sample, then on the full range."
+    draft: |
+      -- in the step that reads {where}
+      select
+        * ,
+        {new} as {old}   -- keeps the old name for downstream readers
+      from {where}
+    risks:
+      - {risk: "{new} may not mean exactly the same as {old}.", likelihood: low, impact: high, mitigation: "Compare sample values from before and after the rename with the source owner."}
+      - {risk: "The alias stays forever and hides the real contract.", likelihood: medium, impact: low, mitigation: "Set a date for moving readers to {new}."}
+    rollback:
+      - "Remove the alias line and release the previous version of the reading step."

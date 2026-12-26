@@ -115,6 +115,7 @@ html.dark{--ink:#e2e8f0;--mut:#94a3b8;--line:#1e293b;--bg:transparent;--card:#0e
  --red:#ff4d6d;--red-bg:rgba(255,77,109,.13);--green:#34d399;--green-bg:rgba(52,211,153,.12);--amber:#fbbf24;--amber-bg:rgba(251,191,36,.10);
  --accent:#22d3ee;--accent-bg:rgba(34,211,238,.12);color-scheme:dark}
 html.embedded body{background:transparent}
+html.dark.embedded{color-scheme:normal}  /* a different scheme from the host page would paint an opaque backdrop */
 html.dark .sev{background:#1e293b;border:1px solid #334155}
 html.dark h1{background:linear-gradient(90deg,#fff,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
 html.dark .ring{box-shadow:0 0 30px -6px var(--c)}
@@ -253,7 +254,7 @@ def _plain(p, t, d):
     li.append(f"<li><b>How urgent:</b> {e(sev[0])}. {e(sev[1])}</li>")
     if found:
         li.append(f"<li><b>What to do next:</b> ask the team that owns <b>{e(d['where'])}</b> to check it, using the reasons below. "
-                  "DataCourt only investigates: it did not change or fix anything.</li>")
+                  "The recommended fix is on the approval page. DataCourt did not change anything.</li>")
     else:
         li.append("<li><b>What to do next:</b> collect the missing information listed below, then run the case again. "
                   "DataCourt did not change or fix anything.</li>")

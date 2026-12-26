@@ -264,6 +264,13 @@
     "component": "exec_dashboard"
    },
    "evidence": "E30"
+  },
+  {
+   "step": 31,
+   "actor": "planner",
+   "tool": "list_files",
+   "args": {},
+   "evidence": "E31"
   }
  ],
  "loops": [
@@ -286,8 +293,8 @@
   "llm_calls": 0,
   "tokens_in": 0,
   "tokens_out": 0,
-  "tool_calls": 30,
-  "seconds": 0.04
+  "tool_calls": 31,
+  "seconds": 0.06
  },
  "warnings": []
 }

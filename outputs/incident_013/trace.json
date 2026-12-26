@@ -305,7 +305,7 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "tool_calls": 32,
-  "seconds": 0.05
+  "seconds": 0.06
  },
  "warnings": []
 }

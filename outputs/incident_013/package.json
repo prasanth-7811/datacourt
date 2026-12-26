@@ -1,5 +1,5 @@
 {
- "schema": "datacourt/level1",
+ "schema": "datacourt/level2",
  "version": "0.1.0",
  "incident": "incident_013",
  "alert": {
@@ -265,9 +265,175 @@
   "masked_values": {},
   "blocked_tool_calls": []
  },
- "gate": {
-  "status": "AWAITING_HUMAN_REVIEW",
-  "note": "Diagnosis only. Nothing was changed on any system."
+ "remediation": {
+  "type": "CONTAIN_AND_ESCALATE",
+  "recommended": "F1",
+  "revision": 1,
+  "rejected": [],
+  "packages": {
+   "F1": {
+    "id": "F1",
+    "kind": "contain",
+    "title": "Pause publishing below stg_payments and label the reports",
+    "why": "It stops people acting on wrong or stale numbers while the owner of stg_payments finds a proper fix.",
+    "steps": [
+     "Add a notice to the affected reports: data from 2026-12-01 11:20:00 onward is under review.",
+     "Pause scheduled refreshes below stg_payments, so good earlier data is not overwritten.",
+     "Send this package to the owner of stg_payments."
+    ],
+    "cause": "contain",
+    "score": 37,
+    "status": "PROPOSED, NOT APPLIED",
+    "patch_check": null,
+    "evidence": "E1",
+    "draft": null,
+    "risks": [
+     {
+      "risk": "Readers get no new numbers while refreshes are paused.",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Keep the last good version visible, with its date."
+     },
+     {
+      "risk": "It leaves the fault at stg_payments in place, so the problem returns.",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Use it only to limit harm until the cause is fixed.",
+      "evidence": "E1"
+     }
+    ],
+    "impact": {
+     "touches": [],
+     "already_affected": [
+      "agg_payments_daily"
+     ],
+     "at_risk": [
+      "marketing_report",
+      "ops_dashboard"
+     ],
+     "reprocess": [],
+     "reprocess_from": "2026-12-01T11:20:00",
+     "reprocess_to": "the time the fix is live",
+     "minutes": 10,
+     "minutes_basis": "Planning estimate from the playbook, not a measurement. Excludes reprocessing time.",
+     "business_critical": true,
+     "evidence": "E1",
+     "if_we_wait": "1 downstream component is already abnormal, and the alert is marked business critical."
+    },
+    "validation": {
+     "before": [],
+     "after": [
+      {
+       "check": "Affected reports",
+       "pass_when": "each one shows the notice with the date the data became doubtful",
+       "evidence": null,
+       "done": false
+      },
+      {
+       "check": "Owner of stg_payments",
+       "pass_when": "has confirmed they received this package",
+       "evidence": null,
+       "done": false
+      },
+      {
+       "check": "Next run of this case",
+       "pass_when": "a proper fix has been proposed and approved",
+       "evidence": null,
+       "done": false
+      }
+     ],
+     "limits_basis": "This option repairs nothing, so the numbers are not expected to recover yet."
+    },
+    "rollback": {
+     "steps": [
+      "Resume the paused refreshes and remove the notice."
+     ],
+     "draft": null,
+     "triggers": [
+      "The owner asks for it."
+     ],
+     "point_of_no_return": null
+    }
+   }
+  },
+  "options": [
+   {
+    "id": "F1",
+    "kind": "contain",
+    "title": "Pause publishing below stg_payments and label the reports",
+    "why": "It stops people acting on wrong or stale numbers while the owner of stg_payments finds a proper fix.",
+    "cause": "contain",
+    "undo": "full",
+    "scope": "medium",
+    "minutes": 10,
+    "objections": [
+     {
+      "severity": 3,
+      "text": "It leaves the fault at stg_payments in place, so the problem returns.",
+      "evidence": "E1",
+      "answer": "Use it only to limit harm until the cause is fixed.",
+      "by": "challenger"
+     }
+    ],
+    "score": 37,
+    "score_parts": {
+     "removes the cause": 15,
+     "can be undone": 25,
+     "small scope": 12,
+     "diagnosis is sure": 0,
+     "objections": -15
+    },
+    "status": "PROPOSED, NOT APPLIED"
+   },
+   {
+    "id": "F2",
+    "kind": "do_nothing",
+    "title": "Wait and watch",
+    "why": "The baseline every other option is compared with.",
+    "cause": "none",
+    "undo": "full",
+    "scope": "narrow",
+    "minutes": 0,
+    "objections": [
+     {
+      "severity": 4,
+      "text": "Nothing in the evidence shows the fault clearing by itself.",
+      "evidence": "E1",
+      "answer": "None.",
+      "by": "challenger"
+     }
+    ],
+    "score": 25,
+    "score_parts": {
+     "removes the cause": 0,
+     "can be undone": 25,
+     "small scope": 20,
+     "diagnosis is sure": 0,
+     "objections": -20
+    },
+    "status": "PROPOSED, NOT APPLIED"
+   }
+  ],
+  "score_basis": {
+   "cause": {
+    "root": 45,
+    "contain": 15,
+    "none": 0
+   },
+   "undo": {
+    "full": 25,
+    "partial": 12,
+    "none": 0
+   },
+   "scope": {
+    "narrow": 20,
+    "medium": 12,
+    "wide": 4
+   },
+   "diagnosis": 10,
+   "objection": 5
+  },
+  "note": "Drafts only. DataCourt has no tool that can apply them."
  },
  "evidence": {
   "E1": {
@@ -1212,6 +1378,13 @@
    "evidence": "E32"
   }
  ],
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "applied": false,
+  "decisions": [],
+  "fingerprint": "905fc4d9f81f27a9",
+  "note": "Nothing was changed on any system. The agent has stopped and is waiting for a person."
+ },
  "warnings": [],
  "usage": {
   "mode": "offline",
@@ -1221,6 +1394,6 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "tool_calls": 32,
-  "seconds": 0.05
+  "seconds": 0.06
  }
 }

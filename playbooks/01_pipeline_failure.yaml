@@ -11,3 +11,28 @@ steps:
   - Check what the run was waiting for.
   - Check that later jobs are only waiting on this one.
 missing_hint: scheduler state and lock table at the time of the stall
+fixes:
+  - id: clear_blocker
+    title: "End the blocking session, then rerun {where} once"
+    when: no_change
+    cause: root
+    undo: partial
+    scope: narrow
+    minutes: 15
+    reprocess: true
+    why: "The run is blocked, not broken. Removing the blocker lets the same code finish."
+    steps:
+      - "Find which session or job holds the lock on {where}, and who owns it."
+      - "Ask that owner to finish or cancel it. Cancel it yourself only if they agree."
+      - "Mark the stuck run as failed, then start one new run of {where}. Do not start several."
+    draft: |
+      # runbook, written for a human to carry out
+      1. list sessions holding a lock on {where}
+      2. confirm the owner and what it is writing
+      3. cancel session <SESSION_ID>        # only with the owner's agreement
+      4. mark the stuck run failed, then rerun {where} once
+    risks:
+      - {risk: "The blocking session may be doing useful work, which cancelling would lose.", likelihood: medium, impact: medium, mitigation: "Identify the owner and what it is writing before cancelling."}
+      - {risk: "The stuck run may wake up and write at the same time as the new one.", likelihood: low, impact: high, mitigation: "Confirm the old run has ended before starting a new one."}
+    rollback:
+      - "Stop the new run. A cancelled session cannot be resumed, so its owner must rerun it."

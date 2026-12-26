@@ -264,6 +264,22 @@
     "component": "stg_claims"
    },
    "evidence": "E30"
+  },
+  {
+   "step": 31,
+   "actor": "planner",
+   "tool": "list_files",
+   "args": {},
+   "evidence": "E31"
+  },
+  {
+   "step": 32,
+   "actor": "planner",
+   "tool": "read_file",
+   "args": {
+    "path": "repo/contracts/source.json"
+   },
+   "evidence": "E32"
   }
  ],
  "loops": [
@@ -286,8 +302,8 @@
   "llm_calls": 0,
   "tokens_in": 0,
   "tokens_out": 0,
-  "tool_calls": 30,
-  "seconds": 0.04
+  "tool_calls": 32,
+  "seconds": 0.06
  },
  "warnings": []
 }

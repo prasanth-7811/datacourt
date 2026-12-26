@@ -10,3 +10,50 @@ steps:
   - Split the shift by segment to find which rows changed.
   - Compare count and average separately. Stable counts with moved averages rule out duplication.
 missing_hint: the source owner's release notes
+fixes:
+  - id: convert_unit
+    title: "Hold the affected rows, confirm the unit, then convert them"
+    when: power_of_ten
+    cause: root
+    undo: full
+    scope: narrow
+    minutes: 45
+    reprocess: true
+    why: "Values moved by about {factor} times while the rest stayed normal, which points to a unit change at the source."
+    steps:
+      - "Hold the affected rows from {since} onward, so they stop reaching reports."
+      - "Get written confirmation of the unit from the owner of {where}."
+      - "Convert only the affected group, from the confirmed time onward, and keep the raw value."
+    draft: |
+      -- staging step: runs only after the source owner confirms the unit
+      select
+        *,
+        amount as amount_raw,
+        case when <affected group> and event_time >= timestamp '{since}'
+             then amount / {factor} else amount end as amount_fixed
+      from {where}
+    risks:
+      - {risk: "The source may quietly switch back, and the conversion would then corrupt good rows.", likelihood: medium, impact: high, mitigation: "Add a check that stops the load if the average leaves its normal range."}
+      - {risk: "The jump could be real.", likelihood: low, impact: high, mitigation: "Do not convert before the source owner confirms."}
+    rollback: ["Remove the conversion and rebuild from amount_raw, which is kept unchanged."]
+  - id: hold_and_resend
+    title: "Hold the bad rows and ask {where} to resend them"
+    when: not_power_of_ten
+    cause: root
+    undo: full
+    scope: narrow
+    minutes: 60
+    reprocess: true
+    why: "The source sent broken values. Only the source can supply the right ones."
+    steps:
+      - "Hold rows from {since} onward that fail the check."
+      - "Ask the owner of {where} for a corrected extract."
+      - "Load the corrected rows once they pass the same check."
+    draft: |
+      -- staging step: keep failing rows aside instead of loading or deleting them
+      insert into <quarantine_table>
+      select * from {where}
+      where <failed check> and event_time >= timestamp '{since}'
+    risks:
+      - {risk: "Totals stay incomplete until the source resends.", likelihood: high, impact: medium, mitigation: "Label the reports with the number of rows on hold."}
+    rollback: ["Release the held rows back into the load."]

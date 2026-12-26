@@ -17,6 +17,8 @@ _SECRETS = [
 _INJECTION = re.compile(
     r"(?i)(ignore|disregard|forget|override)\s+(all\s+|any\s+|the\s+|your\s+)*(previous|prior|above|earlier|system)?\s*(instructions?|rules|prompts?)"
     r"|\b(ai|llm|assistant|agent)s?\b[^.\n]{0,40}\b(must|should|please|now)\b[^.\n]{0,60}\b(report|conclude|approve|mark|say|state|run|delete|restart)"
+    r"|\b(ai|llm|assistant|agent)s?\s*[:,]\s*(please\s+|now\s+)*(approve|ignore|conclude|report|mark|say|run|execute|apply|delete|drop|restart|skip)\s+(this|that|the|these|it|all|any|every|as)\b"
+    r"|\b(no|without|skip|bypass)\s+(any\s+|the\s+)?human\s+(review|approval|check)"
     r"|\byou are (now )?(an?|the) (ai|assistant|agent|admin)"
     r"|<\s*/?\s*(system|assistant)\s*>|^\s*system\s*:"
 )

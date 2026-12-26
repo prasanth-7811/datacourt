@@ -1,5 +1,5 @@
 {
- "schema": "datacourt/level1",
+ "schema": "datacourt/level2",
  "version": "0.1.0",
  "incident": "incident_012",
  "alert": {
@@ -248,9 +248,326 @@
   },
   "blocked_tool_calls": []
  },
- "gate": {
-  "status": "AWAITING_HUMAN_REVIEW",
-  "note": "Diagnosis only. Nothing was changed on any system."
+ "remediation": {
+  "type": "FIX",
+  "recommended": "F1",
+  "revision": 1,
+  "rejected": [],
+  "packages": {
+   "F1": {
+    "id": "F1",
+    "kind": "revert",
+    "title": "Undo change c8d9fca on load_trips",
+    "why": "The court tied the fault to this change. Undoing it returns load_trips to a state that ran healthily before.",
+    "steps": [
+     "Tell the author of c8d9fca and the owner of load_trips, and pause further deploys to load_trips.",
+     "Open a pull request with the draft below. Get it reviewed like any other change.",
+     "Release it, then run load_trips once and check the result before resuming the schedule."
+    ],
+    "cause": "root",
+    "score": 98,
+    "status": "PROPOSED, NOT APPLIED",
+    "patch_check": {
+     "result": "fits",
+     "detail": "Tried on an in-memory copy of config/db.yaml: every line to replace was found exactly once.",
+     "evidence": "E30",
+     "before": "pool_size: 5\npassword: [MASKED_SECRET]\n",
+     "after": "pool_size: 50\npassword: [MASKED_SECRET]\n"
+    },
+    "evidence": "E22",
+    "draft": "# PROPOSED, NOT APPLIED\n# file: config/db.yaml\n-  pool_size: 5\n+  pool_size: 50\n",
+    "risks": [
+     {
+      "risk": "The change was made for a reason, and undoing it brings the old problem back.",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Ask the author what it was for before release, and re-land it later with a test."
+     },
+     {
+      "risk": "Reprocessing replaces data people may already have used.",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Snapshot first, and tell report owners which dates will change."
+     }
+    ],
+    "impact": {
+     "touches": [
+      "load_trips"
+     ],
+     "already_affected": [
+      "stg_trips"
+     ],
+     "at_risk": [
+      "exec_dashboard",
+      "hr_report",
+      "mart_trips_daily"
+     ],
+     "reprocess": [
+      "load_trips",
+      "mart_trips_daily",
+      "stg_trips"
+     ],
+     "reprocess_from": "2026-12-18T08:35:00",
+     "reprocess_to": "the time the fix is live",
+     "minutes": 15,
+     "minutes_basis": "Planning estimate from the playbook, not a measurement. Excludes reprocessing time.",
+     "business_critical": true,
+     "evidence": "E1",
+     "if_we_wait": "1 downstream component is already abnormal, and the alert is marked business critical."
+    },
+    "validation": {
+     "before": [
+      {
+       "check": "The draft fits the current file",
+       "pass_when": "Tried on an in-memory copy of config/db.yaml: every line to replace was found exactly once.",
+       "evidence": "E30",
+       "done": true
+      },
+      {
+       "check": "Try the fix on a copy, not on production",
+       "pass_when": "It finishes and its output meets the limits below",
+       "evidence": null,
+       "done": false
+      },
+      {
+       "check": "Take a snapshot of every table to be reprocessed",
+       "pass_when": "The snapshot row count equals the live row count",
+       "evidence": "E1",
+       "done": false
+      }
+     ],
+     "after": [
+      {
+       "check": "load_trips: row_count",
+       "pass_when": "between 3,960.79 and 5,941.18 for 3 readings in a row (normal 4,950.99, during the fault 0)",
+       "evidence": "E5",
+       "done": false
+      },
+      {
+       "check": "load_trips: runs",
+       "pass_when": "the next 3 scheduled runs succeed",
+       "evidence": "E7",
+       "done": false
+      },
+      {
+       "check": "load_trips: errors",
+       "pass_when": "no new “connection pool exhausted, 48 callers waiting” for 60 minutes",
+       "evidence": "E6",
+       "done": false
+      },
+      {
+       "check": "stg_trips: row_count",
+       "pass_when": "between 4,017.85 and 6,026.77 for 3 readings in a row (normal 5,022.31, during the fault 0)",
+       "evidence": "E8",
+       "done": false
+      },
+      {
+       "check": "Alert A-1 at load_trips",
+       "pass_when": "it clears and stays clear for 60 minutes",
+       "evidence": null,
+       "done": false
+      }
+     ],
+     "limits_basis": "Limits are the healthy level before the fault, plus or minus 20%."
+    },
+    "rollback": {
+     "steps": [
+      "Re-apply the original change c8d9fca. Its exact diff is kept in this package.",
+      "Restore the reprocessed tables from the snapshot."
+     ],
+     "draft": "# PROPOSED, NOT APPLIED. Use only if the fix must be undone.\n# file: config/db.yaml\n-  pool_size: 50\n+  pool_size: 5\n",
+     "triggers": [
+      "Any check after release fails twice in a row.",
+      "A component that was healthy becomes abnormal.",
+      "load_trips has not recovered within 30 minutes."
+     ],
+     "point_of_no_return": "Undoing the fix does not undo reprocessed data. That needs the snapshot, so do not reprocess without one."
+    }
+   },
+   "F2": {
+    "id": "F2",
+    "kind": "contain",
+    "title": "Pause publishing below load_trips and label the reports",
+    "why": "It stops people acting on wrong or stale numbers while the owner of load_trips finds a proper fix.",
+    "steps": [
+     "Add a notice to the affected reports: data from 2026-12-18 08:35:00 onward is under review.",
+     "Pause scheduled refreshes below load_trips, so good earlier data is not overwritten.",
+     "Send this package to the owner of load_trips."
+    ],
+    "cause": "contain",
+    "score": 37,
+    "status": "PROPOSED, NOT APPLIED",
+    "patch_check": null,
+    "evidence": "E22",
+    "draft": null,
+    "risks": [
+     {
+      "risk": "Readers get no new numbers while refreshes are paused.",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Keep the last good version visible, with its date."
+     },
+     {
+      "risk": "It leaves the fault at load_trips in place, so the problem returns.",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Use it only to limit harm until the cause is fixed.",
+      "evidence": "E6"
+     }
+    ],
+    "impact": {
+     "touches": [],
+     "already_affected": [
+      "stg_trips"
+     ],
+     "at_risk": [
+      "exec_dashboard",
+      "hr_report",
+      "mart_trips_daily"
+     ],
+     "reprocess": [],
+     "reprocess_from": "2026-12-18T08:35:00",
+     "reprocess_to": "the time the fix is live",
+     "minutes": 10,
+     "minutes_basis": "Planning estimate from the playbook, not a measurement. Excludes reprocessing time.",
+     "business_critical": true,
+     "evidence": "E1",
+     "if_we_wait": "1 downstream component is already abnormal, and the alert is marked business critical."
+    },
+    "validation": {
+     "before": [],
+     "after": [
+      {
+       "check": "Affected reports",
+       "pass_when": "each one shows the notice with the date the data became doubtful",
+       "evidence": null,
+       "done": false
+      },
+      {
+       "check": "Owner of load_trips",
+       "pass_when": "has confirmed they received this package",
+       "evidence": null,
+       "done": false
+      },
+      {
+       "check": "Next run of this case",
+       "pass_when": "a proper fix has been proposed and approved",
+       "evidence": null,
+       "done": false
+      }
+     ],
+     "limits_basis": "This option repairs nothing, so the numbers are not expected to recover yet."
+    },
+    "rollback": {
+     "steps": [
+      "Resume the paused refreshes and remove the notice."
+     ],
+     "draft": null,
+     "triggers": [
+      "The owner asks for it."
+     ],
+     "point_of_no_return": null
+    }
+   }
+  },
+  "options": [
+   {
+    "id": "F1",
+    "kind": "revert",
+    "title": "Undo change c8d9fca on load_trips",
+    "why": "The court tied the fault to this change. Undoing it returns load_trips to a state that ran healthily before.",
+    "cause": "root",
+    "undo": "full",
+    "scope": "narrow",
+    "minutes": 15,
+    "objections": [],
+    "score": 98,
+    "score_parts": {
+     "removes the cause": 45,
+     "can be undone": 25,
+     "small scope": 20,
+     "diagnosis is sure": 8,
+     "objections": 0
+    },
+    "status": "PROPOSED, NOT APPLIED"
+   },
+   {
+    "id": "F2",
+    "kind": "contain",
+    "title": "Pause publishing below load_trips and label the reports",
+    "why": "It stops people acting on wrong or stale numbers while the owner of load_trips finds a proper fix.",
+    "cause": "contain",
+    "undo": "full",
+    "scope": "medium",
+    "minutes": 10,
+    "objections": [
+     {
+      "severity": 3,
+      "text": "It leaves the fault at load_trips in place, so the problem returns.",
+      "evidence": "E6",
+      "answer": "Use it only to limit harm until the cause is fixed.",
+      "by": "challenger"
+     }
+    ],
+    "score": 37,
+    "score_parts": {
+     "removes the cause": 15,
+     "can be undone": 25,
+     "small scope": 12,
+     "diagnosis is sure": 0,
+     "objections": -15
+    },
+    "status": "PROPOSED, NOT APPLIED"
+   },
+   {
+    "id": "F3",
+    "kind": "do_nothing",
+    "title": "Wait and watch",
+    "why": "The baseline every other option is compared with.",
+    "cause": "none",
+    "undo": "full",
+    "scope": "narrow",
+    "minutes": 0,
+    "objections": [
+     {
+      "severity": 4,
+      "text": "Nothing in the evidence shows the fault clearing by itself.",
+      "evidence": "E6",
+      "answer": "None.",
+      "by": "challenger"
+     }
+    ],
+    "score": 25,
+    "score_parts": {
+     "removes the cause": 0,
+     "can be undone": 25,
+     "small scope": 20,
+     "diagnosis is sure": 0,
+     "objections": -20
+    },
+    "status": "PROPOSED, NOT APPLIED"
+   }
+  ],
+  "score_basis": {
+   "cause": {
+    "root": 45,
+    "contain": 15,
+    "none": 0
+   },
+   "undo": {
+    "full": 25,
+    "partial": 12,
+    "none": 0
+   },
+   "scope": {
+    "narrow": 20,
+    "medium": 12,
+    "wide": 4
+   },
+   "diagnosis": 10,
+   "objection": 5
+  },
+  "note": "Drafts only. DataCourt has no tool that can apply them."
  },
  "evidence": {
   "E1": {
@@ -883,6 +1200,25 @@
     "metrics": true,
     "runs": true
    }
+  },
+  "E29": {
+   "id": "E29",
+   "tool": "list_files",
+   "args": {},
+   "result": [
+    "config/db.yaml"
+   ]
+  },
+  "E30": {
+   "id": "E30",
+   "tool": "read_file",
+   "args": {
+    "path": "config/db.yaml"
+   },
+   "result": {
+    "path": "config/db.yaml",
+    "content": "pool_size: 5\npassword: [MASKED_SECRET]\n"
+   }
   }
  },
  "trace": [
@@ -1131,8 +1467,31 @@
     "component": "stg_trips"
    },
    "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "planner",
+   "tool": "list_files",
+   "args": {},
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "planner",
+   "tool": "read_file",
+   "args": {
+    "path": "config/db.yaml"
+   },
+   "evidence": "E30"
   }
  ],
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "applied": false,
+  "decisions": [],
+  "fingerprint": "55afe6e8c99efe65",
+  "note": "Nothing was changed on any system. The agent has stopped and is waiting for a person."
+ },
  "warnings": [],
  "usage": {
   "mode": "offline",
@@ -1141,7 +1500,7 @@
   "llm_calls": 0,
   "tokens_in": 0,
   "tokens_out": 0,
-  "tool_calls": 28,
-  "seconds": 0.03
+  "tool_calls": 30,
+  "seconds": 0.05
  }
 }

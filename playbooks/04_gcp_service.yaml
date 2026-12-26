@@ -11,3 +11,19 @@ steps:
   - Check service capacity settings and status before blaming a query.
   - Check whether all consumers of the service slowed together.
 missing_hint: cloud status history and quota settings
+fixes:
+  - id: temporary_capacity
+    title: "Give {where} extra capacity for a limited time"
+    when: any
+    cause: contain
+    undo: full
+    scope: medium
+    minutes: 10
+    reprocess: false
+    why: "It clears the queue quickly, but leaves the wrong setting in place."
+    steps:
+      - "Check the budget owner agrees with the temporary cost."
+      - "Raise capacity with an end time, then watch the queue drain."
+    risks:
+      - {risk: "Extra cost, and the queue returns when the extra capacity ends.", likelihood: high, impact: medium, mitigation: "Set an end time and a spending limit."}
+    rollback: ["Remove the extra capacity."]

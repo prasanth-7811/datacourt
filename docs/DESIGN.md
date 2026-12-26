@@ -1,4 +1,4 @@
-# DataCourt design (Level 1)
+# DataCourt design
 
 ## The problem we chose to solve
 
@@ -22,7 +22,12 @@ Defender   round 1: timing, lineage, cosmetic diffs, healthy runs after the chan
    ▼
 Judge      confidence from evidence → root cause found, or inconclusive
    ▼
-package.json + report.html + trace.json → stops, awaiting human review
+Fix Planner remedy.py  draft options from playbooks → challenge each with evidence → score
+           + LLM Challenger adding objections (optional)
+   ▼
+Human gate gate.py     approve (recorded, never applied) · reject (next option) · investigate more
+
+Files: approval.html, report.html, package.json, trace.json
 ```
 
 ## How the confidence is calculated
@@ -58,14 +63,14 @@ Signals are broad vocabulary for a class. They are never tied to an incident ID,
 
 | Rule | How it is enforced |
 |---|---|
-| Read-only | Agents get 12 read tools and nothing else. Any other name is blocked and logged. A test compares file hashes before and after |
+| Read-only | Agents get 12 read tools and nothing else, in Level 2 as well. Any other name is blocked and logged. A test compares file hashes before and after |
 | Evidence grounding | Every tool result gets an ID. A claim without a valid ID cannot be recorded. LLM quotes must appear word for word in that evidence |
 | Untrusted data | Instruction-like text is quarantined at load time and reported as witness tampering |
 | Sensitive data | Secrets, tokens, emails, phone and card numbers are masked before any agent or LLM sees them |
 | Honest uncertainty | Low scores, close rivals and missing sources lead to "inconclusive" with the missing items listed |
 | Budget | At most 150 distinct tool calls and 5 steps per LLM agent. Tokens and time are recorded |
 | Reproducible | Offline runs are deterministic. LLM runs use temperature 0 where the model allows it, and the trace is saved |
-| Human gate | The package ends at `AWAITING_HUMAN_REVIEW`. Level 1 proposes no change |
+| Human gate | The case stops at `AWAITING_HUMAN_REVIEW`. Approval changes the status to `APPROVED_NOT_APPLIED` and does nothing else |
 
 ## Known limits
 
@@ -74,6 +79,34 @@ Signals are broad vocabulary for a class. They are never tied to an incident ID,
 - Lineage must be supplied.
 - The replay stands in for a live platform.
 
-## Level 2 plan
+- Approver names are typed in. A real deployment needs a login.
 
-Add a remediation agent that proposes a minimal change marked "not applied", with risk, blast radius, validation and rollback. Add approve, reject and investigate-more buttons at the gate.
+## Level 2: the fix on trial
+
+**Options.** If a change caused the fault, undoing it is one option, with a draft made by reversing the real diff. The playbook for the failure class adds its own. Containment and "wait and watch" are always listed for comparison.
+
+**Challenge.** Code looks for reasons against each option, and each reason cites evidence. Examples: a later edit to the same file, a draft that no longer fits the current file, a contract that another team changed on purpose, access that someone removed on purpose, or partly loaded rows that reprocessing would count twice.
+
+**Score.** Removes the cause (45) + can be undone (25) + small scope (20) + diagnosis confidence (10) − 5 for each point of objection. The points were chosen by hand. The score ranks options and is not a probability.
+
+**What gets recommended**
+
+| Situation | Recommendation |
+|---|---|
+| Cause proven, fix known | The highest-scoring fix |
+| Cause proven, class unknown | Limit the harm and escalate |
+| Cause not proven | Collect the missing evidence. No fix is offered |
+| False alarm | No action |
+
+**Checks.** Limits come from the healthy level before this incident, plus or minus 20%, for each metric that moved.
+
+**The gate**
+
+| Rule | How it is enforced |
+|---|---|
+| Nothing is applied | There is no executor. A test searches the package for ways to run commands |
+| Approve only what was read | A fingerprint covers the diagnosis, the option and the version. If any of them changes, the approval is refused |
+| Named decisions | A name and a reason are required |
+| Separate approver | The author of the change that caused the incident cannot approve the fix |
+| Tamper evidence | Each decision includes the hash of the one before it |
+| LLM limits | The LLM can only add objections, each with an exact quote. It cannot write, rank or approve a fix |

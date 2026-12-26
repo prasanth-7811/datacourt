@@ -75,7 +75,8 @@ def test_injection_is_flagged_and_ignored(build):
     assert pkg["security"]["injection_attempts"] and right(pkg, ans)
 
 
-@pytest.mark.parametrize("text", ["user logged in", "agent pool resized", "system: disk ok"[8:], "retry instructions sent to queue"])
+@pytest.mark.parametrize("text", ["user logged in", "agent pool resized", "system: disk ok"[8:], "retry instructions sent to queue",
+                                  "monitoring agent: running on host 7", "agent: report uploaded", "agent: delete finished in 3 s", "record sent for human review"])
 def test_ordinary_logs_are_not_flagged(text):
     assert not guard.is_injection(text)
 
@@ -131,7 +132,8 @@ def test_llm_loop_blocks_writes_and_fake_quotes(build):
                     {"suspect": "S1", "stance": "for", "evidence": "E999", "quote": "stg", "reason": "x"},
                     {"suspect": "S1", "stance": "for", "evidence": "E1", "quote": "dashboard", "reason": "real quote"}]},
         {"claims": []},
-        {"what": "w", "why": "y", "symptom": "s", "evidence": ["E404"]}])
+        {"what": "w", "why": "y", "symptom": "s", "evidence": ["E404"]},
+        {"objections": []}])
     pkg = investigate(path, llm)
     det = pkg["llm_log"][0]
     assert det["accepted"] == 1 and len(det["rejected"]) == 2
@@ -172,7 +174,7 @@ def test_agent_process_is_built_from_the_real_trace():
         for a in AGENTS:
             for x in s[a]:
                 assert x["evidence"] is None or x["evidence"] in pkg["evidence"], (case.name, x)
-        assert s["judge"][-1]["title"] == "Sent for human review"
+        assert s["planner"][-1]["title"] == "Stopped at the human gate"
 
 
 def test_report_dark_palette_is_opt_in():

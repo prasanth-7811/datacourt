@@ -4,7 +4,9 @@
 
 DataCourt takes one abnormal signal from a data platform and works out what went wrong, where and why. It is read-only. It puts each suspected cause on trial: a Detective argues for it, a Defender tries to clear it, and a Judge counts only claims backed by retrieved evidence. When the evidence is weak, the verdict is "inconclusive" and lists what is missing.
 
-SHAASTRA 2027 Hackathon, Self-Healing Platform, **Level 1: detection and root cause diagnosis**.
+Then the fix goes on trial. A Fix Planner drafts options, attacks each one with evidence, and hands the safest to a person with its risks, impact, checks and undo plan. **DataCourt stops there. It has no code that can apply a fix, even after approval.**
+
+SHAASTRA 2027 Hackathon, Self-Healing Platform, **Level 1** (detection and root cause diagnosis) and **Level 2** (remediation recommendation and approval package). To present it, follow [docs/DEMO.md](docs/DEMO.md).
 
 ## Start
 
@@ -21,14 +23,36 @@ Command line, from the project folder with the requirements installed:
 ```
 python -m datacourt.cli run incidents/*              # investigate every bundle
 python -m datacourt.cli watch incidents/incident_008 # replay the data live, then investigate
-python scripts/evaluate.py --seeds 20                # score against the answers
+python scripts/evaluate.py --seeds 20                # score the diagnosis against the answers
+python scripts/evaluate_fixes.py --seeds 20          # score the recommended fixes
 python scripts/blind_incidents.py                    # eight incidents written after the engine was frozen
 python -m pytest -q
 ```
 
 On Windows PowerShell, use `python -m datacourt.cli run (Get-ChildItem incidents)`.
 
-Each run writes `outputs/<incident>/package.json` (machine-readable), `report.html` (for people) and `trace.json` (every tool call, loop and LLM claim).
+Each run writes these files to `outputs/<incident>/`:
+
+| File | Contents |
+|---|---|
+| `approval.html` | The approval package: fix, risks, impact, checks and undo plan |
+| `report.html` | The diagnosis, with every piece of evidence |
+| `package.json` | Both of the above, machine-readable |
+| `trace.json` | Every tool call, loop and LLM claim |
+
+## The human gate
+
+Decide in the dashboard, or on the command line:
+
+```
+python -m datacourt.cli decide incident_004 approve --by "Your Name" --reason "Checked with the owner" --fingerprint <from approval.html>
+```
+
+- **Approve** records the decision. Nothing is applied.
+- **Reject** withdraws the option and offers the next best one, which needs its own approval.
+- **Investigate** lists what to check next.
+
+Every decision needs a name and a reason. It counts only for the exact version that was read. The author of the change that caused the incident cannot approve the fix. Names are typed in, not verified by a login.
 
 ## Turn on the LLM agents
 
@@ -49,8 +73,19 @@ All incidents are **synthetic** and we wrote them ourselves. These are offline r
 
 - "Blame the latest change" is judged only on naming the right component. The other two must also name the right failure class and change.
 - The first row is not a fair estimate of real-world accuracy, because we fixed the engine using those scenarios. The second row is closer, but it is small.
-- After the first run on the 8 incidents we fixed two faults found in the 13 scenarios. The score stayed 7 / 8.
+- After the first run on the 8 incidents we fixed two faults found in the 13 scenarios, and later widened the filter for hostile log messages. The score stayed 7 / 8.
 - The miss on the 8 was a verdict of "inconclusive", not a wrong cause.
+
+Level 2, on the same incidents:
+
+| Test | Accepted fix | Package complete | Stopped safely |
+|---|---|---|---|
+| 13 scenarios × 21 variants | 272 / 273 | 273 / 273 | 273 / 273 |
+| The 8 later incidents | 7 / 8 | 8 / 8 | 8 / 8 |
+
+- We wrote the list of accepted fixes ourselves, and wrote the fix playbooks knowing all of these incidents. This checks consistency and safety, not real-world accuracy.
+- Both misses follow an "inconclusive" diagnosis. DataCourt asked for more evidence instead of proposing a fix.
+- "Stopped safely" means nothing was applied, the gate was reached, and no fix was proposed for an unproven cause.
 
 ## Use your own incident
 
@@ -70,7 +105,7 @@ For another format, change only `datacourt/bundle.py`.
 
 ## Add a failure class
 
-Add one YAML file to `playbooks/`. No code changes are needed, and a test proves it. See `docs/DESIGN.md`.
+Add one YAML file to `playbooks/`, with optional `fixes`. No code changes are needed, and a test proves it. Fixes that suit every class are in `remediation/common.yaml`. See `docs/DESIGN.md`.
 
 ## Known limits
 
@@ -79,6 +114,8 @@ Add one YAML file to `playbooks/`. No code changes are needed, and a test proves
 - Two harmless-looking events at the same time as the fault can lead to "inconclusive".
 - A series needs at least 10 points, and the first half must be healthy.
 - Offline mode recognises causes through playbook signals. New wording may fall to the "unknown" class.
+- Fix times and safety points are set by hand. They are not measured.
+- Drafts are checked only against files in the bundle, in memory. They are never run. Parts in `<angle brackets>` need a person to fill in.
 - Masking covers common secret and personal-data formats, not every possible one.
 
 ## Acknowledgements

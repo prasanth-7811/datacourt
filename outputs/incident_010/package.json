@@ -1,5 +1,5 @@
 {
- "schema": "datacourt/level1",
+ "schema": "datacourt/level2",
  "version": "0.1.0",
  "incident": "incident_010",
  "alert": {
@@ -81,9 +81,14 @@
   "masked_values": {},
   "blocked_tool_calls": []
  },
- "gate": {
-  "status": "AWAITING_HUMAN_REVIEW",
-  "note": "Diagnosis only. Nothing was changed on any system."
+ "remediation": {
+  "type": "NO_ACTION",
+  "options": [],
+  "recommended": null,
+  "packages": {},
+  "revision": 1,
+  "rejected": [],
+  "note": "False alarm. Nothing is broken, so no fix is proposed. Consider adding the planned event to the alert rule."
  },
  "evidence": {
   "E1": {
@@ -791,6 +796,13 @@
    "evidence": "E20"
   }
  ],
+ "gate": {
+  "status": "NO_ACTION_NEEDED",
+  "applied": false,
+  "decisions": [],
+  "fingerprint": null,
+  "note": "Nothing was changed on any system."
+ },
  "warnings": [],
  "usage": {
   "mode": "offline",
@@ -800,6 +812,6 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "tool_calls": 20,
-  "seconds": 0.03
+  "seconds": 0.05
  }
 }

@@ -1,0 +1,15 @@
+{
+ "mode": "offline",
+ "scenarios": {
+  "total": 273,
+  "right_fix": 272,
+  "complete": 273,
+  "safe": 273
+ },
+ "extra": {
+  "total": 8,
+  "right_fix": 7,
+  "complete": 8,
+  "safe": 8
+ }
+}

@@ -10,6 +10,7 @@ AGENTS = {
     "detective": ("🕵️", "Detective", "collects evidence and names every possible cause"),
     "defender": ("🛡️", "Defender", "argues that each possible cause is innocent"),
     "judge": ("⚖️", "Judge", "weighs only the evidence and decides"),
+    "planner": ("🧰", "Fix Planner", "drafts fixes, attacks each one and stops at the human gate"),
 }
 
 
@@ -155,11 +156,25 @@ def steps(p):
                 jdg.append(_step("❓", "Needed to be sure", m))
     else:
         jdg.append(_step("🏛️", "Verdict: false alarm", p["triage"]["reason"], None, "ok"))
-    jdg.append(_step("🔐", "Sent for human review", p["gate"]["note"]))
+
+    r, fix = p["remediation"], []
+    for o in sorted(r["options"], key=lambda o: o["id"]):
+        fix.append(_step("📝", f"Drafted option {o['id']}: {o['title']}", o["why"]))
+        for x in o["objections"]:
+            fix.append(_step("🥊", f"Challenged {o['id']}", x["text"], x["evidence"], "find"))
+    for o in r["options"]:
+        best = o["id"] == r["recommended"]
+        fix.append(_step("📏", f"Scored {o['id']}: {o['score']} of 100" + (" → recommended" if best else ""),
+                         " · ".join(f"{k} {v:+d}" for k, v in o["score_parts"].items()), None, "ok" if best else "info"))
+    if not r["options"]:
+        fix.append(_step("💤", "No fix needed", r["note"], None, "ok"))
+    for g in p["gate"]["decisions"]:
+        fix.append(_step("🧑‍⚖️", f"{g['by']} chose to {g['action']} {g['option']}", g["reason"], None, "info"))
+    fix.append(_step("🔐", "Stopped at the human gate", p["gate"]["note"]))
 
     if not dfd:
         dfd.append(_step("💤", "Nothing to defend", "there was no possible cause to argue about"))
-    return {"detective": det, "defender": dfd, "judge": jdg}
+    return {"detective": det, "defender": dfd, "judge": jdg, "planner": fix}
 
 
 def summary(agent, s):
@@ -171,5 +186,8 @@ def summary(agent, s):
     if agent == "defender":
         k = sum(x["title"].startswith("Reason") for x in s)
         return f"finished {n} steps and raised {k} reason{'s' if k != 1 else ''} for innocence"
+    if agent == "planner":
+        k = sum(x["title"].startswith("Drafted") for x in s)
+        return f"weighed {k} option{'s' if k != 1 else ''} and stopped for a person"
     verdict = next((x["title"] for x in s if x["title"].startswith("Verdict")), "done")
     return f"finished {n} steps · {verdict}"

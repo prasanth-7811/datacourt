@@ -2,11 +2,13 @@
 import time
 
 from . import __version__
-from .agents import narrate, run_agent
+from .agents import narrate, review_fixes, run_agent
 from .bundle import load
 from .court import SCORE, Case
+from .gate import open_gate
 from .llm import LLMError
 from .playbooks import load_playbooks
+from .remedy import propose
 from .tools import Tools
 from .triage import ancestors, triage
 
@@ -41,10 +43,9 @@ def investigate(path, llm=None, defender=True, playbooks=None):
     tools = Tools(b)
     tri, amap, edges = triage(b, tools)
     pkg = {
-        "schema": "datacourt/level1", "version": __version__, "incident": b.name, "alert": b.alerts[0], "triage": tri,
+        "schema": "datacourt/level2", "version": __version__, "incident": b.name, "alert": b.alerts[0], "triage": tri,
         "diagnosis": None, "suspects": [], "causal_chain": [], "timeline": [], "loops": [], "llm_log": [],
         "security": {"injection_attempts": b.flags, "masked_values": b.masked, "blocked_tool_calls": tools.blocked},
-        "gate": {"status": "AWAITING_HUMAN_REVIEW", "note": "Diagnosis only. Nothing was changed on any system."},
     }
     warn = []
     case = Case(b, tools, books, tri, amap, edges)
@@ -104,16 +105,28 @@ def investigate(path, llm=None, defender=True, playbooks=None):
         pkg["suspects"] = sorted(case.suspects, key=lambda s: -s["confidence"])
         pkg["causal_chain"] = _chain(case, top) if top and not why else []
         pkg["loops"] += case.loops
+
+        def review(options):
+            nonlocal llm
+            if llm:
+                try:
+                    pkg["llm_log"].append(review_fixes(case, options, llm))
+                except LLMError as e:
+                    warn.append(f"challenger: {e}. Continued offline.")
+                    llm = None
+        pkg["remediation"] = propose(case, pkg, review)
         if used and not llm:
             used_mode = "offline after LLM error"
         else:
             used_mode = "llm" if used else "offline"
         m = used
     else:
+        pkg["remediation"] = propose(case, pkg)
         used_mode, m = ("llm available, not needed" if llm else "offline"), llm
     pkg["timeline"] = _timeline(case)
     pkg["evidence"] = tools.ledger
     pkg["trace"] = tools.trace
+    pkg["gate"] = open_gate(pkg)
     pkg["warnings"] = warn
     pkg["usage"] = {"mode": used_mode, "provider": m.provider if m else None, "model": m.model if m else None,
                     "llm_calls": m.calls if m else 0, "tokens_in": m.tokens_in if m else 0, "tokens_out": m.tokens_out if m else 0,

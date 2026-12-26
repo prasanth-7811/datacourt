@@ -110,6 +110,7 @@ html.dark{--ink:#e2e8f0;--mut:#94a3b8;--line:#1e293b;--bg:transparent;--card:#0e
  --red:#ff4d6d;--red-bg:rgba(255,77,109,.13);--green:#34d399;--green-bg:rgba(52,211,153,.12);--amber:#fbbf24;--amber-bg:rgba(251,191,36,.10);
  --accent:#22d3ee;--accent-bg:rgba(34,211,238,.12);color-scheme:dark}
 html.embedded body{background:transparent}
+html.dark.embedded{color-scheme:normal}  /* a different scheme from the host page would paint an opaque backdrop */
 html.dark .sev{background:#1e293b;border:1px solid #334155}
 html.dark h1{background:linear-gradient(90deg,#fff,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
 html.dark .ring{box-shadow:0 0 30px -6px var(--c)}
@@ -135,7 +136,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('.rise').forEach(function(el){io.observe(el)});
   setTimeout(function(){document.querySelectorAll('.rise').forEach(function(el){el.classList.add('in')})},2500);}
 });
-</script><main><div class='eyebrow'>⚖ DataCourt · case incident_001 · alert fired 2026-12-20 10:30</div><h1>Dashboard is stale</h1><section class='plain p-bad'><h3>In plain words</h3><ul><li><b>What you saw:</b> an alert said “Dashboard is stale” at 2026-12-20 10:30.</li><li><b>What caused it:</b> the problem started earlier, in <b>stg_trips</b>, at 2026-12-20 09:15. In simple terms, a scheduled data job got stuck or failed, so fresh data stopped flowing to the reports that depend on it.</li><li><b>What else is affected:</b> 3 things that use this data: finance_dashboard, marketing_report, mart_trips_daily.</li><li><b>How sure we are:</b> 82%, so it is very likely. We looked at 4 possible causes and ruled out 3.</li><li><b>How urgent:</b> Critical. Important business data is affected and it is already late. Needs attention now.</li><li><b>What to do next:</b> ask the team that owns <b>stg_trips</b> to check it, using the reasons below. DataCourt only investigates: it did not change or fix anything.</li></ul></section><details class='guide'><summary>📖 How to read this report</summary><div class='gbody'>
+</script><main><div class='eyebrow'>⚖ DataCourt · case incident_001 · alert fired 2026-12-20 10:30</div><h1>Dashboard is stale</h1><section class='plain p-bad'><h3>In plain words</h3><ul><li><b>What you saw:</b> an alert said “Dashboard is stale” at 2026-12-20 10:30.</li><li><b>What caused it:</b> the problem started earlier, in <b>stg_trips</b>, at 2026-12-20 09:15. In simple terms, a scheduled data job got stuck or failed, so fresh data stopped flowing to the reports that depend on it.</li><li><b>What else is affected:</b> 3 things that use this data: finance_dashboard, marketing_report, mart_trips_daily.</li><li><b>How sure we are:</b> 82%, so it is very likely. We looked at 4 possible causes and ruled out 3.</li><li><b>How urgent:</b> Critical. Important business data is affected and it is already late. Needs attention now.</li><li><b>What to do next:</b> ask the team that owns <b>stg_trips</b> to check it, using the reasons below. The recommended fix is on the approval page. DataCourt did not change anything.</li></ul></section><details class='guide'><summary>📖 How to read this report</summary><div class='gbody'>
 <p>DataCourt works like a small court. When an alert fires, it lists every <b>possible cause</b> (a “suspect”). One helper, the
 <b>Detective</b>, collects reasons to blame each one. Another, the <b>Defender</b>, looks for reasons each one is innocent.
 A <b>Judge</b> then counts only reasons backed by real records, such as logs, measurements or change history.</p>
@@ -568,4 +569,4 @@ A <b>Judge</b> then counts only reasons backed by real records, such as logs, me
  &quot;logs&quot;: true,
  &quot;metrics&quot;: true,
  &quot;runs&quot;: false
-}</pre></details><footer><strong>🔐 Diagnosis only. Nothing was changed on any system.</strong> A person needs to review this before anything is fixed (status: awaiting human review).<br><span class='mut'>Worked offline with built-in rules, no AI model · 0 AI calls · 33 records checked · 0.04 s</span></footer></main></html>
+}</pre></details><footer><strong>🔐 Nothing was changed on any system. The agent has stopped and is waiting for a person.</strong> A person needs to review this before anything is fixed (status: awaiting human review).<br><span class='mut'>Worked offline with built-in rules, no AI model · 0 AI calls · 33 records checked · 0.06 s</span></footer></main></html>

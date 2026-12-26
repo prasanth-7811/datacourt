@@ -9,3 +9,28 @@ steps:
   - Check whether throttling began before records went missing.
   - Compare records requested with records received.
 missing_hint: provider quota and response codes
+fixes:
+  - id: slow_and_refetch
+    title: "Call {where} more slowly, then fetch the missing records"
+    when: any
+    cause: root
+    undo: full
+    scope: narrow
+    minutes: 40
+    reprocess: true
+    why: "The outside service refuses or fails calls. Fewer calls with longer waits stay within what it can serve."
+    steps:
+      - "Ask the provider whether a limit changed or an outage is open."
+      - "Lower the request rate and lengthen the wait between retries in the calling job."
+      - "Make the job fail loudly when pages are missing, instead of loading part of the data."
+      - "Fetch only the missing range, starting at {since}."
+    draft: |
+      # calling job settings: example values, agree them with the provider
+      requests_per_second: <BELOW THE PROVIDER LIMIT>
+      retry: exponential backoff with jitter, honour Retry-After
+      on_missing_pages: fail      # do not load partial data
+      refetch_from: {since}
+    risks:
+      - {risk: "Slower calls may make the load finish later than promised.", likelihood: medium, impact: medium, mitigation: "Fetch the most important records first, and ask for a higher limit."}
+      - {risk: "If the provider is down, no setting on our side brings the data back.", likelihood: medium, impact: medium, mitigation: "Check the provider status before the refetch."}
+    rollback: ["Restore the previous request settings and stop the refetch."]

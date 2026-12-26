@@ -12,3 +12,26 @@ steps:
   - Compare the setting before and after the change.
   - Check whether load grew enough to explain the failure without the change.
 missing_hint: resource usage per worker
+fixes:
+  - id: add_headroom
+    title: "Free or add capacity on {where}"
+    when: no_change
+    cause: root
+    undo: partial
+    scope: narrow
+    minutes: 30
+    reprocess: true
+    why: "A resource ran out and no change explains it, so {where} needs room before it can finish."
+    steps:
+      - "Find what is using the resource, and whether it is still growing."
+      - "Extend the resource first. Delete old files only from a list their owner has approved."
+      - "Rerun {where} once and watch the resource while it runs."
+    draft: |
+      # runbook, written for a human to carry out
+      1. record current usage on {where}
+      2. extend the limit by <AMOUNT>
+      3. rerun {where} once
+      4. add an alert at 80 percent usage
+    risks:
+      - {risk: "The resource fills again if something is growing without limit.", likelihood: medium, impact: medium, mitigation: "Find the source of the growth and alert at 80 percent."}
+    rollback: ["Return the limit to its old value once usage is back to normal. Deleted files can be restored only from a backup."]

@@ -1,5 +1,5 @@
 {
- "schema": "datacourt/level1",
+ "schema": "datacourt/level2",
  "version": "0.1.0",
  "incident": "incident_001",
  "alert": {
@@ -343,9 +343,344 @@
   "masked_values": {},
   "blocked_tool_calls": []
  },
- "gate": {
-  "status": "AWAITING_HUMAN_REVIEW",
-  "note": "Diagnosis only. Nothing was changed on any system."
+ "remediation": {
+  "type": "FIX",
+  "recommended": "F1",
+  "revision": 1,
+  "rejected": [],
+  "packages": {
+   "F1": {
+    "id": "F1",
+    "kind": "clear_blocker",
+    "title": "End the blocking session, then rerun stg_trips once",
+    "why": "The run is blocked, not broken. Removing the blocker lets the same code finish.",
+    "steps": [
+     "Find which session or job holds the lock on stg_trips, and who owns it.",
+     "Ask that owner to finish or cancel it. Cancel it yourself only if they agree.",
+     "Mark the stuck run as failed, then start one new run of stg_trips. Do not start several."
+    ],
+    "cause": "root",
+    "score": 80,
+    "status": "PROPOSED, NOT APPLIED",
+    "patch_check": null,
+    "evidence": "E9",
+    "draft": "# PROPOSED, NOT APPLIED\n# runbook, written for a human to carry out\n1. list sessions holding a lock on stg_trips\n2. confirm the owner and what it is writing\n3. cancel session <SESSION_ID>        # only with the owner's agreement\n4. mark the stuck run failed, then rerun stg_trips once\n",
+    "risks": [
+     {
+      "risk": "The blocking session may be doing useful work, which cancelling would lose.",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Identify the owner and what it is writing before cancelling."
+     },
+     {
+      "risk": "The stuck run may wake up and write at the same time as the new one.",
+      "likelihood": "low",
+      "impact": "high",
+      "mitigation": "Confirm the old run has ended before starting a new one."
+     },
+     {
+      "risk": "This exact setup has never run here, so there is no healthy history to compare with.",
+      "likelihood": "low",
+      "impact": "medium",
+      "mitigation": "Test it on a copy first.",
+      "evidence": "E9"
+     },
+     {
+      "risk": "Reprocessing replaces data people may already have used.",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Snapshot first, and tell report owners which dates will change."
+     }
+    ],
+    "impact": {
+     "touches": [
+      "stg_trips"
+     ],
+     "already_affected": [
+      "finance_dashboard",
+      "mart_trips_daily"
+     ],
+     "at_risk": [
+      "marketing_report"
+     ],
+     "reprocess": [
+      "mart_trips_daily",
+      "stg_trips"
+     ],
+     "reprocess_from": "2026-12-20T09:15:00",
+     "reprocess_to": "the time the fix is live",
+     "minutes": 15,
+     "minutes_basis": "Planning estimate from the playbook, not a measurement. Excludes reprocessing time.",
+     "business_critical": true,
+     "evidence": "E1",
+     "if_we_wait": "2 downstream components are already abnormal, and the alert is marked business critical."
+    },
+    "validation": {
+     "before": [
+      {
+       "check": "Try the fix on a copy, not on production",
+       "pass_when": "It finishes and its output meets the limits below",
+       "evidence": null,
+       "done": false
+      },
+      {
+       "check": "Take a snapshot of every table to be reprocessed",
+       "pass_when": "The snapshot row count equals the live row count",
+       "evidence": "E1",
+       "done": false
+      }
+     ],
+     "after": [
+      {
+       "check": "stg_trips: row_count",
+       "pass_when": "between 717.53 and 1,076.3 for 3 readings in a row (normal 896.92, during the fault 0)",
+       "evidence": "E8",
+       "done": false
+      },
+      {
+       "check": "stg_trips: runs",
+       "pass_when": "the next 3 scheduled runs succeed",
+       "evidence": "E10",
+       "done": false
+      },
+      {
+       "check": "stg_trips: errors",
+       "pass_when": "no new “no progress for 300 s, table lock not granted” for 60 minutes",
+       "evidence": "E9",
+       "done": false
+      },
+      {
+       "check": "mart_trips_daily: rows_out",
+       "pass_when": "between 718.07 and 1,077.1 for 3 readings in a row (normal 897.58, during the fault 0)",
+       "evidence": "E11",
+       "done": false
+      },
+      {
+       "check": "finance_dashboard: freshness_minutes",
+       "pass_when": "at or below 14.34 for 3 readings in a row (normal 11.95, during the fault 92.94)",
+       "evidence": "E14",
+       "done": false
+      },
+      {
+       "check": "finance_dashboard: errors",
+       "pass_when": "no new “widget refresh returned stale data” for 60 minutes",
+       "evidence": "E15",
+       "done": false
+      },
+      {
+       "check": "Alert A-1 at finance_dashboard",
+       "pass_when": "it clears and stays clear for 60 minutes",
+       "evidence": null,
+       "done": false
+      }
+     ],
+     "limits_basis": "Limits are the healthy level before the fault, plus or minus 20%."
+    },
+    "rollback": {
+     "steps": [
+      "Stop the new run. A cancelled session cannot be resumed, so its owner must rerun it.",
+      "Restore the reprocessed tables from the snapshot."
+     ],
+     "draft": null,
+     "triggers": [
+      "Any check after release fails twice in a row.",
+      "A component that was healthy becomes abnormal.",
+      "stg_trips has not recovered within 30 minutes."
+     ],
+     "point_of_no_return": "Part of this fix cannot be undone: Stop the new run. A cancelled session cannot be resumed, so its owner must rerun it. Undoing the fix does not undo reprocessed data. That needs the snapshot, so do not reprocess without one."
+    }
+   },
+   "F2": {
+    "id": "F2",
+    "kind": "contain",
+    "title": "Pause publishing below stg_trips and label the reports",
+    "why": "It stops people acting on wrong or stale numbers while the owner of stg_trips finds a proper fix.",
+    "steps": [
+     "Add a notice to the affected reports: data from 2026-12-20 09:15:00 onward is under review.",
+     "Pause scheduled refreshes below stg_trips, so good earlier data is not overwritten.",
+     "Send this package to the owner of stg_trips."
+    ],
+    "cause": "contain",
+    "score": 37,
+    "status": "PROPOSED, NOT APPLIED",
+    "patch_check": null,
+    "evidence": "E9",
+    "draft": null,
+    "risks": [
+     {
+      "risk": "Readers get no new numbers while refreshes are paused.",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Keep the last good version visible, with its date."
+     },
+     {
+      "risk": "It leaves the fault at stg_trips in place, so the problem returns.",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Use it only to limit harm until the cause is fixed.",
+      "evidence": "E9"
+     }
+    ],
+    "impact": {
+     "touches": [],
+     "already_affected": [
+      "finance_dashboard",
+      "mart_trips_daily"
+     ],
+     "at_risk": [
+      "marketing_report"
+     ],
+     "reprocess": [],
+     "reprocess_from": "2026-12-20T09:15:00",
+     "reprocess_to": "the time the fix is live",
+     "minutes": 10,
+     "minutes_basis": "Planning estimate from the playbook, not a measurement. Excludes reprocessing time.",
+     "business_critical": true,
+     "evidence": "E1",
+     "if_we_wait": "2 downstream components are already abnormal, and the alert is marked business critical."
+    },
+    "validation": {
+     "before": [],
+     "after": [
+      {
+       "check": "Affected reports",
+       "pass_when": "each one shows the notice with the date the data became doubtful",
+       "evidence": null,
+       "done": false
+      },
+      {
+       "check": "Owner of stg_trips",
+       "pass_when": "has confirmed they received this package",
+       "evidence": null,
+       "done": false
+      },
+      {
+       "check": "Next run of this case",
+       "pass_when": "a proper fix has been proposed and approved",
+       "evidence": null,
+       "done": false
+      }
+     ],
+     "limits_basis": "This option repairs nothing, so the numbers are not expected to recover yet."
+    },
+    "rollback": {
+     "steps": [
+      "Resume the paused refreshes and remove the notice."
+     ],
+     "draft": null,
+     "triggers": [
+      "The owner asks for it."
+     ],
+     "point_of_no_return": null
+    }
+   }
+  },
+  "options": [
+   {
+    "id": "F1",
+    "kind": "clear_blocker",
+    "title": "End the blocking session, then rerun stg_trips once",
+    "why": "The run is blocked, not broken. Removing the blocker lets the same code finish.",
+    "cause": "root",
+    "undo": "partial",
+    "scope": "narrow",
+    "minutes": 15,
+    "objections": [
+     {
+      "severity": 1,
+      "text": "This exact setup has never run here, so there is no healthy history to compare with.",
+      "evidence": "E9",
+      "answer": "Test it on a copy first.",
+      "by": "challenger"
+     }
+    ],
+    "score": 80,
+    "score_parts": {
+     "removes the cause": 45,
+     "can be undone": 12,
+     "small scope": 20,
+     "diagnosis is sure": 8,
+     "objections": -5
+    },
+    "status": "PROPOSED, NOT APPLIED"
+   },
+   {
+    "id": "F2",
+    "kind": "contain",
+    "title": "Pause publishing below stg_trips and label the reports",
+    "why": "It stops people acting on wrong or stale numbers while the owner of stg_trips finds a proper fix.",
+    "cause": "contain",
+    "undo": "full",
+    "scope": "medium",
+    "minutes": 10,
+    "objections": [
+     {
+      "severity": 3,
+      "text": "It leaves the fault at stg_trips in place, so the problem returns.",
+      "evidence": "E9",
+      "answer": "Use it only to limit harm until the cause is fixed.",
+      "by": "challenger"
+     }
+    ],
+    "score": 37,
+    "score_parts": {
+     "removes the cause": 15,
+     "can be undone": 25,
+     "small scope": 12,
+     "diagnosis is sure": 0,
+     "objections": -15
+    },
+    "status": "PROPOSED, NOT APPLIED"
+   },
+   {
+    "id": "F3",
+    "kind": "do_nothing",
+    "title": "Wait and watch",
+    "why": "The baseline every other option is compared with.",
+    "cause": "none",
+    "undo": "full",
+    "scope": "narrow",
+    "minutes": 0,
+    "objections": [
+     {
+      "severity": 4,
+      "text": "Nothing in the evidence shows the fault clearing by itself.",
+      "evidence": "E9",
+      "answer": "None.",
+      "by": "challenger"
+     }
+    ],
+    "score": 25,
+    "score_parts": {
+     "removes the cause": 0,
+     "can be undone": 25,
+     "small scope": 20,
+     "diagnosis is sure": 0,
+     "objections": -20
+    },
+    "status": "PROPOSED, NOT APPLIED"
+   }
+  ],
+  "score_basis": {
+   "cause": {
+    "root": 45,
+    "contain": 15,
+    "none": 0
+   },
+   "undo": {
+    "full": 25,
+    "partial": 12,
+    "none": 0
+   },
+   "scope": {
+    "narrow": 20,
+    "medium": 12,
+    "wide": 4
+   },
+   "diagnosis": 10,
+   "objection": 5
+  },
+  "note": "Drafts only. DataCourt has no tool that can apply them."
  },
  "evidence": {
   "E1": {
@@ -1321,6 +1656,13 @@
    "evidence": "E33"
   }
  ],
+ "gate": {
+  "status": "AWAITING_HUMAN_REVIEW",
+  "applied": false,
+  "decisions": [],
+  "fingerprint": "6a016a6ff3dbe80b",
+  "note": "Nothing was changed on any system. The agent has stopped and is waiting for a person."
+ },
  "warnings": [],
  "usage": {
   "mode": "offline",
@@ -1330,6 +1672,6 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "tool_calls": 33,
-  "seconds": 0.04
+  "seconds": 0.06
  }
 }

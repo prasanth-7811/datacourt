@@ -260,7 +260,7 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "tool_calls": 27,
-  "seconds": 0.03
+  "seconds": 0.06
  },
  "warnings": []
 }

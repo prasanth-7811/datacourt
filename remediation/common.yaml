@@ -1,0 +1,67 @@
+# Fix options that do not depend on the failure class.
+# cause: root = removes the cause, contain = limits the harm only, none = changes nothing
+# undo: full | partial | none      scope: narrow | medium | wide
+# minutes: planning estimate written by hand, not a measurement
+revert:
+  id: revert
+  title: "Undo change {change} on {where}"
+  cause: root
+  undo: full
+  scope: narrow
+  minutes: 15
+  reprocess: true
+  why: "The court tied the fault to this change. Undoing it returns {where} to a state that ran healthily before."
+  steps:
+    - "Tell the author of {change} and the owner of {where}, and pause further deploys to {where}."
+    - "Open a pull request with the draft below. Get it reviewed like any other change."
+    - "Release it, then run {where} once and check the result before resuming the schedule."
+  risks:
+    - {risk: "The change was made for a reason, and undoing it brings the old problem back.", likelihood: medium, impact: medium, mitigation: "Ask the author what it was for before release, and re-land it later with a test."}
+  rollback:
+    - "Re-apply the original change {change}. Its exact diff is kept in this package."
+contain:
+  id: contain
+  title: "Pause publishing below {where} and label the reports"
+  cause: contain
+  undo: full
+  scope: medium
+  minutes: 10
+  reprocess: false
+  why: "It stops people acting on wrong or stale numbers while the owner of {where} finds a proper fix."
+  steps:
+    - "Add a notice to the affected reports: data from {since} onward is under review."
+    - "Pause scheduled refreshes below {where}, so good earlier data is not overwritten."
+    - "Send this package to the owner of {where}."
+  risks:
+    - {risk: "Readers get no new numbers while refreshes are paused.", likelihood: high, impact: medium, mitigation: "Keep the last good version visible, with its date."}
+  rollback:
+    - "Resume the paused refreshes and remove the notice."
+do_nothing:
+  id: do_nothing
+  title: "Wait and watch"
+  cause: none
+  undo: full
+  scope: narrow
+  minutes: 0
+  reprocess: false
+  why: "The baseline every other option is compared with."
+  steps: ["Leave everything as it is and keep monitoring."]
+  risks:
+    - {risk: "The fault continues and more wrong or missing data builds up.", likelihood: high, impact: high, mitigation: "None. This is why the option is listed only for comparison."}
+  rollback: ["Nothing to undo."]
+collect_evidence:
+  id: collect_evidence
+  title: "Collect the missing evidence before changing anything"
+  cause: none
+  undo: full
+  scope: narrow
+  minutes: 30
+  reprocess: false
+  why: "The cause is not proven. A fix aimed at the wrong component could add a second incident."
+  steps:
+    - "Get the missing records listed in this package from the owners of those components."
+    - "Add them to the case and run DataCourt again."
+    - "Meanwhile, label the affected reports: data from {since} onward is under review."
+  risks:
+    - {risk: "The fault continues while evidence is collected.", likelihood: high, impact: medium, mitigation: "Label the affected reports now, so nobody acts on doubtful numbers."}
+  rollback: ["Nothing to undo. Remove the notice when the case is closed."]
