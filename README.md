@@ -17,7 +17,7 @@ SHAASTRA 2027 Hackathon, Self-Healing Platform, **Level 1** (detection and root 
 | Approval packages | `outputs/<incident>/approval.html` and `package.json`, for all 13 incidents |
 | Reasoning traces | `outputs/<incident>/trace.json`, and three live AI runs in `outputs/live_ai/` |
 | Usage declaration | [docs/USAGE_DECLARATION.md](docs/USAGE_DECLARATION.md) |
-| Slides and demo script | `presentation/DataCourt.pptx`, [docs/DEMO.md](docs/DEMO.md) |
+| Slides and demo script | [PDF](presentation/DataCourt.pdf), `presentation/DataCourt.pptx`, [docs/DEMO.md](docs/DEMO.md) |
 
 The approval pages are HTML files. Download the repository and open them in a browser. `incident_010` is a false alarm, so its package recommends no action.
 
