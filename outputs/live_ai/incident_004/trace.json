@@ -1,0 +1,438 @@
+{
+ "incident": "incident_004",
+ "trace": [
+  {
+   "step": 1,
+   "actor": "police",
+   "tool": "get_lineage",
+   "args": {},
+   "evidence": "E1"
+  },
+  {
+   "step": 2,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E2"
+  },
+  {
+   "step": 3,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E3"
+  },
+  {
+   "step": 4,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E4"
+  },
+  {
+   "step": 5,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E5"
+  },
+  {
+   "step": 6,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E6"
+  },
+  {
+   "step": 7,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E7"
+  },
+  {
+   "step": 8,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E8"
+  },
+  {
+   "step": 9,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E9"
+  },
+  {
+   "step": 10,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E10"
+  },
+  {
+   "step": 11,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E11"
+  },
+  {
+   "step": 12,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E12"
+  },
+  {
+   "step": 13,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E13"
+  },
+  {
+   "step": 14,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E14"
+  },
+  {
+   "step": 15,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E15"
+  },
+  {
+   "step": 16,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E16"
+  },
+  {
+   "step": 17,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E17"
+  },
+  {
+   "step": 18,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E18"
+  },
+  {
+   "step": 19,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E19"
+  },
+  {
+   "step": 20,
+   "actor": "police",
+   "tool": "detect_shifts",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "evidence": "E20"
+  },
+  {
+   "step": 21,
+   "actor": "police",
+   "tool": "new_log_events",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "evidence": "E21"
+  },
+  {
+   "step": 22,
+   "actor": "police",
+   "tool": "get_runs",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "evidence": "E22"
+  },
+  {
+   "step": 23,
+   "actor": "police",
+   "tool": "get_calendar",
+   "args": {},
+   "evidence": "E23"
+  },
+  {
+   "step": 24,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {},
+   "evidence": "E24"
+  },
+  {
+   "step": 25,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E25"
+  },
+  {
+   "step": 26,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "evidence": "E26"
+  },
+  {
+   "step": 27,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E27"
+  },
+  {
+   "step": 28,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E28"
+  },
+  {
+   "step": 29,
+   "actor": "detective",
+   "tool": "get_changes",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E29"
+  },
+  {
+   "step": 30,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "gcp service Config change c467f99 on warehouse_reservation: \"Tidy up reservation sizes\""
+   },
+   "evidence": "E30"
+  },
+  {
+   "step": 31,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "sql transformation Code change cd4c5cc on marketing_report: \"Add weekly cohort query\""
+   },
+   "evidence": "E31"
+  },
+  {
+   "step": 32,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "pipeline failure Fault inside agg_payments_daily: duration_s moved 242.5 -> 1,576.28"
+   },
+   "evidence": "E32"
+  },
+  {
+   "step": 33,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside stg_payments: duration_s moved 240.07 -> 1,632.91"
+   },
+   "evidence": "E33"
+  },
+  {
+   "step": 34,
+   "actor": "detective",
+   "tool": "search_past_incidents",
+   "args": {
+    "text": "unknown Fault inside ops_dashboard: freshness_minutes moved 11.72 -> 70.25"
+   },
+   "evidence": "E34"
+  },
+  {
+   "step": 35,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "warehouse_reservation"
+   },
+   "evidence": "E35"
+  },
+  {
+   "step": 36,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "load_payments"
+   },
+   "evidence": "E36"
+  },
+  {
+   "step": 37,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "marketing_report"
+   },
+   "evidence": "E37"
+  },
+  {
+   "step": 38,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "partner_payments_source"
+   },
+   "evidence": "E38"
+  },
+  {
+   "step": 39,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "stg_payments"
+   },
+   "evidence": "E39"
+  },
+  {
+   "step": 40,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "agg_payments_daily"
+   },
+   "evidence": "E40"
+  },
+  {
+   "step": 41,
+   "actor": "defender",
+   "tool": "coverage",
+   "args": {
+    "component": "ops_dashboard"
+   },
+   "evidence": "E41"
+  },
+  {
+   "step": 42,
+   "actor": "planner",
+   "tool": "list_files",
+   "args": {},
+   "evidence": "E42"
+  },
+  {
+   "step": 43,
+   "actor": "planner",
+   "tool": "read_file",
+   "args": {
+    "path": "config/bigquery.tf"
+   },
+   "evidence": "E43"
+  }
+ ],
+ "loops": [
+  {
+   "round": 1,
+   "reason": "prosecute and defend every suspect",
+   "suspects": 5
+  },
+  {
+   "round": 2,
+   "reason": "test survivors against stronger upstream suspects",
+   "new_claims": 3
+  }
+ ],
+ "llm_log": [
+  {
+   "role": "detective",
+   "accepted": 1,
+   "rejected": [],
+   "new_suspects": 0
+  },
+  {
+   "role": "defender",
+   "accepted": 0,
+   "rejected": [
+    {
+     "claim": {
+      "suspect": "S1",
+      "stance": "against",
+      "evidence": "E1",
+      "quote": "warehouse_reservation, upstream of stg_payments, went wrong first or at the same moment, so this looks like a downstream symptom",
+      "reason": "marketing_report is a downstream dashboard and not upstream of the failure, making S1 innocent of causing the global warehouse slowdown."
+     },
+     "why": "unknown suspect or evidence, or quote not found in the evidence"
+    }
+   ],
+   "new_suspects": 0
+  },
+  {
+   "role": "challenger",
+   "accepted": 1,
+   "rejected": [],
+   "new_suspects": 0
+  }
+ ],
+ "usage": {
+  "mode": "llm",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "llm_calls": 7,
+  "tokens_in": 11722,
+  "tokens_out": 455,
+  "tool_calls": 43,
+  "seconds": 15.87
+ },
+ "warnings": []
+}

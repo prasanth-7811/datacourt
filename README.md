@@ -8,6 +8,19 @@ Then the fix goes on trial. A Fix Planner drafts options, attacks each one with 
 
 SHAASTRA 2027 Hackathon, Self-Healing Platform, **Level 1** (detection and root cause diagnosis) and **Level 2** (remediation recommendation and approval package). To present it, follow [docs/DEMO.md](docs/DEMO.md).
 
+## What is in this submission
+
+| Item | Where |
+|---|---|
+| Code | `app.py`, `datacourt/`, `playbooks/`, `remediation/`, `tests/` |
+| Design document | [docs/DESIGN.md](docs/DESIGN.md) |
+| Approval packages | `outputs/<incident>/approval.html` and `package.json`, for all 13 incidents |
+| Reasoning traces | `outputs/<incident>/trace.json`, and three live AI runs in `outputs/live_ai/` |
+| Usage declaration | [docs/USAGE_DECLARATION.md](docs/USAGE_DECLARATION.md) |
+| Slides and demo script | `presentation/DataCourt.pptx`, [docs/DEMO.md](docs/DEMO.md) |
+
+The approval pages are HTML files. Download the repository and open them in a browser. `incident_010` is a false alarm, so its package recommends no action.
+
 ## Start
 
 | System | One command |
@@ -133,4 +146,4 @@ Add one YAML file to `playbooks/`, with optional `fixes`. No code changes are ne
 
 ## Acknowledgements
 
-The code, incidents and slides were built with AI assistance from Claude. Libraries: PyYAML, Requests, Streamlit, pandas, pytest.
+The code, incidents and slides were built with AI assistance from Claude. See the [usage declaration](docs/USAGE_DECLARATION.md) for all AI, tools and data used.
