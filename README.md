@@ -94,10 +94,11 @@ With a live LLM (Gemini 3.5 Flash-Lite, free plan), on the 8 later incidents:
 | Two repeat rounds before the tie rule | 7 / 8 and 7 / 8 | 7 / 8 and 7 / 8 | 8 / 8 and 8 / 8 |
 | Two rounds after the tie rule | 8 / 8 and 8 / 8 | 8 / 8 and 8 / 8 | 8 / 8 and 8 / 8 |
 
+- On the 13 practice scenarios, one round after the tie rule scored 12 / 13, 12 / 13 and 13 / 13. The miss was `incident_007`, which offline mode gets right. Two later full reruns of that case were correct, so the LLM can also make a result worse from one run to the next.
 - The LLM solved the case that offline mode misses. It read the rival's code change, saw that it only reordered columns, and cleared it.
 - Before the tie rule, the LLM blamed one of two equally suspicious changes without proof. Now an LLM argument alone cannot separate suspects that the checks rate equal.
 - We added that rule after seeing this miss, so the second row is a retest on the same incidents, not a fresh test. An earlier single run, before the rule, scored 8 / 8.
-- Run it yourself with `python scripts/score_llm.py`. Results vary between runs, and a free plan can be slow.
+- Every case is in `outputs/evaluation_llm.json`. Run it yourself with `python scripts/score_llm.py`. Results vary between runs, and a free plan can be slow.
 
 ## Use your own incident
 
