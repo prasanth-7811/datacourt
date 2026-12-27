@@ -211,8 +211,8 @@ with st.sidebar:
     except LLMError as err:
         llm = None
         st.error(str(err))
-    use = st.toggle("Use an AI model", value=llm is not None, disabled=llm is None,
-                    help="Lets an AI model help the Detective and Defender. Set LLM_PROVIDER, LLM_MODEL and LLM_API_KEY in .env")
+    use = st.toggle("Use an AI model", value=False, disabled=llm is None,
+                    help="Lets an AI model help the Detective and Defender. It can be slow on a free plan. Set LLM_PROVIDER, LLM_MODEL and LLM_API_KEY in .env")
     if llm is None:
         st.caption("No AI model is set up, so DataCourt uses its built-in rules. That works fine for these examples.")
     live = st.toggle("Show the data as it happened", value=True, help="Replays the recorded measurements before the investigation, so you can watch the problem appear.")

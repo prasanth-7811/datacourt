@@ -35,6 +35,7 @@ Files: approval.html, report.html, package.json, trace.json
 `confidence = for / (for + 1.5 + 2 × against)`, capped at `0.95 − 0.12 × missing items`
 
 - Each claim has a weight. A direct signal, such as "the platform refused access", weighs up to 4. A similar past incident weighs 0.5. An LLM claim weighs 1.
+- An LLM may widen a lead that the checks already show, but it cannot create or reverse one. If the checks alone rate another suspect equal or higher, the verdict is "inconclusive".
 - A suspect with 2 or more points against it is cleared.
 - A conviction needs at least 60%, and a lead of 10 points over the next uncleared suspect. Otherwise the verdict is inconclusive.
 

@@ -184,6 +184,11 @@ class Case:
             s["missing"].append(self.books["unknown"]["missing_hint"])
 
     # ---------- judge ----------
+    def hard(self, s):
+        """(cleared, confidence) from checks alone, ignoring every LLM claim."""
+        f, a = (self.total(s, x) - self.total(s, x, "llm") for x in ("for", "against"))
+        return a >= 2, round(min(f / (f + SCORE["k"] + SCORE["against"] * a), SCORE["cap"] - SCORE["per_missing"] * len(s["missing"])), 2)
+
     def judge(self):
         for s in self.suspects:
             f, a, m = self.total(s, "for"), self.total(s, "against"), len(s["missing"])
@@ -202,6 +207,11 @@ class Case:
             why = f"The best suspect reaches only {top['confidence']:.0%}, below the {SCORE['convict']:.0%} needed."
         elif rivals and top["confidence"] - rivals[0]["confidence"] < SCORE["margin"]:
             why = f"{top['id']} and {rivals[0]['id']} are too close to separate."
+        if not why:  # an LLM may widen a lead the checks show, but never create or reverse one
+            out, base = self.hard(top)
+            level = [s for s in rank[1:] if not self.hard(s)[0] and (out or self.hard(s)[1] >= base)]
+            if level:
+                why = f"The checks alone do not put {top['id']} ahead of {level[0]['id']}. Only an AI argument separates them, and that is not proof."
         if not why:
             top["status"] = "convicted"
         return top, why

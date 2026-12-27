@@ -3,7 +3,7 @@
 ## Before you start
 
 1. Run `setup.bat`, or `streamlit run app.py` if it is already installed.
-2. Keep the AI model off unless you have tested it on the venue network. Everything below works offline.
+2. Keep "Use an AI model" off. A free AI plan can take minutes per case. Everything below works offline.
 3. Open `outputs/incident_004/approval.html` in another tab as a backup.
 4. Record one full run in advance, in case the laptop or projector fails.
 
@@ -31,7 +31,7 @@ The page says so openly and compares the two runs. Explain that the filter is on
 |---|---|
 | Is this real data? | No. All incidents are synthetic and we wrote them. |
 | How accurate is it? | 7 of 8 on incidents written after the engine was frozen. The miss said "inconclusive". The 272 of 273 is on scenarios we built with. |
-| Where is the AI? | An LLM can act as Detective, Defender and Challenger. Its claims count only with an exact quote. The scores we show are without an LLM, and we have not scored it on a live model. |
+| Where is the AI? | An LLM can act as Detective, Defender and Challenger. Its claims count only with an exact quote. With live Gemini it got 8 of 8 later incidents in two rounds, against 7 of 8 without AI. It read a code change our rules could not judge and cleared it. This was a retest: earlier the AI had guessed on a tied case, so we added a rule that AI alone cannot break a tie. |
 | Why not fix it automatically? | A wrong fix is a second incident. The brief also requires stopping at the human gate. |
 | What does the safety score mean? | It ranks options by fixed rules. It is not a probability. |
 | Can it connect to our platform? | Not yet. One file, `bundle.py`, turns platform data into a case. |

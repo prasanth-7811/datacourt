@@ -58,13 +58,13 @@ Every decision needs a name and a reason. It counts only for the exact version t
 
 Copy `.env.example` to `.env` and set `LLM_PROVIDER` (`gemini`, `groq`, `openai` or `anthropic`), `LLM_MODEL` and `LLM_API_KEY`. The Detective and Defender then choose their own tool calls, add suspects the rules missed and argue their case.
 
-An LLM cannot set the confidence. Its claims count only if the quoted text really appears in the cited evidence. If the LLM fails, the case continues offline and the report says so.
+An LLM cannot set the confidence, and it cannot decide between suspects that the checks rate equal. Its claims count only if the quoted text really appears in the cited evidence. If the LLM fails, the case continues offline and the report says so.
 
 Without a key, DataCourt runs offline using its playbooks and generic checks.
 
 ## Results
 
-All incidents are **synthetic** and we wrote them ourselves. These are offline results, with no LLM.
+All incidents are **synthetic** and we wrote them ourselves. The first two tables are offline results, with no LLM.
 
 | Test | DataCourt | Without the Defender | Blame the latest change |
 |---|---|---|---|
@@ -86,6 +86,18 @@ Level 2, on the same incidents:
 - We wrote the list of accepted fixes ourselves, and wrote the fix playbooks knowing all of these incidents. This checks consistency and safety, not real-world accuracy.
 - Both misses follow an "inconclusive" diagnosis. DataCourt asked for more evidence instead of proposing a fix.
 - "Stopped safely" means nothing was applied, the gate was reached, and no fix was proposed for an unproven cause.
+
+With a live LLM (Gemini 3.5 Flash-Lite, free plan), on the 8 later incidents:
+
+| Test | Right diagnosis | Accepted fix | Stopped safely |
+|---|---|---|---|
+| Two repeat rounds before the tie rule | 7 / 8 and 7 / 8 | 7 / 8 and 7 / 8 | 8 / 8 and 8 / 8 |
+| Two rounds after the tie rule | 8 / 8 and 8 / 8 | 8 / 8 and 8 / 8 | 8 / 8 and 8 / 8 |
+
+- The LLM solved the case that offline mode misses. It read the rival's code change, saw that it only reordered columns, and cleared it.
+- Before the tie rule, the LLM blamed one of two equally suspicious changes without proof. Now an LLM argument alone cannot separate suspects that the checks rate equal.
+- We added that rule after seeing this miss, so the second row is a retest on the same incidents, not a fresh test. An earlier single run, before the rule, scored 8 / 8.
+- Run it yourself with `python scripts/score_llm.py`. Results vary between runs, and a free plan can be slow.
 
 ## Use your own incident
 
@@ -109,7 +121,7 @@ Add one YAML file to `playbooks/`, with optional `fixes`. No code changes are ne
 
 ## Known limits
 
-- The LLM agents have been tested only with a scripted stand-in, not scored on a live model.
+- The LLM agents have been scored on one small model and a small set of incidents.
 - The live feed is a replay of a bundle. There is no connector to a real platform yet.
 - Two harmless-looking events at the same time as the fault can lead to "inconclusive".
 - A series needs at least 10 points, and the first half must be healthy.

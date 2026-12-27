@@ -181,3 +181,63 @@ def test_report_dark_palette_is_opt_in():
     pkg = investigate(INC / "incident_001")
     assert "<html lang='en' class='dark'>" in render(pkg, dark=True)
     assert "class='dark'" not in render(pkg)
+
+
+class Reply:
+    def __init__(self, code, body, headers=None):
+        self.status_code, self.body, self.text, self.headers = code, body, json.dumps(body), headers or {}
+
+    def json(self):
+        return self.body
+
+
+def test_llm_reply_without_text_can_be_retried(monkeypatch):
+    from datacourt import llm as m
+    body = {"choices": [{"finish_reason": "MALFORMED_FUNCTION_CALL", "message": {"role": "assistant"}}]}
+    monkeypatch.setattr(m.requests, "post", lambda *a, **k: Reply(200, body))
+    assert m.LLM("gemini", "model", "key").json("s", []) == (None, "(empty)")
+
+
+def test_llm_waits_as_long_as_the_provider_asks(monkeypatch):
+    from datacourt import llm as m
+    slept = []
+    monkeypatch.setattr(m.time, "sleep", slept.append)
+    limited = Reply(429, {"error": {"details": [{"retryDelay": "6s"}]}})
+    replies = [limited, Reply(200, {"choices": [{"message": {"content": "{}"}}]})]
+    monkeypatch.setattr(m.requests, "post", lambda *a, **k: replies.pop(0))
+    assert m.LLM("gemini", "model", "key").json("s", [])[0] == {} and slept == [7]
+    monkeypatch.setattr(m.requests, "post", lambda *a, **k: Reply(429, {"error": {"details": [{"retryDelay": "50s"}]}}))
+    with pytest.raises(m.LLMError, match="rate limit"):
+        m.LLM("gemini", "model", "key").json("s", [])
+
+
+@pytest.mark.parametrize("scenario,verdict", [("two_changes", "INCONCLUSIVE"), ("null_surge", "ROOT_CAUSE_FOUND")])
+def test_llm_can_widen_a_lead_but_not_create_one(tmp_path, scenario, verdict):
+    """Attack the runner-up twice, as a live model did."""
+    import blind_incidents as blind
+    n = {"null_surge": 2, "two_changes": 7}[scenario]
+    w = World(random.Random(9000 + n))
+    getattr(blind, scenario)(w)
+    w.write(tmp_path / scenario)
+    pkg = investigate(tmp_path / scenario)
+    assert pkg["diagnosis"]["verdict"] == "INCONCLUSIVE"
+    rival = next(s for s in pkg["suspects"] if s["id"] != pkg["diagnosis"]["suspect"])
+    ev = next(c["evidence"] for c in rival["claims"] if "landed" in c["text"])
+    change = next(c for c in pkg["evidence"][ev]["result"] if c["id"] == rival["change"])
+
+    class Attack:
+        provider, model, calls, tokens_in, tokens_out = "fake", "fake", 0, 0, 0
+
+        def json(self, system, messages):
+            self.calls += 1
+            if "Challenger" in system:
+                return {"objections": []}, "{}"
+            if "clerk" in system:
+                return {"what": "a", "why": "b", "symptom": "c", "evidence": [ev]}, "{}"
+            return {"claims": [{"suspect": rival["id"], "stance": "against", "evidence": ev, "quote": change["message"],
+                                "reason": f"harmless edit {self.calls}"}]}, "{}"
+    out = investigate(tmp_path / scenario, Attack())
+    assert sum(c["kind"] == "llm" for s in out["suspects"] for c in s["claims"]) == 2
+    assert out["diagnosis"]["verdict"] == verdict
+    if verdict == "INCONCLUSIVE":
+        assert "AI argument" in out["diagnosis"]["inconclusive_reason"]

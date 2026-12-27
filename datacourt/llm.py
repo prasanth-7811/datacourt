@@ -19,7 +19,15 @@ class LLMError(Exception):
     pass
 
 
+def asked_wait(r):
+    """Seconds the provider asks us to wait, or None."""
+    m = re.search(r'"retryDelay":\s*"([\d.]+)s"', r.text) or re.search(r"^([\d.]+)$", r.headers.get("retry-after", ""))
+    return float(m.group(1)) if m else None
+
+
 class LLM:
+    patience = 10  # longest single wait in seconds; scoring scripts raise it
+
     def __init__(self, provider, model, key, base=None):
         if not base and provider not in BASES:
             raise LLMError(f"LLM_PROVIDER must be one of {', '.join(BASES)}")
@@ -58,7 +66,11 @@ class LLM:
                 del body["temperature"]
                 continue
             if r.status_code in (429, 500, 502, 503, 529) and attempt < 3:
-                time.sleep(2 ** (attempt + 1))
+                wait = asked_wait(r) if r.status_code == 429 else None
+                wait = 2 ** (attempt + 1) if wait is None else wait + 1
+                if wait > self.patience:
+                    raise LLMError(f"{self.provider} rate limit: asked to wait {wait:.0f} s")
+                time.sleep(wait)
                 continue
             if r.status_code != 200:
                 raise LLMError(f"{self.provider} returned HTTP {r.status_code}: {r.text[:200]}")
@@ -76,8 +88,8 @@ class LLM:
             if self.provider == "anthropic":
                 text = "".join(b.get("text", "") for b in d["content"])
             else:
-                text = d["choices"][0]["message"]["content"] or ""
-        except (KeyError, IndexError, TypeError):
+                text = d["choices"][0]["message"].get("content") or ""  # some replies carry no text
+        except (KeyError, IndexError, TypeError, AttributeError):
             raise LLMError("unexpected response shape") from None
         m = re.search(r"\{.*\}", text, re.S)
         try:

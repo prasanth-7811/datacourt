@@ -63,6 +63,7 @@ def main():
         from datacourt.cli import load_env
         load_env()
         llm = LLM.from_env() or sys.exit("No LLM configured")
+        llm.patience = 65  # free plans limit requests per minute
     score, wrong = defaultdict(lambda: defaultdict(list)), []
     with tempfile.TemporaryDirectory() as tmp:
         sets = [("practice", ROOT / "incidents", ROOT / "answers")]
